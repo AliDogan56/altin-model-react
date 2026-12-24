@@ -1144,6 +1144,45 @@ tsc --noEmit temiz; build: giriş 301 KB ham / 96 KB gzip, panel parçası 179 /
 Vitest bu Node sürümünde `.bin/vitest` sarmalayıcısıyla çalışmıyor:
 `node node_modules/vitest/vitest.mjs run` kullan.
 
+## Canlı fiyat soketi kesildi; ons, kur ve ziynet servisten geliyor (2026-12-24)
+
+Ölçüldü: `wss://hrmsocketonly.haremaltin.com` el sıkışmada **403** ("Request forbidden by
+administrative rules") dönüyor — bu makineden, sunucudan ve canlı sitedeki tarayıcıdan. Kaynağın
+kendi sayfası artık sokete sunucuda üretilen imzalı bir `t=<zaman>.<imza>` sorgusuyla bağlanıyor;
+bizim istemci jetonsuz. Jetonu kazıyıp taklit etmek **bilinçli olarak yapılmadı** (kaynak erişimi
+kapatmış). Başlıktaki ons fiyatı, USD/TRY ve ziynet kartları boş kalmıştı.
+
+- **Uç `GET /v1/market/live`** (`market_data_service.live_quotes`): tek yoklamada `ons`, `usd_try`,
+  `ziynet`; ~900 bayt. `GET /v1/market/xau/live` yalnız onsu verir
+- **Ons = gerçek spot, alış/satış.** Sıra: Swissquote açık kotasyon akışı (en dar makaslı profil) →
+  gold-api.com (tek fiyat) → ancak ikisi de **hiç yanıt vermezse** spot izleyen seri (PAXG) → vadeli.
+  İlk sürüm doğrudan spot izleyen seriyi kullanıyordu ve yanlış seviyedeydi; aynı dakikada ölçüldü:
+  spot 3.657,06 · ikinci spot kaynağı 3.656,29 · spot izleyen seri **3.633,46 (−%0,65)** · vadeli 3.663,28
+- **Kapalı piyasada vekile geçilmez.** Spot kaynağı yanıt veriyor ama kotasyonu 5 dakikadan eskiyse
+  (hafta sonu, tatil) yine o döner, `stale: true` ile; 7/24 işlem gören vekil seri yanlış seviyeyi
+  "canlı" gösterirdi. Arayüz bunu "Gecikmeli veri" olarak yazar
+- **USD/TRY** aynı akıştan; yoksa ziynet tablosundaki kur. **Ziynet** Truncgil tablosundan
+  (`GRA`→`ALTIN`, `YIA`→`AYAR22`, `CEYREKALTIN`, `YARIMALTIN`, `TAMALTIN`, `ATAALTIN`), alış/satış TL;
+  pozitif olmayan ya da satışı alışından düşük satır atlanır. **Çapraz sınama:** gram satışı
+  ons × kur ÷ 31,1035'ten %10'dan fazla saparsa tablo hiç verilmez (`rejected`); ölçümde fark %0,003
+  (6.070,10 ↔ 6.070,27). 15 dakikadan eski tablo `stale`, arayüz onu almaz
+- Önbellek: spot ve kur 5 sn, ziynet 30 sn (kaynak dakikada bir güncelliyor). Tarayıcı üçüncü tarafa
+  doğrudan bağlanmaz; CSP değişmedi. Testler `tests/test_xau_live.py` (11)
+- **Arayüz** (`useMarketData`): soket 90 sn'dir ons vermediyse 10 sn'de bir (açılışta 2,5 sn sonra,
+  sekme görünürken, üst üste binmeden) `/live` sorulur ve mevcut `harem` / `usdTry` / `ziynet`
+  durumlarına yazılır; tüketiciler değişmedi. Soket geri gelirse tikleri önceliklidir. Ziynette gün
+  aralığı ve önceki kapanış yok (0 = doğrulanamadı, kart o satırları göstermez); yön oku son
+  yoklamaya göre. `serviceFeeding` bayrağı soketin yeniden bağlanma hatalarının "Canlı" durumunu
+  söndürmesini engeller. `parseLiveQuotes` ons bozuksa `null` döner (`market.test.ts`, 4 test)
+- Soket yeniden bağlanma tavanı 5 → 60 sn (`reconnectionDelayMax`): reddedilen bağlantı sekme başına
+  dakikada ~12 başarısız istek üretiyordu
+- Yerelde doğrulandı (1211 px): başlık $3.653,94 → 22 sn sonra $3.653,43, "Canlı", USD/TRY ₺51,6289,
+  altı ziynet satırı dolu, prim gram +%0,53 · çeyrek +%3,28, taşma 0
+- **Açık:** Swissquote akışı belgesiz ve taahhütsüz (yedek zinciri bu yüzden var); Truncgil bir
+  toplayıcı, kaynağı ve hafta sonu davranışı ölçülmedi; ikinci spot kaynağının hafta sonu
+  `updatedAt`'i ilerletip ilerletmediği bilinmiyor. Başlıktaki günlük hareket günlük seriden
+  hesaplanır; o seri yedekteyken (vadeli) canlı spotla aynı seviyede değildir. Arayüz kaynağı yazmıyor
+
 ## Teknik analiz backend taşıması geri alındı (2026-09-07)
 
 6 Eylül'de destek/direnç, pivot, gösterge, trend ve momentum hesapları market-service'e

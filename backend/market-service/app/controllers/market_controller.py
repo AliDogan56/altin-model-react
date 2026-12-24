@@ -27,6 +27,18 @@ async def xau_intraday() -> dict:
     return await upstream(market_data_service.xau_intraday())
 
 
+@router.get("/xau/live")
+async def xau_live() -> dict:
+    """Anlık ons fiyatı (gerçek spot, alış/satış)."""
+    return await upstream(market_data_service.xau_live())
+
+
+@router.get("/live")
+async def live_quotes() -> dict:
+    """Arayüzün canlı fiyat yoklaması: ons, USD/TRY ve Türkiye altın fiyatları."""
+    return await upstream(market_data_service.live_quotes())
+
+
 @router.get("/xau/momentum")
 async def xau_momentum() -> dict:
     """Gün içi momentum gücü ve ilk destek/direncin kırılım olasılığı.

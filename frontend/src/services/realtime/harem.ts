@@ -47,7 +47,10 @@ export const subscribeHarem = (
   onUpdate: (update: HaremUpdate) => void,
   onOffline: () => void,
 ): (() => void) => {
-  const socket = io(HAREM_WS, { transports: ['websocket'], reconnection: true, reconnectionDelay: 1000 });
+  const socket = io(HAREM_WS, { transports: ['websocket'], reconnection: true, reconnectionDelay: 1000,
+    /* Kaynak bağlantıyı reddediyorsa (2026-12-24: el sıkışmada 403) varsayılan 5 sn'lik
+       tavanla sekme başına dakikada ~12 başarısız istek gidiyordu; aralık 60 sn'ye kadar açılır. */
+    reconnectionDelayMax: 60_000 });
   socket.on('price_changed', payload => onUpdate(readHaremPayload(payload)));
   socket.on('disconnect', onOffline);
   socket.on('connect_error', onOffline);

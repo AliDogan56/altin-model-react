@@ -43,6 +43,8 @@ export type PanelFeature = {
    * girmez — `scripts/site-routes.mjs` bu alana bakar.
    */
   sections?: SeoSection[];
+  /** Anlatının son değiştiği gün (YYYY-AA-GG); sitemap `lastmod` buradan gelir. */
+  updated?: string;
 };
 
 export type ParameterItem = [id: string, label: string, unit: string];

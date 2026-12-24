@@ -33,4 +33,13 @@ describe('rota tablosu', () => {
       expect(r.path).toMatch(/^\/[a-z0-9-]+(\/[a-z0-9-]+)?$/);
     });
   });
+
+  /* lastmod derleme gününe bağlı olmamalı: aksi hâlde her dağıtım 49 URL'i
+     "değişti" diye işaretler (Aralık 2026 Search Console incelemesi). */
+  it('anasayfa ve /yorum dışında lastmod derleme tarihinden bağımsız', async () => {
+    const farkli = (await siteRoutes('1999-01-01'))
+      .filter((route: { path: string; lastmod: string }) => route.lastmod === '1999-01-01')
+      .map((route: { path: string }) => route.path);
+    expect(farkli).toEqual(['/', '/yorum']);
+  });
 });

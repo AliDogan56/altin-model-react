@@ -40,6 +40,103 @@ INTRADAY_FALLBACK_SOURCE = "yahoo:PAXG-USD"
 INTRADAY_STALE_AFTER = timedelta(minutes=60)
 
 
+# Canlı fiyat: gerçek spot kotasyonu (alış/satış). Ölçüldü 2026-12-24 08:00 UTC: iki bağımsız spot
+# kaynağı birbirini 1 $ içinde doğruladı (3.657,06 / 3.656,29); spot × kur ÷ 31,1035 = 6.070,27 TL,
+# Türkiye tablosundaki gram satışı 6.070,10 TL.
+LIVE_XAU_URL = "https://forex-data-feed.swissquote.com/public-quotes/bboquotes/instrument/XAU/USD"
+LIVE_USDTRY_URL = "https://forex-data-feed.swissquote.com/public-quotes/bboquotes/instrument/USD/TRY"
+LIVE_SPOT_SOURCE = "swissquote"
+LIVE_XAU_ALT_URL = "https://api.gold-api.com/price/XAU"
+LIVE_SPOT_ALT_SOURCE = "gold-api"
+# Kotasyon birkaç saniyede bir değişiyor; arayüz 10 sn'de bir sorar. 5 sn önbellek, kaç sekme açık
+# olursa olsun kaynağa giden isteği dakikada 12 ile sınırlar.
+LIVE_TTL_SECONDS = 5
+# Bundan eski kotasyon "canlı" sayılmaz (piyasa kapalı ya da akış durmuş).
+LIVE_STALE_AFTER = timedelta(minutes=5)
+# Türkiye fiyat tablosu (gram, çeyrek, yarım, tam, ata; alış/satış, TL). Kaynak dakikada bir güncelliyor.
+ZIYNET_URL = "https://finans.truncgil.com/v4/today.json"
+ZIYNET_SOURCE = "truncgil"
+ZIYNET_TTL_SECONDS = 30
+ZIYNET_STALE_AFTER = timedelta(minutes=15)
+ZIYNET_TZ = timezone(timedelta(hours=3))  # kaynak saati Türkiye saatiyle, dilimsiz yazıyor
+# Kaynak anahtarı -> arayüzün ziynet kodu (`services/realtime/harem.ZIYNET`).
+ZIYNET_CODES = {"GRA": "ALTIN", "YIA": "AYAR22", "CEYREKALTIN": "CEYREK_YENI", "YARIMALTIN": "YARIM_YENI",
+                "TAMALTIN": "TEK_YENI", "ATAALTIN": "ATA_YENI"}
+GRAMS_PER_TROY_OUNCE = 31.1035
+# Gram fiyatı ons × kur'dan bu kadar saparsa tablo bozuktur. Yurt içi prim zaman zaman %5'i buldu;
+# %10 yalnız çöp veriyi (sıfır, kaymış ondalık, bayat tablo) yakalar.
+ZIYNET_MAX_DEVIATION = 0.10
+
+
+def _live_quote(quote: dict, source: str, kind: str, *, now: datetime, digits: int = 2) -> dict:
+    as_of: datetime = quote["as_of"]
+    bid, ask = float(quote["bid"]), float(quote["ask"])
+    return {"symbol": "XAUUSD" if digits == 2 else "USDTRY", "bid": round(bid, digits), "ask": round(ask, digits),
+            "price": round((bid + ask) / 2, digits), "as_of": as_of.isoformat(), "source": source, "kind": kind,
+            "age_seconds": max(0, int((now - as_of).total_seconds())), "stale": (now - as_of) > LIVE_STALE_AFTER}
+
+
+def _positive(value) -> float:
+    number = float(value)
+    if not (number > 0) or number != number or number == float("inf"):
+        raise ValueError(f"geçersiz fiyat: {value!r}")
+    return number
+
+
+def swissquote_to_quote(payload) -> dict:
+    """Kotasyon listesinden en dar makaslı alış/satışı seçer.
+
+    Gövde platform başına bir kayıt, her kayıtta birkaç makas profili taşır;
+    hepsi aynı piyasayı farklı komisyonla gösterir. En dar makas ham piyasaya en
+    yakın olandır.
+    """
+    best: tuple[float, float, float, int] | None = None
+    for entry in payload if isinstance(payload, list) else []:
+        for profile in entry.get("spreadProfilePrices") or []:
+            bid, ask = _positive(profile["bid"]), _positive(profile["ask"])
+            if ask < bid:
+                continue
+            if best is None or ask - bid < best[0]:
+                best = (ask - bid, bid, ask, int(entry["ts"]))
+    if best is None:
+        raise ValueError("kotasyon gövdesinde kullanılabilir fiyat yok")
+    return {"bid": best[1], "ask": best[2], "as_of": datetime.fromtimestamp(best[3] / 1000, timezone.utc)}
+
+
+def goldapi_to_quote(payload) -> dict:
+    """İkinci spot kaynağı tek fiyat verir; alış = satış."""
+    price = _positive(payload["price"])
+    as_of = datetime.fromisoformat(str(payload["updatedAt"]).replace("Z", "+00:00"))
+    return {"bid": price, "ask": price, "as_of": as_of}
+
+
+def truncgil_to_ziynet(payload, *, now: datetime) -> dict:
+    """Türkiye fiyat tablosunu arayüzün ziynet kodlarına çevirir.
+
+    Alışı ya da satışı pozitif sayı olmayan, satışı alışından düşük olan satır
+    atlanır (kaynakta `ONS` 0/0, bazı kalemler `null` geliyor).
+    """
+    as_of = datetime.strptime(str(payload["Update_Date"]), "%Y-%m-%d %H:%M:%S").replace(tzinfo=ZIYNET_TZ)
+    quotes: dict[str, dict] = {}
+    for key, code in ZIYNET_CODES.items():
+        row = payload.get(key)
+        try:
+            alis, satis = _positive(row["Buying"]), _positive(row["Selling"])
+        except (ValueError, KeyError, TypeError):
+            continue
+        if satis >= alis:
+            quotes[code] = {"alis": round(alis, 2), "satis": round(satis, 2)}
+    out = {"quotes": quotes, "as_of": as_of.astimezone(timezone.utc).isoformat(), "source": ZIYNET_SOURCE,
+           "stale": (now - as_of) > ZIYNET_STALE_AFTER}
+    try:
+        usd = payload["USD"]
+        bid, ask = _positive(usd["Buying"]), _positive(usd["Selling"])
+        out["usd_try"] = {"symbol": "USDTRY", "bid": round(bid, 4), "ask": round(ask, 4), "price": round((bid + ask) / 2, 4)}
+    except (ValueError, KeyError, TypeError):
+        pass
+    return out
+
+
 def _last_bar_time(bars: list[dict]) -> datetime:
     return datetime.fromisoformat(bars[-1]["t"])
 
@@ -185,6 +282,111 @@ class MarketDataService:
             return _intraday_payload(bars, INTRADAY_SOURCE, now=now, fallback=False, reason=None, primary_last=primary_last)
         log.warning("Gün içi akış yedeğe düştü (%s); son vadeli mum %s", reason, primary_last)
         return _intraday_payload(alt, INTRADAY_FALLBACK_SOURCE, now=now, fallback=True, reason=reason, primary_last=primary_last)
+
+    async def _spot_quote(self, key: str, url: str, source: str, parse, *, now: datetime) -> dict | None:
+        """Tek bir spot kaynağını okur; erişilemez ya da bozuksa `None`."""
+        try:
+            quote = parse(await self._get(key, url, LIVE_TTL_SECONDS))
+        except (httpx.HTTPError, TimeoutError, ValueError, KeyError, TypeError) as error:
+            log.warning("Canlı fiyat kaynağı okunamadı (%s): %s", source, error)
+            return None
+        return _live_quote(quote, source, "spot", now=now)
+
+    async def xau_live(self, *, now: datetime | None = None) -> dict:
+        """Anlık ons fiyatı (alış/satış): arayüzün canlı fiyat kaynağı.
+
+        Tarayıcı canlı fiyatı üçüncü taraf bir soketten alıyordu; kaynak
+        2026-12-24'te el sıkışmayı 403 ile reddetmeye başladı ve başlıktaki fiyat
+        boş kaldı.
+
+        Sıra: **gerçek spot** kotasyonu, ikinci bir spot kaynağı, ancak ikisi de
+        hiç yanıt vermezse spot izleyen seri ve vadeli. İlk sürüm doğrudan spot
+        izleyen seriyi kullanıyordu; aynı dakikada ölçüldü: spot 3.657,06 $, spot
+        izleyen seri 3.633,46 $ (−%0,65), vadeli 3.663,28 $.
+
+        Spot kaynağı yanıt veriyor ama fiyatı eskiyse (hafta sonu, tatil) **yine
+        o döner**, `stale: true` ile: 7/24 işlem gören vekil seriye geçmek kapalı
+        piyasada yanlış seviyeyi "canlı" diye göstermek olurdu.
+        """
+        now = now or datetime.now(timezone.utc)
+        spot: list[dict] = []
+        for key, url, source, parse in (("live-xau", LIVE_XAU_URL, LIVE_SPOT_SOURCE, swissquote_to_quote),
+                                        ("live-xau-alt", LIVE_XAU_ALT_URL, LIVE_SPOT_ALT_SOURCE, goldapi_to_quote)):
+            quote = await self._spot_quote(key, url, source, parse, now=now)
+            if quote is None:
+                continue
+            if not quote["stale"]:
+                return quote
+            spot.append(quote)
+        if spot:
+            return max(spot, key=lambda item: item["as_of"])
+        return await self._xau_live_proxy(now)
+
+    async def _xau_live_proxy(self, now: datetime) -> dict:
+        """Spot kaynaklarının hiçbiri yanıt vermezken: gün içi mumların son kapanışı.
+
+        Önce spot izleyen seri, o yoksa ya da susmuşsa vadeli. Gün içi uçla aynı
+        önbellek anahtarları kullanılır, kaynağa ek istek gitmez.
+        """
+        candidates = (("xau-intraday-fallback", XAU_INTRADAY_FALLBACK_URL, INTRADAY_FALLBACK_SOURCE, "spot_proxy"),
+                      ("xau-intraday", XAU_INTRADAY_URL, INTRADAY_SOURCE, "futures"))
+        found: list[tuple[datetime, dict, str, str]] = []
+        first_error: Exception | None = None
+        for key, url, source, kind in candidates:
+            try:
+                bars = yahoo_to_bars(await self._get(key, url, 60))
+            except (httpx.HTTPError, TimeoutError, ValueError) as error:
+                first_error = first_error or error
+                continue
+            last = _last_bar_time(bars)
+            found.append((last, bars[-1], source, kind))
+            if now - last <= INTRADAY_STALE_AFTER:
+                break  # taze: sıradaki kaynağa bakmaya gerek yok
+        if not found:
+            raise first_error  # type: ignore[misc]
+        # Hiçbiri taze değilse en yeni mumu taşıyan kazanır; eşitlikte sıra korunur.
+        last, bar, source, kind = max(found, key=lambda item: item[0])
+        quote = _live_quote({"bid": bar["c"], "ask": bar["c"], "as_of": last}, source, kind, now=now)
+        quote["stale"] = (now - last) > INTRADAY_STALE_AFTER
+        return quote
+
+    async def usd_try_live(self, *, now: datetime | None = None) -> dict | None:
+        """Anlık USD/TRY (alış/satış); kaynak yoksa `None` (uç yine yanıt verir)."""
+        now = now or datetime.now(timezone.utc)
+        try:
+            quote = swissquote_to_quote(await self._get("live-usdtry", LIVE_USDTRY_URL, LIVE_TTL_SECONDS))
+        except (httpx.HTTPError, TimeoutError, ValueError, KeyError, TypeError) as error:
+            log.warning("Canlı kur kaynağı okunamadı: %s", error)
+            return None
+        return _live_quote(quote, LIVE_SPOT_SOURCE, "spot", now=now, digits=4)
+
+    async def live_quotes(self, *, now: datetime | None = None) -> dict:
+        """Başlık ve ziynet kartlarının tek yoklaması: ons, USD/TRY ve Türkiye fiyatları.
+
+        Ons zorunludur (yoksa hata yükselir); kur ve ziynet yoksa alanları boş
+        döner, arayüz o kartları boş bırakır. Ziynet fiyatları ons × kur ile
+        çapraz sınanır: gram fiyatı hesaplanan değerden `ZIYNET_MAX_DEVIATION`'dan
+        fazla sapıyorsa tablo bozuk sayılır ve hiç verilmez.
+        """
+        now = now or datetime.now(timezone.utc)
+        ons = await self.xau_live(now=now)
+        usd_try = await self.usd_try_live(now=now)
+        ziynet: dict = {"quotes": {}, "as_of": None, "source": ZIYNET_SOURCE, "stale": True}
+        try:
+            ziynet = truncgil_to_ziynet(await self._get("live-ziynet", ZIYNET_URL, ZIYNET_TTL_SECONDS), now=now)
+        except (httpx.HTTPError, TimeoutError, ValueError, KeyError, TypeError) as error:
+            log.warning("Ziynet fiyat kaynağı okunamadı: %s", error)
+        if usd_try is None and ziynet.get("usd_try"):
+            usd_try = {**ziynet["usd_try"], "as_of": ziynet["as_of"], "source": ZIYNET_SOURCE, "kind": "spot",
+                       "stale": ziynet["stale"]}
+        gram = ziynet["quotes"].get("ALTIN")
+        if gram and usd_try and not ons["stale"] and not usd_try["stale"] and not ziynet["stale"]:
+            expected = ons["price"] * usd_try["price"] / GRAMS_PER_TROY_OUNCE
+            if abs(gram["satis"] / expected - 1) > ZIYNET_MAX_DEVIATION:
+                log.warning("Ziynet tablosu atıldı: gram %.2f, ons × kur %.2f", gram["satis"], expected)
+                ziynet = {**ziynet, "quotes": {}, "rejected": True}
+        ziynet.pop("usd_try", None)
+        return {"ons": ons, "usd_try": usd_try, "ziynet": ziynet}
 
     async def fred_series(self, series_id: str) -> str:
         safe_id = re.sub(r"[^A-Z0-9_]", "", series_id.upper())

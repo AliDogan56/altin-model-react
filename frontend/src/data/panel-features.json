@@ -1,6 +1,7 @@
 [
   {
     "slug": "ons-altin-tahmini",
+    "updated": "2026-09-07",
     "anchor": "feature-tahmin",
     "collapsible": false,
     "title": "Ons Altın Tahmini: 7, 14 ve 30 Günlük Projeksiyon",
@@ -89,6 +90,7 @@
   },
   {
     "slug": "altin-trend-grafigi",
+    "updated": "2026-09-07",
     "anchor": "feature-trend",
     "collapsible": false,
     "title": "Ons Altın Trend Grafiği",
@@ -199,6 +201,7 @@
   },
   {
     "slug": "altin-teknik-gostergeler",
+    "updated": "2026-09-07",
     "anchor": "feature-teknik",
     "collapsible": true,
     "title": "Ons Altın Teknik Göstergeleri",
@@ -247,6 +250,7 @@
   },
   {
     "slug": "altin-pivot-seviyeleri",
+    "updated": "2026-09-07",
     "anchor": "feature-pivot",
     "collapsible": true,
     "title": "Ons Altın Pivot Seviyeleri: Destek ve Direnç",
@@ -357,6 +361,7 @@
   },
   {
     "slug": "altin-momentum-gucu",
+    "updated": "2026-09-07",
     "anchor": "feature-momentum",
     "collapsible": true,
     "title": "Gün İçi Momentum ve Kırılım Gücü",

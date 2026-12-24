@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { model } from '../../data/artifact';
 import type { Candle } from '../../domain/indicators';
 import type { FeatureMap } from '../../domain/model/types';
-import { fetchNews, fetchXauHistory, type NewsArticle } from '../../services/api/market';
+import { fetchNews, fetchXauHistory, fetchLiveQuotes, type NewsArticle } from '../../services/api/market';
 import { fetchMomentum, type Momentum } from '../../services/api/momentum';
 import { fetchLatestFeatures } from '../../services/api/model';
 import { fetchScorecard, type Scorecard } from '../../services/api/metrics';
@@ -17,6 +17,12 @@ const SOURCES = 3;
 const REFRESH_MS = 10 * 60 * 1000;
 /** Bu süreden uzun gizli kalan sekme, görünür olur olmaz yeniden çeker. */
 const STALE_AFTER_MS = 5 * 60 * 1000;
+/** Soket bu kadar süredir ons vermediyse fiyat servisten sorulur. */
+const SOCKET_SILENT_MS = 90 * 1000;
+/** Servis spot kotasyonunu 5 sn önbellekler; 10 sn'de bir sormak fiyatı güncel tutar. */
+const LIVE_POLL_MS = 10 * 1000;
+/** Açılışta sokete tanınan süre; sağlıklı soket ilk fiyatı bundan önce yollar. */
+const SOCKET_GRACE_MS = 2500;
 
 export type MarketData = {
   live: FeatureMap; lastClose: number | null;
@@ -115,17 +121,78 @@ export const useMarketData = (): MarketData => {
     };
   }, [refresh]);
 
+  /* Canlı fiyat yedeği. Soket 2026-12-24'te bağlantıyı reddetmeye başladı ve
+     başlık ile ziynet kartları boş kaldı; soket sustuğunda ons (gerçek spot),
+     USD/TRY ve Türkiye altın fiyatları piyasa servisinden alınır. Soket geri
+     gelirse kendi tikleri yine öncelik taşır. */
+  const socketOnsAt = useRef(0);
+  const serviceFeeding = useRef(false);
+  useEffect(() => {
+    let cancelled = false;
+    let busy = false;
+    const poll = async () => {
+      if (busy || document.visibilityState !== 'visible') return;
+      if (Date.now() - socketOnsAt.current < SOCKET_SILENT_MS) return;
+      busy = true;
+      const quotes = await fetchLiveQuotes().catch(() => null);
+      busy = false;
+      if (cancelled || Date.now() - socketOnsAt.current < SOCKET_SILENT_MS) return;
+      if (!quotes) {
+        serviceFeeding.current = false;
+        setHarem(h => ({ ...h, live: false }));
+        setUsdTry(r => ({ ...r, live: false }));
+        return;
+      }
+      serviceFeeding.current = true;
+      const { ons, usdTry: rate } = quotes;
+      setHarem({ alis: ons.alis, satis: ons.satis, time: ons.asOf, live: !ons.stale });
+      setSpot(previous => ({ ...previous, price: ons.satis, time: ons.asOf, live: true }));
+      setHaremTicks(t => (t.at(-1)?.time === ons.asOf.getTime() ? t
+        : [...t.slice(-89), { time: ons.asOf.getTime(), price: ons.satis }]));
+      if (rate) setUsdTry({ alis: rate.alis, satis: rate.satis, time: rate.asOf, live: !rate.stale });
+      const codes = Object.keys(quotes.ziynet);
+      if (codes.length) {
+        const time = quotes.ziynetAsOf ? quotes.ziynetAsOf.toLocaleTimeString('tr-TR') : '';
+        /* Kaynak gün aralığı ve önceki kapanış vermiyor; sıfır "doğrulanamadı" demektir
+           (`domain/quotes.readQuote`), kart o satırları göstermez. Yön son yoklamaya göre. */
+        setZiynet(prev => Object.fromEntries(codes.map(code => {
+          const row = quotes.ziynet[code];
+          const before = prev[code]?.satis;
+          const dir = before == null || before === row.satis ? prev[code]?.dir ?? '' : row.satis > before ? 'up' : 'down';
+          return [code, { ...row, dir, low: 0, high: 0, prev: 0, time }];
+        })));
+      }
+    };
+    const first = window.setTimeout(() => { void poll(); }, SOCKET_GRACE_MS);
+    const timer = window.setInterval(() => { void poll(); }, LIVE_POLL_MS);
+    const onVisible = () => { void poll(); };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(first);
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
+  }, []);
+
   useEffect(() => subscribeHarem(
     update => {
       if (Object.keys(update.quotes).length) setZiynet(prev => ({ ...prev, ...update.quotes }));
       if (update.ons) {
+        socketOnsAt.current = Date.now();
+        serviceFeeding.current = false;
         setHarem({ ...update.ons, time: new Date(), live: true });
         setSpot(previous => ({ ...previous, price: update.ons!.satis, time: new Date(), live: true }));
         setHaremTicks(t => [...t.slice(-89), { time: Date.now(), price: update.ons!.satis }]);
       }
       if (update.usdTry) setUsdTry({ ...update.usdTry, time: new Date(), live: true });
     },
-    () => { setHarem(h => ({ ...h, live: false })); setUsdTry(r => ({ ...r, live: false })); },
+    () => {
+      /* Fiyatı servis besliyorsa soketin her yeniden bağlanma hatası "canlı" durumunu söndürmesin. */
+      if (serviceFeeding.current) return;
+      setHarem(h => ({ ...h, live: false }));
+      setUsdTry(r => ({ ...r, live: false }));
+    },
   ), []);
 
   return useMemo(
