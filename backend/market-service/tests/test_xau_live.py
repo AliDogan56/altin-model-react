@@ -120,3 +120,20 @@ def test_bayat_tablo_stale_ve_capraz_sinama_atlanir():
                      "live-ziynet": tablo(gram=5000.0, age=timedelta(hours=3))})
     out = asyncio.run(svc.live_quotes(now=NOW))
     assert out["ziynet"]["stale"] is True and "ALTIN" in out["ziynet"]["quotes"]
+
+
+def test_ziynet_govdesi_bozuk_gelirse_son_saglam_tablo_kullanilir():
+    """Kaynak dakika başında yarım JSON dönebiliyor; kartlar bir yoklama boyunca boşalmasın."""
+    def taze(gecen: timedelta) -> dict:
+        return {"live-xau": sq(3656.81, 3657.32, age=timedelta(seconds=6) - gecen),
+                "live-usdtry": sq(51.62741, 51.62874, age=timedelta(seconds=6) - gecen)}
+
+    kaynaklar = {**taze(timedelta(0)), "live-ziynet": tablo()}
+    svc, _ = servis(kaynaklar)
+    asyncio.run(svc.live_quotes(now=NOW))
+    kaynaklar["live-ziynet"] = ValueError("Expecting ',' delimiter")
+    out = asyncio.run(svc.live_quotes(now=NOW + timedelta(seconds=40)))
+    assert out["ziynet"]["quotes"]["CEYREK_YENI"]["satis"] == 10051.0 and out["ziynet"]["stale"] is False
+    kaynaklar.update(taze(timedelta(minutes=20)))
+    eski = asyncio.run(svc.live_quotes(now=NOW + timedelta(minutes=20)))
+    assert eski["ziynet"]["stale"] is True and eski["ons"]["stale"] is False

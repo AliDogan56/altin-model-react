@@ -1464,17 +1464,17 @@
   },
   {
     "id": "dolar-endeksi-altin",
-    "keyword": "dolar endeksi altın ilişkisi",
+    "keyword": "dolar endeksi yükselirse altın ne olur",
     "title": "Dolar Endeksi Yükselirse Altın Ne Olur?",
-    "seoTitle": "Dolar Endeksi ve Altın İlişkisi",
-    "updated": "2026-08-22",
-    "summary": "Dolar güçlendiğinde ons altın neden baskılanır, TL bazlı gram altın neden aynı anda yükselebilir? İki bileşenli getiriyi açıklıyoruz.",
+    "seoTitle": "Dolar Endeksi (DXY) Düşerse Altın Ne Olur?",
+    "updated": "2026-12-24",
+    "summary": "Dolar endeksi (DXY) yükselirse ons altın genelde baskılanır, düşerse destek bulur. İlişkinin gücü, istisnaları ve gram altına etkisi tek sayfada.",
     "intro": "Dolar endeksi ile altın arasındaki ters ilişki, piyasadaki en sık tekrarlanan kurallardan biridir ve çoğu zaman doğrudur. Ancak bunun bir korelasyondan çok bir muhasebe ilişkisi olduğunu, ne zaman bozulduğunu ve Türkiye'deki yatırımcı için neden ikiye ayrıldığını bilmek gerekir. Bu yazıda mekanizmayı, ilişkinin sınırlarını ve gram altındaki asimetriyi ele alıyoruz.",
     "sections": [
       {
         "heading": "Dolar endeksi nedir",
         "paragraphs": [
-          "Dolar endeksi, Amerikan dolarının bir grup büyük para birimi karşısındaki değerini tek sayıya indirger. En yaygın versiyonlarında euro en büyük ağırlığı taşır; onu yen, sterlin ve diğerleri izler.",
+          "Dolar endeksi (kısaca DXY), Amerikan dolarının bir grup büyük para birimi karşısındaki değerini tek sayıya indirger. En yaygın versiyonlarında euro en büyük ağırlığı taşır; onu yen, sterlin ve diğerleri izler.",
           "Endeksin yükselmesi doların bu sepet karşısında güçlendiğini, düşmesi zayıfladığını gösterir. Türkiye'deki dolar/TL kuru bu sepette yer almaz.",
           "Bu ayrım kritiktir: doların dünya genelinde güçlenmesi ile dolar/TL kurunun yükselmesi farklı olaylardır ve birbirinden bağımsız gerçekleşebilir."
         ]
@@ -1589,7 +1589,7 @@
     "faq": [
       {
         "q": "Dolar endeksi yükselirse altın düşer mi?",
-        "a": "Genellikle evet. Altın dolarla fiyatlandığı için dolar güçlendiğinde diğer para birimlerinden gelen alıcılar açısından pahalanır ve talep kısılır. Bu ilişki hızlı çalışır ama mutlak değildir."
+        "a": "Genellikle evet. Altın dolarla fiyatlandığı için dolar güçlendiğinde diğer para birimlerinden gelen alıcılar açısından pahalanır ve talep kısılır. Bu ilişki hızlı çalışır ama mutlak değildir. Tersi de geçerlidir: dolar endeksi (DXY) düşerse altın genellikle destek bulur."
       },
       {
         "q": "Dolar endeksi nedir?",
@@ -2623,10 +2623,10 @@
   {
     "id": "altin-destek-direnc",
     "keyword": "ons altın destek direnç seviyeleri",
-    "title": "Ons Altında Destek, Direnç ve Momentum",
-    "seoTitle": "Ons Altında Destek ve Direnç",
-    "updated": "2026-08-22",
-    "summary": "Ons altında destek ve direnç seviyeleri nasıl hesaplanır? Pivot formülleri, S1-S3 ile R1-R3 arasındaki fark ve seviyelerin doğru okunması.",
+    "title": "Ons Altın Destek ve Direnç Seviyeleri",
+    "seoTitle": "Ons Altın Destek Direnç Seviyeleri ve Hesabı",
+    "updated": "2026-12-24",
+    "summary": "Ons altın destek ve direnç seviyeleri (noktaları) nasıl hesaplanır? Pivot formülü, S1-S3 ile R1-R3 farkı; güncel seviyeler canlı pivot tablosunda.",
     "intro": "Destek ve direnç, altın grafiğinde en çok konuşulan ama en çok yanlış anlaşılan iki kavramdır. Bunlar fiyatın çarpıp döneceği duvarlar değil, geçmiş fiyattan formülle çıkarılmış referans noktalarıdır. Bu yazıda seviyelerin nereden geldiğini, hangi formülle hesaplandığını, neden farklı kaynakların farklı sayılar verdiğini ve bir seviyeyi doğru okumanın ne demek olduğunu anlatıyoruz.",
     "sections": [
       {
@@ -2784,7 +2784,7 @@
       }
     ],
     "category": "Tahmin ve Teknik Analiz",
-    "panel": "altin-momentum-gucu"
+    "panel": "altin-pivot-seviyeleri"
   },
   {
     "id": "altin-rsi-nedir",
@@ -3269,9 +3269,9 @@
     "id": "yapay-zeka-altin-tahmini",
     "keyword": "yapay zeka altın tahmini",
     "title": "Yapay Zekâ ile Altın Tahmini Güvenilir mi?",
-    "seoTitle": "Yapay Zekâ ile Altın Tahmini",
-    "updated": "2026-08-22",
-    "summary": "Yapay zekâ altın tahmininde neyi çözer, neyi çözemez? Veri kıtlığı, aşırı öğrenme ve dürüst doğrulamanın ne anlama geldiğini anlatıyoruz.",
+    "seoTitle": "Yapay Zeka Altın Tahmini Ne Kadar Tutuyor?",
+    "updated": "2026-12-24",
+    "summary": "Yapay zeka altın tahmini ne kadar tutuyor? Modelimizin ölçülmüş hata payı ve yön isabeti, hangi vadede güvenilir olduğu ve canlı tahmin paneli.",
     "intro": "\"Yapay zekâ altın fiyatını tahmin ediyor\" cümlesi son yıllarda çok duyuluyor ve çoğu zaman hiçbir ölçüm eşlik etmiyor. Bir modelin işe yarayıp yaramadığı ise duyuruyla değil, daha önce hiç görmediği günlerdeki performansıyla belli olur. Bu yazıda bir yapay zekâ tahmininin nasıl doğrulanacağını, hangi tuzakların yaygın olduğunu ve kendi modelimizin ölçülmüş karnesini paylaşıyoruz.",
     "sections": [
       {
@@ -5710,11 +5710,11 @@
     "id": "bilezik-mi-gram-altin-mi",
     "keyword": "bilezik mi gram altın mı almalı",
     "title": "Bilezik mi Gram Altın mı Almalı?",
-    "seoTitle": "Bilezik mi Gram Altın mı",
-    "updated": "2026-09-01",
+    "seoTitle": "Bilezik mi Gram Altın mı? Aradaki Fark",
+    "updated": "2026-12-24",
     "category": "Hesaplama ve İşçilik",
     "panel": "altin-tl-getirisi",
-    "summary": "Aynı parayla bilezik ve gram altın farklı miktarda saf altın verir. Farkın nereden geldiği, ne zaman bileziğin mantıklı olduğu ve karar tablosu.",
+    "summary": "Bilezik mi gram altın mı almalı? Bilezik gramı ile gram altın arasındaki fark, işçilik kaybı ve hangisinin daha kârlı olduğunu gösteren tablo.",
     "intro": "Aynı parayı bileziğe ve gram altına yatırdığınızda elinize geçen saf altın miktarı farklıdır. Fark iki yerden gelir: bileziğin milyemi daha düşüktür ve işçilik payı belirgin biçimde yüksektir. Bu, bileziğin kötü bir tercih olduğu anlamına gelmez; amacınıza bağlı olarak doğru tercih değişir. Bu yazı farkı sayılarla koyuyor ve kararı hangi soruya bağlamanız gerektiğini anlatıyor.",
     "points": [
       "Gram altının milyemi 0,995, 22 ayar bileziğinki 0,916'dır.",

@@ -91,12 +91,12 @@
   },
   {
     "id": "dolar-endeksi-altin",
-    "keyword": "dolar endeksi altın ilişkisi",
+    "keyword": "dolar endeksi yükselirse altın ne olur",
     "title": "Dolar Endeksi Yükselirse Altın Ne Olur?",
-    "seoTitle": "Dolar Endeksi ve Altın İlişkisi",
-    "summary": "Dolar güçlendiğinde ons altın neden baskılanır, TL bazlı gram altın neden aynı anda yükselebilir? İki bileşenli getiriyi açıklıyoruz.",
+    "seoTitle": "Dolar Endeksi (DXY) Düşerse Altın Ne Olur?",
+    "summary": "Dolar endeksi (DXY) yükselirse ons altın genelde baskılanır, düşerse destek bulur. İlişkinin gücü, istisnaları ve gram altına etkisi tek sayfada.",
     "category": "Fiyatı Etkileyen Faktörler",
-    "updated": "2026-08-22",
+    "updated": "2026-12-24",
     "panel": "tahmine-parametre-katkisi"
   },
   {
@@ -162,12 +162,12 @@
   {
     "id": "altin-destek-direnc",
     "keyword": "ons altın destek direnç seviyeleri",
-    "title": "Ons Altında Destek, Direnç ve Momentum",
-    "seoTitle": "Ons Altında Destek ve Direnç",
-    "summary": "Ons altında destek ve direnç seviyeleri nasıl hesaplanır? Pivot formülleri, S1-S3 ile R1-R3 arasındaki fark ve seviyelerin doğru okunması.",
+    "title": "Ons Altın Destek ve Direnç Seviyeleri",
+    "seoTitle": "Ons Altın Destek Direnç Seviyeleri ve Hesabı",
+    "summary": "Ons altın destek ve direnç seviyeleri (noktaları) nasıl hesaplanır? Pivot formülü, S1-S3 ile R1-R3 farkı; güncel seviyeler canlı pivot tablosunda.",
     "category": "Tahmin ve Teknik Analiz",
-    "updated": "2026-08-22",
-    "panel": "altin-momentum-gucu"
+    "updated": "2026-12-24",
+    "panel": "altin-pivot-seviyeleri"
   },
   {
     "id": "altin-rsi-nedir",
@@ -203,10 +203,10 @@
     "id": "yapay-zeka-altin-tahmini",
     "keyword": "yapay zeka altın tahmini",
     "title": "Yapay Zekâ ile Altın Tahmini Güvenilir mi?",
-    "seoTitle": "Yapay Zekâ ile Altın Tahmini",
-    "summary": "Yapay zekâ altın tahmininde neyi çözer, neyi çözemez? Veri kıtlığı, aşırı öğrenme ve dürüst doğrulamanın ne anlama geldiğini anlatıyoruz.",
+    "seoTitle": "Yapay Zeka Altın Tahmini Ne Kadar Tutuyor?",
+    "summary": "Yapay zeka altın tahmini ne kadar tutuyor? Modelimizin ölçülmüş hata payı ve yön isabeti, hangi vadede güvenilir olduğu ve canlı tahmin paneli.",
     "category": "Tahmin ve Teknik Analiz",
-    "updated": "2026-08-22",
+    "updated": "2026-12-24",
     "panel": "model-isabet-karnesi"
   },
   {
@@ -353,10 +353,10 @@
     "id": "bilezik-mi-gram-altin-mi",
     "keyword": "bilezik mi gram altın mı almalı",
     "title": "Bilezik mi Gram Altın mı Almalı?",
-    "seoTitle": "Bilezik mi Gram Altın mı",
-    "summary": "Aynı parayla bilezik ve gram altın farklı miktarda saf altın verir. Farkın nereden geldiği, ne zaman bileziğin mantıklı olduğu ve karar tablosu.",
+    "seoTitle": "Bilezik mi Gram Altın mı? Aradaki Fark",
+    "summary": "Bilezik mi gram altın mı almalı? Bilezik gramı ile gram altın arasındaki fark, işçilik kaybı ve hangisinin daha kârlı olduğunu gösteren tablo.",
     "category": "Hesaplama ve İşçilik",
-    "updated": "2026-09-01",
+    "updated": "2026-12-24",
     "panel": "altin-tl-getirisi"
   },
   {

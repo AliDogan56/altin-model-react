@@ -219,6 +219,7 @@ def yahoo_to_points(payload: dict) -> dict:
 class MarketDataService:
     def __init__(self) -> None:
         self._cache: dict[str, tuple[float, object]] = {}
+        self._last_ziynet: dict | None = None
 
     async def _get(self, key: str, url: str, ttl: int, *, as_text: bool = False):
         cached = self._cache.get(key)
@@ -373,9 +374,17 @@ class MarketDataService:
         usd_try = await self.usd_try_live(now=now)
         ziynet: dict = {"quotes": {}, "as_of": None, "source": ZIYNET_SOURCE, "stale": True}
         try:
-            ziynet = truncgil_to_ziynet(await self._get("live-ziynet", ZIYNET_URL, ZIYNET_TTL_SECONDS), now=now)
+            payload = await self._get("live-ziynet", ZIYNET_URL, ZIYNET_TTL_SECONDS)
+            ziynet = truncgil_to_ziynet(payload, now=now)
+            self._last_ziynet = payload
         except (httpx.HTTPError, TimeoutError, ValueError, KeyError, TypeError) as error:
+            # Kaynak dakika başında dosyayı yeniden yazarken yarım (ayrıştırılamayan) gövde
+            # dönebiliyor (canlıda ölçüldü 2026-12-24: "Expecting ',' delimiter", sonraki istek
+            # sağlam). Son sağlam tablo kullanılır; yaşı kendi damgasından hesaplanır, yani
+            # 15 dakikayı geçerse yine `stale` olur.
             log.warning("Ziynet fiyat kaynağı okunamadı: %s", error)
+            if self._last_ziynet is not None:
+                ziynet = truncgil_to_ziynet(self._last_ziynet, now=now)
         if usd_try is None and ziynet.get("usd_try"):
             usd_try = {**ziynet["usd_try"], "as_of": ziynet["as_of"], "source": ZIYNET_SOURCE, "kind": "spot",
                        "stale": ziynet["stale"]}

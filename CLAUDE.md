@@ -815,6 +815,23 @@ bağlantıları yalnız menü **açıkken** DOM'da, yani Google'ın işlediği s
 - `hafta-sonu-altin-fiyati` 1 Aralık'ta "tarandı, dizine eklenmedi"ye düştü; canlı test temiz
   (200, kaynaklar tam, konsol boş), teknik sebep bulunamadı
 
+### Eşikteki sayfaların başlıkları sorgulara göre yazıldı (2026-12-24)
+
+Sayfa bazlı sorgu dökümü (son 3 ay) konum 8–12'de duran ama tıklanmayan sayfaları gösterdi; başlık
+etiketi (`seoTitle`), açıklama (`summary`) ve `updated` değişti, URL'ler ve gövde aynı:
+
+- `dolar-endeksi-altin`: "dolar endeksi düşerse altın ne olur" (18 gösterim, konum 7,6) ve "dxy
+  yükselirse altın ne olur" (12; 7,8) sıfır tıklama alıyordu, sayfada **DXY kelimesi hiç geçmiyordu**.
+  Başlık "Dolar Endeksi (DXY) Düşerse Altın Ne Olur?"; ilk bölüme kısaltma, ilk SSS cevabına ters yön eklendi
+- `altin-destek-direnc`: sorgular "seviyeleri / noktaları" diyor; `h1` "Ons Altın Destek ve Direnç
+  Seviyeleri" oldu ve `panel` hedefi momentumdan **pivot sayfasına** çevrildi (arayan güncel seviyeyi istiyor)
+- `yapay-zeka-altin-tahmini`: "yapay zeka altın tahmini" 54 gösterim, konum 9,6, 0 tıklama. Başlık
+  sorgunun yazımıyla ("zeka", şapkasız) ve soruyla: "Yapay Zeka Altın Tahmini Ne Kadar Tutuyor?"
+- `bilezik-mi-gram-altin-mi`: "bilezik gramı ile gram altın arasındaki fark" konum 9–11; açıklama o kalıbı taşıyor
+- `ons-altin-tahmini` rehberi **değiştirilmedi**: 6 sorgu, her biri 1 gösterim; karar verecek veri yok
+  ve `/panel/ons-altin-tahmini` ile aynı başlığa kayma riski var
+- Başlık etiketi 57–63 karakter, açıklama 142–146. Etki ölçümü: aynı sorguların tıklama oranı, en erken 3–4 hafta sonra
+
 ## Sekmeli çalışma alanı ("terminal" yerleşimi, 2026-09-05; 14 Eylül'de koddan yeniden indekslendi)
 
 `DashboardPage` (137 satır) beş sekmeli bir çalışma alanı: **01 Genel bakış** (tahmin kartları +
