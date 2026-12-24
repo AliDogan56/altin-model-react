@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { siteRoutes } from '../../scripts/site-routes.mjs';
 import { PANEL_FEATURES } from '../content/panel';
 import { SITE_ROUTES } from './routes';
+import nginxConf from '../../nginx.conf?raw';
 
 describe('rota tablosu', () => {
   /* Sitemap artık uygulama rotalarının bir **alt kümesi**: içerik taşımayan
@@ -41,5 +42,15 @@ describe('rota tablosu', () => {
       .filter((route: { path: string; lastmod: string }) => route.lastmod === '1999-01-01')
       .map((route: { path: string }) => route.path);
     expect(farkli).toEqual(['/', '/yorum']);
+  });
+
+  /* Tek parçalı sayfalar (/yazar, /karne…) dizin olarak ön render edilir; nginx'te kendi
+     kuralı yoksa `location /` onları eğik çizgili adrese 301 ile yollar ve canonical ile
+     sitemap yönlendirmeye bakar. /karne ilk dağıtımda böyle çıktı (2026-12-24). */
+  it('tek parçalı her sayfa nginx kuralında listelidir', () => {
+    const match = nginxConf.match(/location ~ \^\/\(([a-z|-]+)\)\$ \{/);
+    const listed = new Set((match?.[1] ?? '').split('|'));
+    const single = SITE_ROUTES.filter(r => r.kind === 'page' || r.kind === 'scorecard').map(r => r.path.slice(1));
+    expect(single.filter(slug => !listed.has(slug))).toEqual([]);
   });
 });
