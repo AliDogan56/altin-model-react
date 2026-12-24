@@ -872,6 +872,20 @@ Search Console'da siteye bağlantı veren alan adı **0**. Kaynak gösterilebile
 - Ölçüldü (375 px): taşma 0; "Ölçülen gün" sütunu 560 px altında gizlenir, aksi hâlde en önemli sütun (Durum)
   kaydırmanın arkasında kalıyordu (tablo 403 px, kutu 327 px). 1280 px'te altı sütun, koyu temada okunur
 
+### Eskiyen örnek sayılar ve yıl başlığı (2026-12-24)
+
+- Altı rehberdeki örnek hesap ons 3.400 $ / kur 41,00 üzerinden yazılmıştı (gram 4.482 TL); canlı değerler ~3.650 $ / ~51,6.
+  Örnek **ons 3.600 $ / kur 51,00 → gram 5.903 TL** oldu (22 ayar 5.407, çeyrek 9.463, yarım 18.925, tam 37.850, Ata 39.019).
+  Sayılar altı makalede aynı zincirden gelir; biri değişirse hepsi değişmeli: `ons-gram-altin-hesaplama`,
+  `ceyrek-altin-kac-gram`, `ata-yarim-tam-altin-farki`, `has-altin-milyem-nedir`, `canli-ons-altin-fiyati`, `xauusd-nedir`
+- `gram-altin-2026-senaryolari`: başlık, anahtar kelime ve metin **2027**'ye çevrildi, **URL aynı kaldı** (yönlendirme yok).
+  Senaryo tablosu 3.800–5.000 $ × 45–60 TL idi ve güncel seviyeyi içermiyordu; artık 3.200–4.400 $ × 50–65 TL
+- **Model sayıları canlı karneyle eşitlendi (aynı gün):** 14 rehberde Ağustos artefaktının sayıları duruyordu (7g yön %60–63,
+  30g beceri +%26,3 / +%21,3, ağırlık 0,92/0,64/0,13/0,08, bant ±%6,8). Hepsi `xauusd-mlp-20260903T201722Z` karnesine çekildi:
+  7g MAE %2,43 · yön yok · ağırlık 0 (kapalı); 14g %3,16 · %62,1 · +%2,1 · 0,14; 30g %4,53 · %70,1 · +%17,0 · 0,37 · bant ±%7,3.
+  "Bugün 14 gün görüş yok" cümleleri "7 ve 14 gün" oldu. **Bu sayılar statik metindir**: model yeniden eğitilince
+  `scorecard-snapshot.json` ile birlikte bu rehberler de taranmalı (arama deseni: `%70,1`, `%4,53`, `±%7,3`, `0,14`, `+%17,0`)
+
 ## Sekmeli çalışma alanı ("terminal" yerleşimi, 2026-09-05; 14 Eylül'de koddan yeniden indekslendi)
 
 `DashboardPage` (137 satır) beş sekmeli bir çalışma alanı: **01 Genel bakış** (tahmin kartları +

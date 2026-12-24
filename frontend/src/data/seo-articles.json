@@ -4,7 +4,7 @@
     "keyword": "canlı ons altın fiyatı",
     "title": "Canlı Ons Altın Fiyatı Nasıl Okunur?",
     "seoTitle": "Canlı Ons Altın Fiyatı Nasıl Okunur",
-    "updated": "2026-08-22",
+    "updated": "2026-12-24",
     "summary": "Canlı ons altın fiyatı nereden gelir, neden her kaynakta biraz farklıdır ve alış-satış makası ne anlama gelir? Piyasa saatleri ve doğru okuma.",
     "intro": "Canlı ons altın fiyatı, saniyeler içinde değişen bir sayıdır ve baktığınız kaynağa göre birkaç dolar farklılık gösterir. Bu fark bir hata değil, altın piyasasının yapısından kaynaklanır: altının tek bir merkezi borsası yoktur. Bu yazıda fiyatın nereden geldiğini, alış ile satış arasındaki farkın ne anlattığını, piyasanın hangi saatlerde açık olduğunu ve canlı fiyatı doğru okumanın ne demek olduğunu anlatıyoruz.",
     "sections": [
@@ -73,7 +73,7 @@
       {
         "heading": "Canlı fiyatı doğru okuma",
         "paragraphs": [
-          "Canlı fiyatın en yanıltıcı yanı, saniyelik hareketlerin önemli görünmesidir. Beş dolarlık bir sıçrama ekranda dramatik durur ama yüzde 0,15'lik bir harekettir; günlük gürültü aralığının içindedir.",
+          "Canlı fiyatın en yanıltıcı yanı, saniyelik hareketlerin önemli görünmesidir. Beş dolarlık bir sıçrama ekranda dramatik durur ama yüzde 0,14'lük bir harekettir; günlük gürültü aralığının içindedir.",
           "Anlamlı bir okuma için hareketi bir referansa oturtmak gerekir: günün açılışına göre nerede, haftanın aralığında nerede, pivot seviyelerine göre nerede.",
           "Panel bu referansları canlı fiyatın yanında tutar. Gün içi aralık, dönem pivotları ve modelin vade beklentisi aynı ekranda durur; böylece anlık bir sayı yerine konumu okursunuz."
         ]
@@ -134,7 +134,7 @@
       },
       {
         "q": "Beş dolarlık hareket önemli mi?",
-        "a": "Genellikle hayır. 3.400 dolar seviyesinde beş dolar, yüzde 0,15'lik bir harekettir ve günlük gürültü aralığının içindedir. Anlam için hareketi gün içi aralığa ve pivot seviyelerine göre okumak gerekir."
+        "a": "Genellikle hayır. 3.600 dolar seviyesinde beş dolar, yüzde 0,14'lük bir harekettir ve günlük gürültü aralığının içindedir. Anlam için hareketi gün içi aralığa ve pivot seviyelerine göre okumak gerekir."
       }
     ],
     "category": "Temel Kavramlar",
@@ -145,7 +145,7 @@
     "keyword": "has altın nedir milyem ne demek",
     "title": "Has Altın ve Milyem Ne Demektir?",
     "seoTitle": "Has Altın ve Milyem Nedir",
-    "updated": "2026-08-22",
+    "updated": "2026-12-24",
     "summary": "Has altın saf altındır, milyem ise saflığın binde cinsinden ifadesidir. 995, 916 ve 750 ayar karşılıklarını ve gram fiyatı hesabındaki rolünü açıklıyoruz.",
     "intro": "Kuyumcu vitrininde \"has altın\", \"22 ayar\", \"916 milyem\" gibi ifadeler yan yana durur ve çoğu kişi bunların aynı şeyi farklı biçimde söylediğini sanır. Oysa ayar ve milyem aynı büyüklüğün iki ölçeğidir, has altın ise bu ölçeğin en üst ucudur. Bu üçünü ayırt etmek, bir ürünün gerçekte ne kadar altın içerdiğini ve dolayısıyla ne etmesi gerektiğini hesaplayabilmenin ön koşuludur.",
     "sections": [
@@ -242,7 +242,7 @@
         "paragraphs": [
           "Bir ürünün ham altın değeri iki adımda bulunur. Önce bir gram saf altının lira fiyatı hesaplanır: ons × dolar kuru ÷ 31,1035.",
           "Sonra bu sayı ürünün saf altın gramıyla çarpılır. Saf altın gramı ise toplam ağırlık × milyem katsayısıdır. Çeyrek altın için 1,75 × 0,916 = 1,603 gram.",
-          "Ons 3.400 dolar ve kur 41,00 lira iken gram saf altın 4.482 lira eder; çeyreğin ham değeri 4.482 × 1,603 = 7.185 lira olur. Kuyumcu fiyatı bunun üzerinde olacaktır ve aradaki fark işçilik ile satıcı payıdır."
+          "Ons 3.600 dolar ve kur 51,00 lira iken gram saf altın 5.903 lira eder; çeyreğin ham değeri 5.903 × 1,603 = 9.463 lira olur. Kuyumcu fiyatı bunun üzerinde olacaktır ve aradaki fark işçilik ile satıcı payıdır."
         ]
       },
       {
@@ -312,7 +312,7 @@
     "keyword": "ons gram altın hesaplama",
     "title": "Ons'tan Gram Altına Hesaplama",
     "seoTitle": "Ons Gram Altın Hesaplama",
-    "updated": "2026-09-01",
+    "updated": "2026-12-24",
     "summary": "Ons fiyatından TL gram altın fiyatına geçiş formülü, 31,1035 böleni, ayar katsayıları ve kuyumcu fiyatıyla aranızda neden fark oluştuğu adım adım anlatılıyor.",
     "intro": "Ons fiyatını gören ama kuyumcuda gram fiyatı duyan herkes aynı çeviriyi yapmak zorunda kalır. Hesap üç sabit ve iki değişkenden oluşur ve bir kez öğrendiğinizde ekrandaki dolar fiyatının vitrindeki lira fiyatına nasıl döndüğünü kendiniz doğrulayabilirsiniz. Bu yazıda formülü, ayar katsayılarını, ters yönde hesabı ve kuyumcu fiyatıyla aranızdaki farkın nereden geldiğini adım adım anlatıyoruz.",
     "sections": [
@@ -375,9 +375,9 @@
       {
         "heading": "Adım adım örnek",
         "paragraphs": [
-          "Ons 3.400 dolar, dolar/TL 41,00 olsun. İlk adımda bir onsun lira karşılığını buluruz: 3.400 × 41,00 = 139.400 lira.",
-          "İkinci adımda bunu 31,1035'e böleriz: 139.400 ÷ 31,1035 = 4.482 lira. Bu, bir gram has altının teorik değeridir.",
-          "22 ayar için 0,916 ile çarparız: 4.482 × 0,916 = 4.106 lira. Çeyrek altın için ise 1,603 ile çarparız: 4.482 × 1,603 = 7.185 lira."
+          "Ons 3.600 dolar, dolar/TL 51,00 olsun. İlk adımda bir onsun lira karşılığını buluruz: 3.600 × 51,00 = 183.600 lira.",
+          "İkinci adımda bunu 31,1035'e böleriz: 183.600 ÷ 31,1035 = 5.903 lira. Bu, bir gram has altının teorik değeridir.",
+          "22 ayar için 0,916 ile çarparız: 5.903 × 0,916 = 5.407 lira. Çeyrek altın için ise 1,603 ile çarparız: 5.903 × 1,603 = 9.463 lira."
         ]
       },
       {
@@ -444,7 +444,7 @@
         "heading": "Ters yönde hesap: gramdan onsa",
         "paragraphs": [
           "Elinizde gram fiyatı varsa ons fiyatını bulmak da mümkündür: gram fiyatı × 31,1035 ÷ dolar kuru.",
-          "Örnek: gram has altın 4.482 lira ve kur 41,00 ise 4.482 × 31,1035 ÷ 41,00 = 3.400 dolar. Bu, kuyumcunun ilan ettiği gram fiyatının hangi ons seviyesine karşılık geldiğini gösterir.",
+          "Örnek: gram has altın 5.903 lira ve kur 51,00 ise 5.903 × 31,1035 ÷ 51,00 = 3.600 dolar. Bu, kuyumcunun ilan ettiği gram fiyatının hangi ons seviyesine karşılık geldiğini gösterir.",
           "Bu ters hesap bir kontrol aracıdır. Çıkan ons değeri gerçek piyasa fiyatının belirgin üzerindeyse, aradaki fark kuyumcunun marjıdır."
         ]
       },
@@ -484,7 +484,7 @@
     "faq": [
       {
         "q": "Ons gram altın hesaplaması adım adım nasıl yapılır?",
-        "a": "Ons fiyatını dolar kuruyla çarpıp 31,1035'e bölersiniz. Örneğin 3.400 dolar ons ve 41,00 kur, gram has altın için 4.482 lira eder."
+        "a": "Ons fiyatını dolar kuruyla çarpıp 31,1035'e bölersiniz. Örneğin 3.600 dolar ons ve 51,00 kur, gram has altın için 5.903 lira eder."
       },
       {
         "q": "Neden 31,1035'e bölünüyor?",
@@ -492,7 +492,7 @@
       },
       {
         "q": "22 ayar gram altın nasıl hesaplanır?",
-        "a": "Önce has altın gram fiyatını bulun, sonra 0,916 ile çarpın. Örneğin 4.482 lira gram has altın, 22 ayarda 4.106 lira eder."
+        "a": "Önce has altın gram fiyatını bulun, sonra 0,916 ile çarpın. Örneğin 5.903 lira gram has altın, 22 ayarda 5.407 lira eder."
       },
       {
         "q": "Çeyrek altın hesabında hangi çarpan kullanılır?",
@@ -523,7 +523,7 @@
     "keyword": "XAUUSD nedir",
     "title": "XAUUSD Nedir, Ons Fiyatı Ne Anlama Gelir?",
     "seoTitle": "XAUUSD Nedir",
-    "updated": "2026-08-22",
+    "updated": "2026-12-24",
     "summary": "XAUUSD, bir troy ons altının dolar fiyatıdır. Sembolün anlamını, işlem saatlerini, alış-satış makasını ve Türkiye'deki gram altınla ilişkisini açıklıyoruz.",
     "intro": "XAUUSD, altın fiyatını uluslararası piyasada gördüğünüz sembolün adıdır ve tek bir şeyi anlatır: bir troy ons altının kaç Amerikan doları ettiği. Sembolün yapısını anladığınızda, farklı platformlarda gördüğünüz sayıların neden birbirine yakın ama tam aynı olmadığını ve Türkiye'deki gram altınla nasıl bağlandığını da anlarsınız.",
     "sections": [
@@ -605,7 +605,7 @@
       {
         "heading": "Fiyatı doğru okumak",
         "paragraphs": [
-          "XAUUSD'de bir dolarlık hareket, 3.400 seviyesinde yüzde 0,03'lük bir değişimdir. Ekranda dramatik görünen sıçramaların çoğu günlük gürültü aralığının içindedir.",
+          "XAUUSD'de bir dolarlık hareket, 3.600 seviyesinde yüzde 0,03'lük bir değişimdir. Ekranda dramatik görünen sıçramaların çoğu günlük gürültü aralığının içindedir.",
           "Anlamlı okuma için hareketi bir referansa oturtmak gerekir: günün açılışına göre nerede, haftanın aralığında nerede, pivot seviyelerine göre nerede.",
           "Panelde XAUUSD canlı olarak izlenir ve yanında gün içi aralık, dönem pivotları ve modelin vade beklentisi durur. Böylece anlık bir sayı yerine fiyatın konumunu okursunuz."
         ]
@@ -669,7 +669,7 @@
     "keyword": "ata altın yarım tam altın farkı",
     "title": "Ata, Yarım ve Tam Altın Arasındaki Fark",
     "seoTitle": "Ata Yarım ve Tam Altın Farkı",
-    "updated": "2026-08-22",
+    "updated": "2026-12-24",
     "summary": "Ata, yarım ve tam altının gramajları, 916 milyem ayarı ve saf altın karşılıkları. Fiyat farkı nereden gelir, hangisi ne zaman uygun olur?",
     "intro": "Ata, yarım ve tam altın aynı aileden gelir: hepsi 916 milyem ayarındadır ve aynı ons fiyatından türer. Aralarındaki fark ağırlıktan, basım standardından ve piyasada gördükleri ilgiden kaynaklanır. Bu yazıda hangisinin kaç gram olduğunu, saf altın karşılıklarını, fiyat farkının nereden geldiğini ve hangi durumda hangisinin daha uygun düştüğünü ele alıyoruz.",
     "sections": [
@@ -774,7 +774,7 @@
         "heading": "Fiyatı kendiniz doğrulama",
         "paragraphs": [
           "Bir ürünün makul fiyatlanıp fiyatlanmadığını anlamak için ham altın değerini hesaplayın: gram saf altın fiyatı × ürünün saf altın gramı.",
-          "Ons 3.400 dolar ve kur 41,00 iken gram saf altın 4.482 lira eder. Buna göre çeyreğin ham değeri 7.185, yarımın 14.369, tamın 28.739, Ata'nın 29.626 lira olur.",
+          "Ons 3.600 dolar ve kur 51,00 iken gram saf altın 5.903 lira eder. Buna göre çeyreğin ham değeri 9.463, yarımın 18.925, tamın 37.850, Ata'nın 39.019 lira olur.",
           "Panelin ziynet bölümü bu hesabı canlı yapar: her ürün için satış fiyatını, hesaplanmış ham altın değerini ve aradaki işçilik payını yüzde olarak yan yana gösterir."
         ]
       }
@@ -818,7 +818,7 @@
       },
       {
         "q": "Ziynet altınının fiyatını nasıl doğrularım?",
-        "a": "Gram saf altın fiyatını ürünün saf altın gramıyla çarpın. Ons 3.400 dolar ve kur 41,00 iken çeyreğin ham değeri yaklaşık 7.185 lira olur; vitrin fiyatı bunun üzerindedir."
+        "a": "Gram saf altın fiyatını ürünün saf altın gramıyla çarpın. Ons 3.600 dolar ve kur 51,00 iken çeyreğin ham değeri yaklaşık 9.463 lira olur; vitrin fiyatı bunun üzerindedir."
       }
     ],
     "category": "Gram ve Ziynet Altın",
@@ -829,7 +829,7 @@
     "keyword": "çeyrek altın kaç gram",
     "title": "Çeyrek Altın Kaç Gram ve Nasıl Fiyatlanır?",
     "seoTitle": "Çeyrek Altın Kaç Gram",
-    "updated": "2026-08-22",
+    "updated": "2026-12-24",
     "summary": "Çeyrek altın 1,75 gram gelir ama içinde 1,603 gram saf altın vardır. Yarım, tam ve Ata altının gram karşılıkları, eski-yeni farkı ve fiyat hesabı.",
     "intro": "Çeyrek altının kaç gram olduğu sorusunun tek bir cevabı yok gibi görünür, çünkü ortada iki ayrı sayı dolaşır: 1,75 gram ve 1,60 gram. İkisi de doğrudur ama farklı şeyi ölçerler. Birincisi sikkenin toplam ağırlığı, ikincisi içindeki saf altın miktarıdır. Aradaki fark, sikkenin ayarından gelir ve çeyrek altının fiyatının neden gram altının tam 1,75 katı olmadığını da açıklar.",
     "sections": [
@@ -908,7 +908,7 @@
         "paragraphs": [
           "Çeyrek altının teorik değeri üç adımda bulunur. Önce ons altının dolar fiyatını Türk lirasına çevirir, sonra grama indirger, sonra ürünün saf altın miktarıyla çarparsınız.",
           "Gram saf altın fiyatı = ons fiyatı × dolar kuru ÷ 31,1035. Buradaki 31,1035 bir troy onsun gram karşılığıdır. Çıkan sayıyı 1,603 ile çarptığınızda çeyreğin ham altın değerini bulursunuz.",
-          "Örnek: ons 3.400 dolar ve kur 41,00 lira ise gram saf altın 4.482 lira eder. Çeyreğin ham değeri 4.482 × 1,603 = 7.185 lira olur. Kuyumcuda göreceğiniz satış fiyatı bunun üzerinde olacaktır; aradaki fark işçilik ve satıcı payıdır."
+          "Örnek: ons 3.600 dolar ve kur 51,00 lira ise gram saf altın 5.903 lira eder. Çeyreğin ham değeri 5.903 × 1,603 = 9.463 lira olur. Kuyumcuda göreceğiniz satış fiyatı bunun üzerinde olacaktır; aradaki fark işçilik ve satıcı payıdır."
         ],
         "list": {
           "ordered": true,
@@ -1316,7 +1316,7 @@
     "keyword": "altın güvenli liman mı",
     "title": "Altın Gerçekten Güvenli Liman mı?",
     "seoTitle": "Altın Güvenli Liman mı",
-    "updated": "2026-08-22",
+    "updated": "2026-12-24",
     "summary": "Altın kriz anlarında her zaman yükselmez. Likidite sıkışması dönemlerinde neden satıldığını ve korumanın hangi vadede çalıştığını açıklıyoruz.",
     "intro": "Altının güvenli liman olduğu, piyasa hakkında en sık tekrarlanan cümlelerden biri. Doğruluk payı var ama cümle olduğu gibi alındığında yanıltıcı: altın her krizde koruma sağlamaz ve sağladığı korumanın da bir bedeli vardır. Bu yazıda \"güvenli liman\" ifadesinin ne anlama geldiğini, hangi koşullarda geçerli olduğunu ve nerede kırıldığını ele alıyoruz.",
     "sections": [
@@ -1397,7 +1397,7 @@
         "paragraphs": [
           "Altın faiz ödemez, temettü dağıtmaz. Elde tutmanın taşıma maliyeti, o parayı faiz getiren bir varlıkta değerlendirmekten vazgeçmektir.",
           "Fiziki altında buna saklama ve sigorta maliyeti eklenir. Ayrıca giriş-çıkış maliyeti vardır: ölçtüğümüz kadarıyla ziynet ürünlerinde makas ve işçilik payı yüzde 1–2 aralığındadır.",
-          "Bir de oynaklık bedeli var. Modelin 30 günlük belirsizlik bandı yaklaşık artı eksi yüzde 6,8'dir; \"güvenli\" sıfatı fiyat istikrarı anlamına gelmez."
+          "Bir de oynaklık bedeli var. Modelin 30 günlük belirsizlik bandı yaklaşık artı eksi yüzde 7,3'tür; \"güvenli\" sıfatı fiyat istikrarı anlamına gelmez."
         ]
       },
       {
@@ -1423,7 +1423,7 @@
       "Karşı taraf ve para birimi krizlerinde güçlü, likidite krizlerinin ilk günlerinde zayıf çalışır.",
       "Enflasyona karşı koruma otomatik değil, reel faize bağlıdır.",
       "Korumanın bedeli var: faiz getirmez, saklama maliyeti taşır, giriş-çıkışı pahalıdır.",
-      "30 günlük belirsizlik bandı yaklaşık ±%6,8; \"güvenli\" fiyat istikrarı anlamına gelmez."
+      "30 günlük belirsizlik bandı yaklaşık ±%7,3; \"güvenli\" fiyat istikrarı anlamına gelmez."
     ],
     "faq": [
       {
@@ -1456,7 +1456,7 @@
       },
       {
         "q": "Güvenli liman demek değer kaybetmez mi demek?",
-        "a": "Hayır. Altın kısa vadede yüzde on değer kaybedebilir ve bu olağan bir dalgalanmadır. Modelin 30 günlük belirsizlik bandı yaklaşık ±%6,8'dir."
+        "a": "Hayır. Altın kısa vadede yüzde on değer kaybedebilir ve bu olağan bir dalgalanmadır. Modelin 30 günlük belirsizlik bandı yaklaşık ±%7,3'tür."
       }
     ],
     "category": "Fiyatı Etkileyen Faktörler",
@@ -1824,7 +1824,7 @@
     "keyword": "merkez bankaları altın alımı",
     "title": "Merkez Bankası Alımları Altını Nasıl Etkiler?",
     "seoTitle": "Merkez Bankalarının Altın Alımı",
-    "updated": "2026-08-22",
+    "updated": "2026-12-24",
     "summary": "Merkez bankası altın alımları fiyata duyarsız ve süreklidir. Talep tabanı oluşturması, düşüşleri sınırlaması ve makro ilişkileri nasıl bastırdığını anlatıyoruz.",
     "intro": "Son yıllarda altın talebinin en istikrarlı bileşeni merkez bankaları oldu. Bu talebin diğerlerinden ayıran özelliği fiyata duyarsız olması: bir merkez bankası altın pahalandı diye alımını kesmez. Bu yazıda alımların nedenini, fiyat üzerindeki etkisinin neden yavaş ama kalıcı olduğunu ve bu etkiyi takip etmenin yollarını ele alıyoruz.",
     "sections": [
@@ -1914,7 +1914,7 @@
         "paragraphs": [
           "Merkez bankası alımları bir alım satım sinyali üretmez; ne zaman ve ne kadar alındığını zamanında bilemezsiniz.",
           "Ürettiği şey bir bağlamdır: altındaki düşüşlerin neden beklenenden sığ kaldığını açıklar ve uzun vadeli zeminin nispeten sağlam olduğunu söyler.",
-          "Bu bağlam kısa vadeli kararlara çevrilemez. Modelin ölçtüğü en güçlü vade 30 gündür ve orada bile ortalama yanılma yüzde 4,22'dir; yıllar ölçeğinde çalışan bir faktör, aylık kararlara doğrudan girdi olmaz."
+          "Bu bağlam kısa vadeli kararlara çevrilemez. Modelin ölçtüğü en güçlü vade 30 gündür ve orada bile ortalama yanılma yüzde 4,53'tür; yıllar ölçeğinde çalışan bir faktör, aylık kararlara doğrudan girdi olmaz."
         ],
         "list": {
           "items": [
@@ -1985,7 +1985,7 @@
     "keyword": "ons altın neden düşüyor",
     "title": "Ons Altın Neden Düşüyor?",
     "seoTitle": "Ons Altın Neden Düşüyor",
-    "updated": "2026-09-01",
+    "updated": "2026-12-24",
     "summary": "Her düşüş trend dönüşü değildir. Geçici geri çekilmeyi gerçek dönüşten ayırma yöntemi ve düşüşü hangi göstergenin sürüklediğini dolar cinsinden gösteren panel.",
     "intro": "Altın düştüğünde açıklama genellikle o günün manşetinden devşirilir. Oysa düşüşlerin arkasında birkaç ayrı mekanizma vardır ve hangisinin çalıştığını bilmek, hareketin kalıcı bir yön değişimi mi yoksa geçici bir geri çekilme mi olduğunu ayırt etmenizi sağlar. Bu yazıda başlıca sebepleri, her birinin tipik süresini ve bir düşüşün ne kadar derin olabileceğini nasıl çerçeveleyeceğinizi ele alıyoruz.",
     "sections": [
@@ -2065,7 +2065,7 @@
       {
         "heading": "Düşüşün derinliğini çerçevelemek",
         "paragraphs": [
-          "\"Ne kadar düşebilir\" sorusunun kesin bir cevabı yoktur ama ölçülmüş bir çerçevesi vardır. Modelin 30 günlük belirsizlik bandı yaklaşık artı eksi yüzde 6,8'dir.",
+          "\"Ne kadar düşebilir\" sorusunun kesin bir cevabı yoktur ama ölçülmüş bir çerçevesi vardır. Modelin 30 günlük belirsizlik bandı yaklaşık artı eksi yüzde 7,3'tür.",
           "Bu, bir ay sonrası için makul aralığın mevcut fiyatın yaklaşık yüzde yedi altı ile yüzde yedi üstü arasında olduğunu söyler. Bunun dışına çıkan hareketler olağandışıdır ama imkânsız değildir.",
           "Pivot seviyeleri de bir çerçeve sunar. Önceki tamamlanmış dönemin verisinden hesaplanan S1, S2 ve S3 seviyeleri, düşüşün hangi basamaklarda tepki üretebileceğini gösterir. Bunlar duvar değildir; güçlü trendlerde arka arkaya kırılırlar."
         ]
@@ -2093,7 +2093,7 @@
         "paragraphs": [
           "En yaygın hata, düşüşün ilk gününde panikle satmak veya son gününde kaçırma korkusuyla almaktır. İkisi de aynı davranışın iki yüzüdür ve ortalama maliyeti bozar.",
           "İkinci hata, tek bir haberden yola çıkıp yön değiştirmektir. Haber kaynaklı hareketlerin önemli kısmı günler içinde geri alınır.",
-          "Modelin ölçülmüş karnesi burada gerçekçi bir sınır çizer: 30 günlük vadede ortalama yanılma yüzde 4,22'dir. Yani düşüşün nerede biteceğine dair kesin bir sayı, model açısından bile mevcut değildir."
+          "Modelin ölçülmüş karnesi burada gerçekçi bir sınır çizer: 30 günlük vadede ortalama yanılma yüzde 4,53'tür. Yani düşüşün nerede biteceğine dair kesin bir sayı, model açısından bile mevcut değildir."
         ]
       }
     ],
@@ -2102,7 +2102,7 @@
       "Doların güçlenmesi ons altını hızla düşürür ama gram altını düşürmeyebilir.",
       "Risk iştahının artması, önceki korku primini geri verdirir; bu bir normalleşmedir.",
       "Kâr satışları keskin ama kısa ömürlüdür; toparlanma eğilimi yüksektir.",
-      "30 günlük belirsizlik bandı yaklaşık ±%6,8; düşüş derinliğinin çerçevesi budur.",
+      "30 günlük belirsizlik bandı yaklaşık ±%7,3; düşüş derinliğinin çerçevesi budur.",
       "Kalıcılık testi: düşüşü birden fazla makro gösterge destekliyor mu?"
     ],
     "faq": [
@@ -2116,7 +2116,7 @@
       },
       {
         "q": "Altın ne kadar düşebilir?",
-        "a": "Kesin bir sayı yok ama ölçülmüş bir çerçeve var: modelin 30 günlük belirsizlik bandı yaklaşık ±%6,8. Bir ay sonrası için makul aralık budur; dışına çıkan hareketler olağandışıdır ama imkânsız değildir."
+        "a": "Kesin bir sayı yok ama ölçülmüş bir çerçeve var: modelin 30 günlük belirsizlik bandı yaklaşık ±%7,3. Bir ay sonrası için makul aralık budur; dışına çıkan hareketler olağandışıdır ama imkânsız değildir."
       },
       {
         "q": "Ons altın düşerken gram altın neden düşmüyor?",
@@ -2128,7 +2128,7 @@
       },
       {
         "q": "Düşüşte alım yapmalı mıyım?",
-        "a": "Bu site yatırım tavsiyesi vermez. Ölçüm şunu söylüyor: en güçlü vadede bile ortalama yanılma yüzde 4,22 ve yön isabeti yüzde 70 civarında; düşüşün nerede biteceğine dair kesin bir sayı model açısından da yok."
+        "a": "Bu site yatırım tavsiyesi vermez. Ölçüm şunu söylüyor: en güçlü vadede bile ortalama yanılma yüzde 4,53 ve yön isabeti yüzde 70 civarında; düşüşün nerede biteceğine dair kesin bir sayı model açısından da yok."
       },
       {
         "q": "Destek seviyeleri düşüşü durdurur mu?",
@@ -2147,7 +2147,7 @@
     "keyword": "ons altın neden yükseliyor",
     "title": "Ons Altın Neden Yükseliyor?",
     "seoTitle": "Ons Altın Neden Yükseliyor",
-    "updated": "2026-09-01",
+    "updated": "2026-12-24",
     "summary": "Yükselişi asıl hangi etkenin taşıdığı görünmez. Reel faiz, dolar ve merkez bankası alımını ayırt etme yolu; göstergelerin bugünkü katkısı dolar cinsinden.",
     "intro": "Altın yükseldiğinde ortaya çıkan açıklamalar genellikle o günün manşetinden devşirilir. Oysa yükselişlerin arkasında birkaç ayrı mekanizma vardır ve hangisinin çalıştığını bilmek, hareketin kalıcı mı geçici mi olduğunu ayırt etmenizi sağlar. Bu yazıda yükselişin başlıca nedenlerini, her birinin tipik süresini ve bir yükselişin sağlamlığını nasıl test edeceğinizi anlatıyoruz.",
     "sections": [
@@ -2254,7 +2254,7 @@
         "heading": "Yükselişte alım yapmak",
         "paragraphs": [
           "Yükselen bir piyasada alım yapmanın sorunu psikolojiktir: hareket ne kadar hızlıysa \"kaçırma\" hissi o kadar güçlüdür ve karar o kadar aceleye gelir.",
-          "Modelin ölçülmüş karnesi burada gerçekçi bir çerçeve sunar. En güçlü vadede bile yön isabeti yüzde 70 civarındadır ve ortalama yanılma yüzde 4,22'dir; yani tahmin doğru yönde olsa bile büyüklüğü sıkça şaşar.",
+          "Modelin ölçülmüş karnesi burada gerçekçi bir çerçeve sunar. En güçlü vadede bile yön isabeti yüzde 70 civarındadır ve ortalama yanılma yüzde 4,53'tür; yani tahmin doğru yönde olsa bile büyüklüğü sıkça şaşar.",
           "Bu belirsizlik karşısında tek bir ana bahis oynamak yerine alımı zamana yaymak, yükseliş dönemlerinde özellikle korunaklıdır. Bu bir yatırım tavsiyesi değil, belirsizliğin yönetilmesine dair bir gözlemdir."
         ]
       }
@@ -2290,7 +2290,7 @@
       },
       {
         "q": "Yükselişte altın almalı mıyım?",
-        "a": "Bu site yatırım tavsiyesi vermez. Söyleyebileceğimiz şey ölçüm: en güçlü vadede bile yön isabeti yüzde 70 civarında ve ortalama yanılma yüzde 4,22. Bu belirsizlik düzeyinde tek bir ana bahis oynamak risklidir."
+        "a": "Bu site yatırım tavsiyesi vermez. Söyleyebileceğimiz şey ölçüm: en güçlü vadede bile yön isabeti yüzde 70 civarında ve ortalama yanılma yüzde 4,53. Bu belirsizlik düzeyinde tek bir ana bahis oynamak risklidir."
       },
       {
         "q": "Yükselişin nedenini nasıl anlarım?",
@@ -2470,7 +2470,7 @@
     "keyword": "altın ATR oynaklık",
     "title": "ATR ile Altında Oynaklık Nasıl Ölçülür?",
     "seoTitle": "ATR ile Altında Oynaklık",
-    "updated": "2026-08-22",
+    "updated": "2026-12-24",
     "summary": "ATR altında günlük ortalama hareket genişliğini ölçer. Pozisyon büyüklüğü, stop mesafesi ve belirsizlik bandı belirlemede nasıl kullanıldığını açıklıyoruz.",
     "intro": "ATR, altının bir günde ortalama ne kadar yol aldığını ölçer. Yön söylemez, büyüklük söyler — ve bu tam olarak risk hesabı yapmak için gereken bilgidir. Bu yazıda ATR'ın nasıl hesaplandığını, oynaklıktan farkını, hangi kararlarda kullanıldığını ve modelin belirsizlik bandını nasıl ölçeklendirdiğini anlatıyoruz.",
     "sections": [
@@ -2554,7 +2554,7 @@
         "heading": "Model oynaklığı nasıl kullanıyor",
         "paragraphs": [
           "Modelin on dokuz girdisinden ikisi doğrudan bu boyutu ölçer: ATR ve 20 günlük oynaklık. Ağ bunları kullanarak piyasanın hangi rejimde olduğunu öğrenir.",
-          "Daha önemlisi, oynaklık belirsizlik bandını ölçeklendirir. Band temelde modelin geçmiş katman dışı hatalarının yüzde 80'inin içine düştüğü genişliktir; 30 günlük vadede yaklaşık artı eksi yüzde 6,8.",
+          "Daha önemlisi, oynaklık belirsizlik bandını ölçeklendirir. Band temelde modelin geçmiş katman dışı hatalarının yüzde 80'inin içine düştüğü genişliktir; 30 günlük vadede yaklaşık artı eksi yüzde 7,3.",
           "Ancak bu sabit bir sayı değildir. Tahmin anında güncel oynaklığın eğitim dönemi oynaklığına oranı hesaplanır ve band bu oranla çarpılır. Piyasa sakinken band daralır, çalkantılıyken genişler. Oran aşırı uçlara gitmesin diye 0,75 ile 2,0 arasında kırpılır."
         ]
       },
@@ -2952,7 +2952,7 @@
     "keyword": "ons altın tahmini",
     "title": "Ons Altın Tahmini Nasıl Yapılır?",
     "seoTitle": "Ons Altın Tahmini Nasıl Yapılır",
-    "updated": "2026-08-22",
+    "updated": "2026-12-24",
     "summary": "Ons altın tahmini nasıl yapılır, hangi vadede güvenilir olur ve bir modelin isabeti nasıl ölçülür? Ölçülmüş hata payları ve yön isabetiyle.",
     "intro": "Ons altın tahmini yapan çok kaynak var; kaçının tuttuğunu ölçen az. Bu yazı tahmin üretmenin nasıl işlediğini, hangi vadede anlamlı olduğunu ve bir tahmine güvenip güvenmeyeceğinize nasıl karar vereceğinizi anlatıyor. Kendi modelimizin ölçülmüş karnesini de gizlemeden paylaşıyoruz: nerede işe yaradığını da, hangi vadede söyleyecek bir şeyi olmadığını da.",
     "sections": [
@@ -2972,7 +2972,7 @@
           "Sonuçta her vade 500'den fazla bağımsız günde ölçülür. Aşağıdaki sayılar o sınavın sonucudur, iddia değil."
         ],
         "table": {
-          "caption": "Modelin katman dışı ölçülmüş performansı (Ağustos 2026)",
+          "caption": "Modelin katman dışı ölçülmüş performansı (Aralık 2026)",
           "columns": [
             "Vade",
             "Ortalama yanılma",
@@ -2983,24 +2983,24 @@
           "rows": [
             [
               "7 gün",
-              "%2,32",
-              "%63,5",
-              "+%3,9",
-              "±%3,5"
+              "%2,43",
+              "—",
+              "%0,0",
+              "±%3,6"
             ],
             [
               "14 gün",
-              "%3,17",
-              "%62,4",
-              "+%1,9",
+              "%3,16",
+              "%62,1",
+              "+%2,1",
               "±%4,9"
             ],
             [
               "30 gün",
-              "%4,22",
+              "%4,53",
               "%70,1",
-              "+%26,3",
-              "±%6,8"
+              "+%17,0",
+              "±%7,3"
             ]
           ]
         }
@@ -3008,16 +3008,16 @@
       {
         "heading": "\"Basit kurala üstünlük\" neden en önemli sütun",
         "paragraphs": [
-          "Yön isabetinin yüzde 63 çıkması kulağa iyi gelir, ama tek başına aldatıcıdır. Altın uzun vadede yukarı eğilimli olduğu için \"her zaman yükselir\" diyen bir kural bile yüzde 55 civarında tutturur.",
-          "Bu yüzden asıl referansımız \"fiyat olduğu yerde kalır\" kuralıdır. Model bu referansı ne kadar geçiyorsa gerçek katkısı odur. 30 günlük vadede yüzde 26'lık üstünlük anlamlı bir farktır; 14 günlük vadedeki yüzde 1,9 ise gürültüden ayırt edilemez.",
-          "Model bir vadede referansı anlamlı biçimde geçemiyorsa o vadenin ağırlığını kendisi kısar. Bugün 14 günlük vadenin ağırlığı 0,13'tür ve panel orada fiyat tahmini yerine açıkça \"görüş yok\" gösterir. Sayı üretip güven telkin etmek daha kolay olurdu; doğru olan bu değil."
+          "Yön isabetinin yüzde 62 çıkması kulağa iyi gelir, ama tek başına aldatıcıdır. Altın uzun vadede yukarı eğilimli olduğu için \"her zaman yükselir\" diyen bir kural bile yüzde 55 civarında tutturur.",
+          "Bu yüzden asıl referansımız \"fiyat olduğu yerde kalır\" kuralıdır. Model bu referansı ne kadar geçiyorsa gerçek katkısı odur. 30 günlük vadede yüzde 17'lik üstünlük anlamlı bir farktır; 14 günlük vadedeki yüzde 2,1 ise gürültüden ayırt edilemez.",
+          "Model bir vadede referansı anlamlı biçimde geçemiyorsa o vadenin ağırlığını kendisi kısar. Bugün 7 günlük vadenin ağırlığı sıfır, 14 günlük vadeninki 0,14'tür ve panel ikisinde de fiyat tahmini yerine açıkça \"görüş yok\" gösterir. Sayı üretip güven telkin etmek daha kolay olurdu; doğru olan bu değil."
         ]
       },
       {
         "heading": "Hangi vade ne kadar anlamlı",
         "paragraphs": [
           "Ölçümlerimizde en güçlü vade 30 gündür: hem yön isabeti hem basit kurala üstünlük orada en yüksek. Bunun sezgisel bir açıklaması var; makro göstergelerin altın üzerindeki etkisi günler içinde değil haftalar içinde ortaya çıkar.",
-          "7 günlük vade ikinci sıradadır. Kısa vadede fiyatı sürükleyen şey büyük ölçüde momentum ve oynaklıktır; model bunu kısmen yakalar ama katkısı sınırlı kalır.",
+          "7 günlük vade en kırılgan olanıdır. Kısa vadede fiyatı sürükleyen şey büyük ölçüde momentum ve oynaklıktır; model bunu bazı eğitimlerde yakaladı, son eğitimde ise basit kuralı geçemedi ve bu vade kapandı.",
           "14 günlük vade ilginç bir boşluktur: kısa vadenin momentum sinyali zayıflamış, uzun vadenin makro sinyali henüz olgunlaşmamıştır. Modelin orada söyleyecek bir şeyi yok ve bunu ölçüm gösteriyor."
         ]
       },
@@ -3033,7 +3033,7 @@
         "heading": "Belirsizlik bandı ne anlama geliyor",
         "paragraphs": [
           "Tek bir sayı olarak sunulan tahmin yanıltıcıdır. Modelin çıktısı bir nokta değil, bir aralıktır ve panel bunu her zaman aralıkla birlikte gösterir.",
-          "Band, modelin geçmişteki katman dışı hatalarının dağılımından türetilir: hataların yüzde 80'inin içine düştüğü genişlik alınır. 30 günlük vadede bu genişlik yaklaşık ±%6,8'dir.",
+          "Band, modelin geçmişteki katman dışı hatalarının dağılımından türetilir: hataların yüzde 80'inin içine düştüğü genişlik alınır. 30 günlük vadede bu genişlik yaklaşık ±%7,3'tür.",
           "Band sabit değildir; güncel oynaklığa göre ölçeklenir. Piyasa sakinken daralır, çalkantılıyken genişler. Bandın genişlemesi modelin kötüleştiği anlamına gelmez; belirsizliğin arttığını dürüstçe bildirdiği anlamına gelir."
         ]
       },
@@ -3066,15 +3066,15 @@
     "points": [
       "Model 19 göstergeden 7, 14 ve 30 günlük getiriyi tahmin eder; her vade ayrı eğitilir.",
       "Ölçüm, modelin hiç görmediği 500'den fazla günde yapılır; veri sızıntısı temizlenir.",
-      "Yön isabeti 7 günde %63,5, 14 günde %62,4, 30 günde %70,1 ölçülmüştür.",
-      "Asıl kriter basit kurala üstünlüktür: 30 günde +%26,3, 14 günde yalnızca +%1,9.",
-      "14 günlük vadenin ağırlığı 0,13'tür; panel orada tahmin yerine \"görüş yok\" gösterir.",
+      "Yön isabeti 14 günde %62,1, 30 günde %70,1 ölçülmüştür; 7 günlük vade kapalıdır.",
+      "Asıl kriter basit kurala üstünlüktür: 30 günde +%17,0, 14 günde yalnızca +%2,1.",
+      "7 günlük vadenin ağırlığı sıfır, 14 günlük vadeninki 0,14'tür; panel ikisinde de \"görüş yok\" gösterir.",
       "Altı aylık ve yıl sonu tahmini vermiyoruz; ölçülemeyen bir sayı üretmek yanıltıcıdır."
     ],
     "faq": [
       {
         "q": "Ons altın tahmini ne kadar güvenilir?",
-        "a": "Vadeye göre değişir. Ölçümlerimizde 30 günlük vade en güçlüsüdür: yön isabeti %70,1 ve basit kurala üstünlüğü +%26,3. 14 günlük vadede model neredeyse hiçbir katkı sağlamıyor ve panel orada tahmin göstermiyor."
+        "a": "Vadeye göre değişir. Ölçümlerimizde 30 günlük vade en güçlüsüdür: yön isabeti %70,1 ve basit kurala üstünlüğü +%17,0. 7 ve 14 günlük vadelerde model basit kuralı anlamlı biçimde geçemiyor ve panel orada tahmin göstermiyor."
       },
       {
         "q": "Model hangi verilerle çalışıyor?",
@@ -3082,7 +3082,7 @@
       },
       {
         "q": "Tahminin hata payı ne kadar?",
-        "a": "Ortalama yanılma 7 günde %2,32, 14 günde %3,17, 30 günde %4,22 ölçülmüştür. Panelde her tahmin ayrıca bir belirsizlik bandıyla sunulur; 30 gün için bu band yaklaşık ±%6,8'dir."
+        "a": "Ortalama yanılma 7 günde %2,43, 14 günde %3,16, 30 günde %4,53 ölçülmüştür. Panelde her tahmin ayrıca bir belirsizlik bandıyla sunulur; 30 gün için bu band yaklaşık ±%7,3'tür."
       },
       {
         "q": "Neden 6 aylık veya yıl sonu tahmini yok?",
@@ -3094,7 +3094,7 @@
       },
       {
         "q": "\"Görüş yok\" ne demek?",
-        "a": "Model o vadede basit bir referans kuralını geçemediğinde kendi ağırlığını kısar. Panel bu durumda sayı göstermek yerine açıkça görüş bildirmediğini yazar. Bugün 14 günlük vade bu durumdadır."
+        "a": "Model o vadede basit bir referans kuralını geçemediğinde kendi ağırlığını kısar. Panel bu durumda sayı göstermek yerine açıkça görüş bildirmediğini yazar. Bugün 7 ve 14 günlük vadeler bu durumdadır."
       },
       {
         "q": "Belirsizlik bandı neye göre değişiyor?",
@@ -3113,7 +3113,7 @@
     "keyword": "ons altın yıl sonu tahmini",
     "title": "Ons Altın Yıl Sonu Tahmini Nasıl Okunur?",
     "seoTitle": "Ons Altın Yıl Sonu Tahmini",
-    "updated": "2026-08-22",
+    "updated": "2026-12-24",
     "summary": "Kurumların yıl sonu altın hedefleri neden bu kadar farklı çıkar? Uzun vadeli tahminin ölçüm sorunu ve bir yıl sonu hedefini değerlendirirken sorulacak sorular.",
     "intro": "Her yılın başında büyük kurumlar altın için yıl sonu hedefleri açıklar ve bu hedefler çoğu zaman birbirinden yüzlerce dolar farklı çıkar. Bu bir tutarsızlık değil, uzun vadeli tahminin doğasıdır. Bu yazıda farkın nereden geldiğini, bir yıl sonu hedefini nasıl okumanız gerektiğini ve neden biz böyle bir sayı üretmediğimizi anlatıyoruz.",
     "sections": [
@@ -3180,8 +3180,8 @@
         "heading": "Biz neden yıl sonu hedefi vermiyoruz",
         "paragraphs": [
           "Sebep matematiksel değil, dürüstlükle ilgili. Ölçemediğimiz bir sayıyı üretip önünüze koymak, ona hak etmediği bir güven kazandırırdı.",
-          "Panelde gördüğünüz her tahminin arkasında 500'den fazla bağımsız gözlem var ve isabeti açıkça yazılı: 7 günde ortalama yanılma yüzde 2,32, 14 günde yüzde 3,17, 30 günde yüzde 4,22.",
-          "Model bir vadede basit bir referans kuralını geçemediğinde kendi ağırlığını kısar ve panel orada tahmin yerine \"görüş yok\" gösterir. Bugün 14 günlük vade tam olarak bu durumda. Bir yıl sonrası için de aynı dürüstlük geçerli: söyleyecek ölçülmüş bir şeyimiz yok."
+          "Panelde gördüğünüz her tahminin arkasında 500'den fazla bağımsız gözlem var ve isabeti açıkça yazılı: 7 günde ortalama yanılma yüzde 2,43, 14 günde yüzde 3,16, 30 günde yüzde 4,53.",
+          "Model bir vadede basit bir referans kuralını geçemediğinde kendi ağırlığını kısar ve panel orada tahmin yerine \"görüş yok\" gösterir. Bugün 7 ve 14 günlük vadeler tam olarak bu durumda. Bir yıl sonrası için de aynı dürüstlük geçerli: söyleyecek ölçülmüş bir şeyimiz yok."
         ]
       },
       {
@@ -3225,7 +3225,7 @@
       "Farklı çıkmalarının nedeni farklı makro varsayımlar ve farklı senaryo olasılıklarıdır.",
       "5 yıllık veride yaklaşık 5 bağımsız yıllık pencere vardır; bu sayı ölçüme yetmez.",
       "Modelimizin 30 günlük vadesi 529 bağımsız günde ölçülmüştür.",
-      "Ölçemediğimiz bir sayı üretmiyoruz; 14 günlük vadede bile \"görüş yok\" diyoruz.",
+      "Ölçemediğimiz bir sayı üretmiyoruz; 7 ve 14 günlük vadelerde bile \"görüş yok\" diyoruz.",
       "Hedef yerine gerekçeye bakın: hangi faiz, dolar ve enflasyon patikası varsayılmış?"
     ],
     "faq": [
@@ -3251,7 +3251,7 @@
       },
       {
         "q": "En uzun hangi vadede tahmin veriyorsunuz?",
-        "a": "30 gün. Bu vade 529 bağımsız günde ölçülmüştür: ortalama yanılma yüzde 4,22, yön isabeti yüzde 70,1, basit kurala üstünlük yüzde 26,3."
+        "a": "30 gün. Bu vade 529 bağımsız günde ölçülmüştür: ortalama yanılma yüzde 4,53, yön isabeti yüzde 70,1, basit kurala üstünlük yüzde 17,0."
       },
       {
         "q": "Yıl sonu hedefi yerine neye bakmalıyım?",
@@ -3301,7 +3301,7 @@
         "heading": "Karnenin okunması",
         "paragraphs": [
           "Aşağıdaki sayılar bizim modelimizin katman dışı ölçümleridir; her vade 500'den fazla bağımsız günde sınanmıştır.",
-          "En önemli sütun sonuncusudur. Yön isabetinin yüzde 63 çıkması kulağa iyi gelir ama altın uzun vadede yukarı eğilimli olduğu için \"her zaman yükselir\" diyen bir kural bile yüzde 55 civarında tutturur. Asıl soru, hiçbir bilgi kullanmayan basit bir kuralı geçip geçmediğidir."
+          "En önemli sütun sonuncusudur. Yön isabetinin yüzde 62 çıkması kulağa iyi gelir ama altın uzun vadede yukarı eğilimli olduğu için \"her zaman yükselir\" diyen bir kural bile yüzde 55 civarında tutturur. Asıl soru, hiçbir bilgi kullanmayan basit bir kuralı geçip geçmediğidir."
         ],
         "table": {
           "caption": "Modelin katman dışı ölçülmüş performansı",
@@ -3317,26 +3317,26 @@
             [
               "7 gün",
               "537",
-              "%2,32",
-              "%63,5",
-              "+%3,9",
-              "0,92"
+              "%2,43",
+              "—",
+              "%0,0",
+              "0,00"
             ],
             [
               "14 gün",
               "535",
-              "%3,17",
-              "%62,4",
-              "+%1,9",
-              "0,13"
+              "%3,16",
+              "%62,1",
+              "+%2,1",
+              "0,14"
             ],
             [
               "30 gün",
               "529",
-              "%4,22",
+              "%4,53",
               "%70,1",
-              "+%26,3",
-              "0,64"
+              "+%17,0",
+              "0,37"
             ]
           ]
         }
@@ -3345,7 +3345,7 @@
         "heading": "Ağırlık ne demek ve neden önemli",
         "paragraphs": [
           "Son sütundaki ağırlık, modelin kendi çıktısına ne kadar güvendiğini gösterir. Katman dışı tahminlerin gerçekleşen getiriyle regresyon eğiminden hesaplanır ve sıfır ile bir arasına kırpılır.",
-          "Ağırlığı 0,2'nin altındaki bir vadede ağın katkısı neredeyse tamamen kısılmıştır. Bugün 14 günlük vadenin ağırlığı 0,13'tür ve panel orada fiyat tahmini yerine açıkça \"görüş yok\" gösterir.",
+          "Ağırlığı 0,2'nin altındaki bir vadede ağın katkısı neredeyse tamamen kısılmıştır. Bugün 7 günlük vadenin ağırlığı sıfır, 14 günlük vadeninki 0,14'tür ve panel ikisinde de fiyat tahmini yerine açıkça \"görüş yok\" gösterir.",
           "Bu bir eksiklik değil, bir tasarım tercihidir. Sayı üretip güven telkin etmek daha kolay olurdu; model orada söyleyecek bir şey bulamıyorsa bunu söylemek daha doğrudur."
         ]
       },
@@ -3390,8 +3390,8 @@
       "Tek geçerli ölçüm, modelin hiç görmediği günlerdeki performansıdır.",
       "Hedef örtüşmesi temizlenmezse geleceğe ait bilgi eğitime sızar.",
       "Yön isabeti tek başına aldatıcıdır; asıl kriter basit kurala üstünlüktür.",
-      "Ağırlığı 0,2 altındaki vadede panel \"görüş yok\" gösterir — bugün 14 gün böyledir.",
-      "Ölçülmüş sonuç: 30 günde yön %70,1 ve basit kurala üstünlük +%26,3."
+      "Ağırlığı 0,2 altındaki vadede panel \"görüş yok\" gösterir — bugün 7 ve 14 gün böyledir.",
+      "Ölçülmüş sonuç: 30 günde yön %70,1 ve basit kurala üstünlük +%17,0."
     ],
     "faq": [
       {
@@ -3404,15 +3404,15 @@
       },
       {
         "q": "Modelin isabet oranı nedir?",
-        "a": "Yön isabeti 7 günde yüzde 63,5, 14 günde yüzde 62,4, 30 günde yüzde 70,1. Ortalama yanılma sırasıyla yüzde 2,32, 3,17 ve 4,22. Her vade 500'den fazla bağımsız günde ölçülmüştür."
+        "a": "Yön isabeti 14 günde yüzde 62,1, 30 günde yüzde 70,1; 7 günlük vade kapalı olduğu için orada yön ölçümü yok. Ortalama yanılma 7, 14 ve 30 günde sırasıyla yüzde 2,43, 3,16 ve 4,53. Her vade 500'den fazla bağımsız günde ölçülmüştür."
       },
       {
         "q": "Yön isabeti yüzde 70 iyi mi?",
-        "a": "Tek başına aldatıcıdır. Altın uzun vadede yukarı eğilimli olduğu için \"her zaman yükselir\" diyen bir kural bile yüzde 55 civarında tutturur. Asıl kriter basit bir kuralı ne kadar geçtiğidir; 30 günde bu üstünlük yüzde 26,3'tür."
+        "a": "Tek başına aldatıcıdır. Altın uzun vadede yukarı eğilimli olduğu için \"her zaman yükselir\" diyen bir kural bile yüzde 55 civarında tutturur. Asıl kriter basit bir kuralı ne kadar geçtiğidir; 30 günde bu üstünlük yüzde 17,0'dır."
       },
       {
         "q": "Model bir vadede neden hiç tahmin göstermiyor?",
-        "a": "Model o vadede basit referans kuralını geçemediğinde kendi ağırlığını kısar. Ağırlık 0,2'nin altına düştüğünde panel sayı göstermez. Bugün 14 günlük vadenin ağırlığı 0,13'tür."
+        "a": "Model o vadede basit referans kuralını geçemediğinde kendi ağırlığını kısar. Ağırlık 0,2'nin altına düştüğünde panel sayı göstermez. Bugün 7 günlük vadenin ağırlığı sıfır, 14 günlük vadeninki 0,14'tür."
       },
       {
         "q": "Veri sızıntısı nedir?",
@@ -3435,7 +3435,7 @@
     "keyword": "altın alım zamanı nasıl belirlenir",
     "title": "Altın Alım Zamanı Nasıl Belirlenir?",
     "seoTitle": "Altın Alım Zamanı Nasıl Belirlenir",
-    "updated": "2026-08-22",
+    "updated": "2026-12-24",
     "summary": "Altın alımında tek bir doğru an yoktur. Kademeli alım, oynaklık ve makas maliyeti üzerinden zamanlama yaklaşımını ve tahminin gerçek sınırlarını açıklıyoruz.",
     "intro": "\"Ne zaman almalı\" sorusu, altın hakkında en sık sorulan ve en zor cevaplanan sorudur. Zor olmasının nedeni bilgi eksikliği değil, sorunun yapısı: kısa vadeli fiyat hareketinin büyük kısmı önceden bilinemez. Bu yazıda zamanlamanın gerçek sınırlarını, maliyet tarafının neden zamanlamadan daha belirleyici olabileceğini ve karar vermeyi kolaylaştıran çerçeveleri ele alıyoruz.",
     "sections": [
@@ -3444,7 +3444,7 @@
         "paragraphs": [
           "Bir alım anını doğru seçebilmek için fiyatın kısa vadede ne yapacağını bilmek gerekir. Bunun ne kadar mümkün olduğunu ölçtük.",
           "Modelin en güçlü vadesi 30 gündür ve orada yön isabeti yüzde 70,1'dir. Kulağa iyi gelir ama şu demektir: on karardan üçünde yön yanlıştır.",
-          "Ortalama yanılma da yüzde 4,22'dir; yani yön doğru olsa bile büyüklük sıkça şaşar. Bu sayılar bir başarısızlık göstergesi değil, problemin doğasının ölçüsüdür. Zamanlamayı kesin bir bilim gibi sunan her yaklaşım bu gerçeği gizliyor demektir."
+          "Ortalama yanılma da yüzde 4,53'tür; yani yön doğru olsa bile büyüklük sıkça şaşar. Bu sayılar bir başarısızlık göstergesi değil, problemin doğasının ölçüsüdür. Zamanlamayı kesin bir bilim gibi sunan her yaklaşım bu gerçeği gizliyor demektir."
         ]
       },
       {
@@ -3528,7 +3528,7 @@
         "heading": "Vade sorusu her şeyden önce gelir",
         "paragraphs": [
           "Zamanlamadan önce cevaplanması gereken soru şudur: bu paraya ne zaman ihtiyacınız olacak?",
-          "Bir yıldan kısa vadede oynaklık aleyhinize çalışır. Modelin 30 günlük belirsizlik bandı yaklaşık artı eksi yüzde 6,8'dir; kısa vadede bu genişlik, giriş-çıkış maliyetiyle birleştiğinde kararı anlamsızlaştırabilir.",
+          "Bir yıldan kısa vadede oynaklık aleyhinize çalışır. Modelin 30 günlük belirsizlik bandı yaklaşık artı eksi yüzde 7,3'tür; kısa vadede bu genişlik, giriş-çıkış maliyetiyle birleştiğinde kararı anlamsızlaştırabilir.",
           "Uzun vadede ise tek bir günün fiyatı önemini yitirir. Bu yüzden zamanlama sorusunun ağırlığı, vade uzadıkça azalır."
         ]
       },
@@ -3560,7 +3560,7 @@
       },
       {
         "q": "Düşüşte mi almalı yükselişte mi?",
-        "a": "Bu site tavsiye vermez. Ölçüm şunu söylüyor: düşüşün nerede biteceğine dair kesin bir sayı model açısından da yok, çünkü 30 günlük belirsizlik bandı yaklaşık ±%6,8."
+        "a": "Bu site tavsiye vermez. Ölçüm şunu söylüyor: düşüşün nerede biteceğine dair kesin bir sayı model açısından da yok, çünkü 30 günlük belirsizlik bandı yaklaşık ±%7,3."
       },
       {
         "q": "Makas zamanlamadan daha mı önemli?",
@@ -4085,7 +4085,7 @@
     "keyword": "altın mı dolar mı",
     "title": "Altın mı Dolar mı: Neye Göre Karşılaştırılır?",
     "seoTitle": "Altın mı Dolar mı",
-    "updated": "2026-08-22",
+    "updated": "2026-12-24",
     "summary": "Altın mı dolar mı sorusunun cevabı vadeye ve amaca bağlı. İki varlığın Türkiye'deki ilişkisi, örtüşme, ayrışma ve karar çerçevesi.",
     "intro": "Türkiye'de tasarrufunu korumak isteyen herkesin karşılaştığı ikilem budur. Sorunun tek bir doğru cevabı yok, çünkü altın ve dolar aynı işi yapmaz. Üstelik Türkiye'de bu iki varlık birbirinin alternatifi olmaktan çok, biri diğerinin içinde yer alır: gram altın fiyatının kendisi dolar kurunu içerir. Bu yazıda ilişkiyi, ayrıştıkları noktaları ve kararı hangi soruların belirlediğini açıklıyoruz.",
     "sections": [
@@ -4153,7 +4153,7 @@
         "paragraphs": [
           "Altın dolardan belirgin biçimde daha oynaktır. Ons altında yüzde iki-üçlük günlük hareketler olağandır; dolar/TL bu büyüklükte günlük hareketleri çok daha seyrek gösterir.",
           "Bu oynaklık iki yönlüdür. Altının hızlı kazandırdığı dönemler, hızlı kaybettirdiği dönemlerle aynı özelliğin sonucudur.",
-          "Modelin ölçtüğü belirsizlik bandı bu farkı somutlaştırır: 30 günlük vadede ons altın için band yaklaşık ±%6,8'dir. Yani bir ay sonrası için makul aralık, mevcut fiyatın yüzde yedi altı ile yüzde yedi üstü arasındadır."
+          "Modelin ölçtüğü belirsizlik bandı bu farkı somutlaştırır: 30 günlük vadede ons altın için band yaklaşık ±%7,3'tür. Yani bir ay sonrası için makul aralık, mevcut fiyatın yüzde yedi altı ile yüzde yedi üstü arasındadır."
         ]
       },
       {
@@ -4161,7 +4161,7 @@
         "paragraphs": [
           "Karar büyük ölçüde vadeye bağlıdır. Birkaç ay içinde ihtiyaç duyacağınız para için altın uygun değildir; makas, işçilik payı ve oynaklık kısa vadede aleyhinize çalışır.",
           "Bir yılın üzerindeki vadelerde altının oynaklığı ortalamaya yaklaşır ve enflasyona karşı koruma işlevi daha görünür hâle gelir.",
-          "Kısa vadeli tahminler bu kararı çözmez. En güçlü ölçülmüş vademiz olan 30 günde bile ortalama yanılma yüzde 4,22'dir; bu, bir ay sonrası için verilen sayının sıkça şaştığı anlamına gelir."
+          "Kısa vadeli tahminler bu kararı çözmez. En güçlü ölçülmüş vademiz olan 30 günde bile ortalama yanılma yüzde 4,53'tür; bu, bir ay sonrası için verilen sayının sıkça şaştığı anlamına gelir."
         ]
       },
       {
@@ -4195,7 +4195,7 @@
       "Gram altın dolar kurunu içerir; altın almak dolardan vazgeçmek değildir.",
       "Doların küresel gücü ile dolar/TL kuru ayrı şeylerdir ve ayrışmayı belirler.",
       "Dolar likittir ve faiz getirir; altın karşı taraf riski taşımaz ama faiz getirmez.",
-      "Altın dolardan belirgin biçimde daha oynaktır; 30 günlük band yaklaşık ±%6,8.",
+      "Altın dolardan belirgin biçimde daha oynaktır; 30 günlük band yaklaşık ±%7,3.",
       "Kısa vadede altının giriş-çıkış maliyeti kararı anlamsızlaştırabilir.",
       "Karar getiri tahminine değil, vadeye ve risk toleransına bağlıdır."
     ],
@@ -4218,7 +4218,7 @@
       },
       {
         "q": "Altın dolardan ne kadar oynak?",
-        "a": "Belirgin biçimde daha oynak. Ons altında yüzde iki-üçlük günlük hareketler olağandır. Modelin 30 günlük belirsizlik bandı yaklaşık ±%6,8'dir; yani bir ay sonrası için makul aralık oldukça geniştir."
+        "a": "Belirgin biçimde daha oynak. Ons altında yüzde iki-üçlük günlük hareketler olağandır. Modelin 30 günlük belirsizlik bandı yaklaşık ±%7,3'tür; yani bir ay sonrası için makul aralık oldukça geniştir."
       },
       {
         "q": "İkisini birden tutmak mantıklı mı?",
@@ -4575,7 +4575,7 @@
     "keyword": "gram altın tahmini",
     "title": "Gram Altın Tahmini Nasıl Yapılır?",
     "seoTitle": "Gram Altın Tahmini",
-    "updated": "2026-09-01",
+    "updated": "2026-12-24",
     "category": "Gram Altın ve Kur",
     "panel": "altin-tl-getirisi",
     "summary": "Gram altın tahmini tek değil iki tahmin gerektirir: ons altın ve dolar kuru. İkisini ayırmadan verilen gram hedeflerinin neden ölçülemediğini anlatıyoruz.",
@@ -4583,7 +4583,7 @@
     "points": [
       "Gram altın fiyatı ons ve kurun çarpımıdır; gram tahmini iki tahmin gerektirir.",
       "Bu sitedeki model yalnızca ons altını (XAU/USD) tahmin eder, kuru tahmin etmez.",
-      "Modelin 30 günlük yön isabeti 529 bağımsız günde %72,6 olarak ölçüldü.",
+      "Modelin 30 günlük yön isabeti 529 bağımsız günde %70,1 olarak ölçüldü.",
       "Kur tahmini eklenmeden verilen gram hedefinin hata payı ölçülemez.",
       "Doğru kullanım: ons tahminini alıp kuru senaryo olarak değiştirmek.",
       "İki belirsizlik çarpıldığı için gram bandı ons bandından her zaman geniştir."
@@ -4655,23 +4655,23 @@
           "rows": [
             [
               "7 gün",
-              "%2,39",
-              "%60,3",
-              "%2,5",
+              "%2,43",
+              "—",
+              "%0,0",
               "537"
             ],
             [
               "14 gün",
-              "%3,17",
-              "%61,7",
-              "%1,3",
+              "%3,16",
+              "%62,1",
+              "%2,1",
               "535"
             ],
             [
               "30 gün",
-              "%4,41",
-              "%72,6",
-              "%21,3",
+              "%4,53",
+              "%70,1",
+              "%17,0",
               "529"
             ]
           ]
@@ -4740,7 +4740,7 @@
       },
       {
         "q": "Gram altın tahmini için hangi vade en anlamlı?",
-        "a": "Ons tarafında en yüksek ölçülen üstünlük 30 günlük vadededir; yön isabeti 529 günde %72,6 çıkmıştır. Daha kısa vadelerde modelin basit kurala üstünlüğü belirgin biçimde azalır."
+        "a": "Ons tarafında en yüksek ölçülen üstünlük 30 günlük vadededir; yön isabeti 529 günde %70,1 çıkmıştır. Daha kısa vadelerde modelin basit kurala üstünlüğü belirgin biçimde azalır."
       },
       {
         "q": "Gram altın bandı neden ons bandından geniş olmalı?",
@@ -4910,13 +4910,13 @@
   },
   {
     "id": "gram-altin-2026-senaryolari",
-    "keyword": "gram altın 2026 tahmini",
-    "title": "Gram Altın 2026: Hedef Değil Senaryo Tablosu",
-    "seoTitle": "Gram Altın 2026 Senaryoları",
-    "updated": "2026-09-01",
+    "keyword": "gram altın 2027 tahmini",
+    "title": "Gram Altın 2027: Hedef Değil Senaryo Tablosu",
+    "seoTitle": "Gram Altın 2027 Senaryoları",
+    "updated": "2026-12-24",
     "category": "Gram Altın ve Kur",
     "panel": "ons-altin-tahmini",
-    "summary": "2026 için tek bir gram altın rakamı vermiyoruz. Bunun yerine ons ve kur varsayımlarını açıkça yazan bir senaryo tablosu ve nasıl okunacağı burada.",
+    "summary": "2027 için tek bir gram altın rakamı vermiyoruz. Bunun yerine ons ve kur varsayımlarını açıkça yazan bir senaryo tablosu ve nasıl okunacağı burada.",
     "intro": "Yıl sonu gram altın hedefleri her yıl yayımlanır ve aralarındaki fark çoğu zaman binlerce liradır. Bunun sebebi tahmincilerin beceriksizliği değil, sorunun yapısıdır: gram hedefi iki ayrı varsayım gerektirir ve bu varsayımlar genellikle yazılmaz. Biz tek rakam vermek yerine varsayımları görünür kılan bir tablo kuruyoruz ve tablonun neden bir tahmin olmadığını açıkça söylüyoruz.",
     "points": [
       "Uzun vadeli gram hedefi iki varsayım gerektirir ve ikisi de açıkça yazılmalıdır.",
@@ -4928,7 +4928,7 @@
     ],
     "sections": [
       {
-        "heading": "Neden tek bir 2026 rakamı vermiyoruz",
+        "heading": "Neden tek bir 2027 rakamı vermiyoruz",
         "paragraphs": [
           "Bir yıl sonrası için gram altın hedefi vermek, hem altının hem kurun bir yıl sonraki seviyesini bilmeyi gerektirir. Bu iki tahminin de isabetini ölçmek gerekir ve bir yıllık vadede ölçüm neredeyse imkânsızdır: elinizde birbirinden bağımsız yalnızca birkaç yıl vardır.",
           "Bu sitedeki modelin en uzun vadesi 30 gündür ve o vadenin isabeti 529 bağımsız gün üzerinde ölçülmüştür. Bir yıllık vadede aynı ölçümü yapmak için onlarca yıllık veri gerekirdi ve o veri de bugünkü para politikası rejimini yansıtmazdı.",
@@ -4945,39 +4945,39 @@
           "caption": "Ons ve kur bileşimlerine göre saf gram altın karşılığı (TL)",
           "columns": [
             "Ons / Kur",
-            "45 TL",
             "50 TL",
             "55 TL",
-            "60 TL"
+            "60 TL",
+            "65 TL"
           ],
           "rows": [
             [
-              "3.800 $",
-              "5.498",
-              "6.109",
-              "6.720",
-              "7.331"
+              "3.200 $",
+              "5.144",
+              "5.659",
+              "6.173",
+              "6.687"
             ],
             [
-              "4.200 $",
-              "6.077",
-              "6.752",
-              "7.427",
-              "8.102"
+              "3.600 $",
+              "5.787",
+              "6.366",
+              "6.945",
+              "7.523"
             ],
             [
-              "4.600 $",
-              "6.655",
-              "7.395",
-              "8.134",
-              "8.874"
+              "4.000 $",
+              "6.430",
+              "7.073",
+              "7.716",
+              "8.359"
             ],
             [
-              "5.000 $",
-              "7.234",
-              "8.038",
-              "8.842",
-              "9.645"
+              "4.400 $",
+              "7.073",
+              "7.780",
+              "8.488",
+              "9.195"
             ]
           ]
         }
@@ -4985,7 +4985,7 @@
       {
         "heading": "Tabloyu okumanın doğru yolu",
         "paragraphs": [
-          "Tablodaki en öğretici şey hücrelerin kendisi değil, satır ve sütun boyunca ne kadar hızlı değiştikleridir. Ons sabitken kurun beş lira artması gram fiyatını yüzde onun üzerinde değiştirir. Aynı şekilde kur sabitken onsun dört yüz dolar artması da benzer büyüklükte bir etki yapar.",
+          "Tablodaki en öğretici şey hücrelerin kendisi değil, satır ve sütun boyunca ne kadar hızlı değiştikleridir. Ons sabitken kurun beş lira artması gram fiyatını yaklaşık yüzde on değiştirir. Aynı şekilde kur sabitken onsun dört yüz dolar artması da benzer büyüklükte bir etki yapar.",
           "Bu, gram hedefinin kur varsayımına ne kadar duyarlı olduğunu gösterir. Bir yerde \"gram altın yıl sonunda şu olur\" cümlesini gördüğünüzde, o cümlenin arkasındaki kur varsayımını sorun; genellikle rakamın yarısından fazlasını o varsayım taşır.",
           "Köşegen boyunca ilerlemek de öğreticidir: aynı gram sonucuna hem \"altın çok yükseldi, kur durdu\" hem de \"altın düştü, kur fırladı\" senaryolarıyla ulaşabilirsiniz. Sonuç aynı, anlam bambaşkadır."
         ]
@@ -5007,20 +5007,20 @@
           "rows": [
             [
               "7 gün",
-              "%60,3",
+              "—",
               "± %3,6",
               "537"
             ],
             [
               "14 gün",
-              "%61,7",
+              "%62,1",
               "± %4,9",
               "535"
             ],
             [
               "30 gün",
-              "%72,6",
-              "± %6,9",
+              "%70,1",
+              "± %7,3",
               "529"
             ]
           ]
@@ -5052,14 +5052,14 @@
       {
         "heading": "Bu sayfanın söylemediği şey",
         "paragraphs": [
-          "Bu sayfa 2026 için gram altının nerede olacağını söylemiyor ve söyleyecek bir dayanağı da yok. Söylediği şey, herhangi bir gram hedefinin hangi iki varsayımdan üretildiği ve o varsayımların sonucu ne kadar değiştirdiği.",
+          "Bu sayfa 2027 için gram altının nerede olacağını söylemiyor ve söyleyecek bir dayanağı da yok. Söylediği şey, herhangi bir gram hedefinin hangi iki varsayımdan üretildiği ve o varsayımların sonucu ne kadar değiştirdiği.",
           "Ölçülmüş kısım kısa vadeli ons tahminidir ve karnesi yukarıda açıkça duruyor. Geri kalan her şey senaryodur; kimin senaryosu olduğunu bilerek okumak, rakamın kendisinden daha değerlidir."
         ]
       }
     ],
     "faq": [
       {
-        "q": "2026 için gram altın hedefi neden verilmiyor?",
+        "q": "2027 için gram altın hedefi neden verilmiyor?",
         "a": "Bir yıllık vadede tahminin isabetini ölçecek yeterli bağımsız gözlem yoktur. Ölçülemeyen bir hedef, denetlenemeyen bir görüştür; onun yerine varsayımları görünür kılan senaryo tablosu veriliyor."
       },
       {
@@ -5555,7 +5555,7 @@
     "keyword": "ziynet altın bozdurunca ne kadar kaybedilir",
     "title": "Ziynet Altını Bozdururken Ne Kadar Kaybedersiniz?",
     "seoTitle": "Ziynet Altın Bozdurma Kaybı",
-    "updated": "2026-09-01",
+    "updated": "2026-12-24",
     "category": "Hesaplama ve İşçilik",
     "panel": "ziynet-altin-fiyatlari",
     "summary": "Bozdurma kaybı iki kalemden oluşur: geri alamadığınız işçilik ve alış-satış makası. İkisini ayıran hesap ve kaybı küçültmenin ölçülebilir yolları.",
@@ -5658,7 +5658,7 @@
         "heading": "Bozdurmayı ertelemenin ölçülebilir değeri",
         "paragraphs": [
           "Bozdurma kaybı sabit bir tutardır ve elde tutma süresiyle değişmez. Buna karşılık altının fiyat hareketi süreyle birlikte büyür. Bu asimetri, kaybın göreli ağırlığının zamanla azalması demektir.",
-          "Modelin ölçtüğü belirsizlik bandı 7 günlük vadede yaklaşık artı eksi yüzde 3,6 iken 30 günlük vadede yüzde 6,9'a çıkar. Yüzde iki civarındaki bir bozdurma kaybı, kısa vadede bandın önemli bir kısmını yerken uzun vadede oransal olarak küçülür.",
+          "Modelin ölçtüğü belirsizlik bandı 7 günlük vadede yaklaşık artı eksi yüzde 3,6 iken 30 günlük vadede yüzde 7,3'e çıkar. Yüzde iki civarındaki bir bozdurma kaybı, kısa vadede bandın önemli bir kısmını yerken uzun vadede oransal olarak küçülür.",
           "Bu, satışı ertelemenin her zaman doğru olduğu anlamına gelmez; nakde ihtiyacınız varsa hesap zaten farklıdır. Söylediği şey daha dar: kısa aralıklarla alıp satmak, bu maliyet yapısında en pahalı davranıştır."
         ],
         "list": {
@@ -5907,8 +5907,8 @@
       "Yorum bir kanaattir; kanaatin değeri geçmiş isabetiyle ölçülür.",
       "Bir yorum en az üç şey söylemeli: yön, vade ve daha önce ne kadar tuttuğu.",
       "Bu sitedeki görüş modelin çıktısıdır ve karnesi açıkça yayımlanır.",
-      "30 günlük yön isabeti 529 bağımsız günde %72,6 ölçüldü.",
-      "Model 14 günlük vadede neredeyse hiç görüş bildirmiyor; ağırlığı 0,08.",
+      "30 günlük yön isabeti 529 bağımsız günde %70,1 ölçüldü.",
+      "Model 7 ve 14 günlük vadelerde görüş bildirmiyor; ağırlıkları sıfır ve 0,14.",
       "Günün yorumu ayrı sayfada, yapay zekâ masası tarafından yazılır ve fiyat oynadıkça yenilenir; modelin vade görüşü panelde durur."
     ],
     "sections": [
@@ -5981,23 +5981,23 @@
           "rows": [
             [
               "7 gün",
-              "%60,3",
-              "%2,39",
-              "%2,5",
+              "—",
+              "%2,43",
+              "%0,0",
               "537"
             ],
             [
               "14 gün",
-              "%61,7",
-              "%3,17",
-              "%1,3",
+              "%62,1",
+              "%3,16",
+              "%2,1",
               "535"
             ],
             [
               "30 gün",
-              "%72,6",
-              "%4,41",
-              "%21,3",
+              "%70,1",
+              "%4,53",
+              "%17,0",
               "529"
             ]
           ]
@@ -6007,7 +6007,7 @@
         "heading": "Modelin sustuğu yer",
         "paragraphs": [
           "İyi bir yorumun en zor kısmı, bilmediğini söylemektir. Bu modelde her vadenin bir ağırlığı vardır ve ağırlık, o vadedeki tahminin basit bir kuralı yenip yenmediğinden çıkar.",
-          "14 günlük vadenin ağırlığı bugün 0,08. Bu, modelin o vadede neredeyse hiçbir şey söylemediği anlamına gelir ve panelde \"görüş yok\" olarak yazılır. Sıfıra yakın bir tahmini gerçek bir görüş gibi sunmak, okuyucuyu yanıltmanın en sessiz yoludur.",
+          "14 günlük vadenin ağırlığı bugün 0,14, 7 günlük vadeninki sıfır. Bu, modelin o vadelerde neredeyse hiçbir şey söylemediği anlamına gelir ve panelde \"görüş yok\" olarak yazılır. Sıfıra yakın bir tahmini gerçek bir görüş gibi sunmak, okuyucuyu yanıltmanın en sessiz yoludur.",
           "Aynı şekilde altı aylık ya da yıl sonu görüşü de verilmez; o vadelerde isabeti ölçecek kadar bağımsız gözlem yoktur."
         ]
       },
@@ -6060,11 +6060,11 @@
       },
       {
         "q": "Modelin yön isabeti ne kadar?",
-        "a": "30 günlük vadede 529 bağımsız günde %72,6 ölçüldü. 7 günlük vadede %60,3, 14 günlük vadede %61,7."
+        "a": "30 günlük vadede 529 bağımsız günde %70,1, 14 günlük vadede %62,1 ölçüldü. 7 günlük vade kapalı olduğu için orada yön ölçümü yok."
       },
       {
         "q": "Neden bazı vadelerde görüş bildirilmiyor?",
-        "a": "Her vadenin bir ağırlığı var ve ağırlık, tahminin basit bir kuralı yenip yenmediğinden çıkıyor. 14 günlük vadenin ağırlığı 0,08 olduğu için panel orada \"görüş yok\" yazar."
+        "a": "Her vadenin bir ağırlığı var ve ağırlık, tahminin basit bir kuralı yenip yenmediğinden çıkıyor. 7 günlük vadenin ağırlığı sıfır, 14 günlük vadeninki 0,14 olduğu için panel ikisinde de \"görüş yok\" yazar."
       },
       {
         "q": "Gün içi yorum ile 30 günlük görüş aynı şeyi mi söyler?",
