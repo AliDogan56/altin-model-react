@@ -149,7 +149,7 @@ def macro_changes() -> dict:
     return out
 
 
-KAYNAK_ADI = (("PAXG", "spot izleyen seri"), ("GC=F", "vadeli altın"), ("LBMA", "Londra resmi fiksi"))
+KAYNAK_ADI = (("spot kotasyon", "spot altın"), ("PAXG", "spot izleyen seri"), ("GC=F", "vadeli altın"), ("LBMA", "Londra resmi fiksi"))
 
 
 def plain_source(name: str | None) -> str | None:

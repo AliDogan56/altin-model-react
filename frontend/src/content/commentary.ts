@@ -42,6 +42,7 @@ export const COMMENTARY_TEXT = {
 /** Servisin `live.source` alanı kaynak kodu taşır; arayüzde ad değil çerçeve yazılır. */
 export const liveSourceLabel = (source: string): string => {
   const s = source.toUpperCase();
+  if (s.includes('SPOT KOTASYON')) return 'spot altın';
   if (s.includes('PAXG')) return 'spot izleyen seri';
   if (s.includes('GC=F') || s.includes('VADELI') || s.includes('VADELİ')) return 'vadeli altın';
   return 'canlı seri';

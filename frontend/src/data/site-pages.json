@@ -3,8 +3,8 @@
     "slug": "hakkimizda",
     "title": "Hakkımızda",
     "seoTitle": "Hakkımızda: Bu Panel Nasıl Çalışır",
-    "summary": "Ons Altın Analiz'in ne yaptığı, verilerini nereden aldığı, tahmin modelini nasıl ölçtüğü ve neyi bilerek yapmadığı.",
-    "updated": "2026-08-22",
+    "summary": "Ons Altın Analiz ne yapar, verilerini nereden alır, tahmin modelini nasıl eğitip ölçer ve neyi bilerek yapmaz: al-sat demez, hedef fiyat vaat etmez.",
+    "updated": "2026-12-24",
     "priority": "0.6",
     "sections": [
       {
@@ -44,8 +44,8 @@
     "slug": "yazar",
     "title": "Yazar ve Metodoloji",
     "seoTitle": "Yazar: Ali Doğan · Metodoloji",
-    "summary": "İçeriği kimin hazırladığı, modelin hangi yöntemle kurulduğu, hataların nasıl raporlandığı ve düzeltme politikamız.",
-    "updated": "2026-08-22",
+    "summary": "Ons Altın Analiz'i kimin hazırladığı, tahmin modelinin 19 göstergeyle hangi yöntemle kurulduğu, hataların nasıl raporlandığı ve düzeltme politikamız.",
+    "updated": "2026-12-24",
     "priority": "0.6",
     "sections": [
       {
@@ -78,8 +78,8 @@
     "slug": "iletisim",
     "title": "İletişim",
     "seoTitle": "İletişim ve Hata Bildirimi",
-    "summary": "Hata bildirimi, veri düzeltmesi, iş birliği ve içerik önerisi için nasıl ulaşabileceğiniz.",
-    "updated": "2026-08-22",
+    "summary": "Ons Altın Analiz'e nasıl ulaşılır: hatalı görünen bir sayıyı bildirmek, veri düzeltmesi istemek ya da rehberlerde eksik kalan bir soruyu önermek için.",
+    "updated": "2026-12-24",
     "priority": "0.4",
     "sections": [
       {
@@ -108,8 +108,8 @@
     "slug": "gizlilik",
     "title": "Gizlilik ve Çerez Politikası",
     "seoTitle": "Gizlilik ve Çerez Politikası",
-    "summary": "Hangi verilerin toplandığı, tarayıcınızın hangi servislere bağlandığı ve haklarınız.",
-    "updated": "2026-08-22",
+    "summary": "Ons Altın Analiz hangi verileri toplar, hangilerini toplamaz: üyelik ve form yok, reklam ya da takip çerezi yok. Sunucu kayıtları ve haklarınız.",
+    "updated": "2026-12-24",
     "priority": "0.3",
     "sections": [
       {

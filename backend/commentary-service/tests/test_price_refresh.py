@@ -94,3 +94,76 @@ def test_freshness_warns_in_plain_words():
     assert any("Vadeli günlük seri 86 gündür" in w for w in stale["uyarilar"])
     empty = freshness_report(prices_mod.build_price_table(_spot([]), _fut(NEW)), None, None, as_of)
     assert empty["fiyat"]["spot_lbma_pm"] is None and empty["fiyat"]["basis_son"] is None
+
+
+def _quotes(symbol):
+    return {"PAXG-USD": {"kaynak": "PAXG-USD", "fiyat": 3626.0, "zaman_utc": "2026-12-24T10:17:00+00:00", "onceki_kapanis": 3594.0},
+            "GC=F": {"kaynak": "GC=F", "fiyat": 3669.0, "zaman_utc": "2026-12-24T10:17:00+00:00", "onceki_kapanis": 3618.6}}[symbol]
+
+
+def _spot_quote(price=3651.0, **extra):
+    return {"kaynak": live_mod.SPOT_SOURCE, "fiyat": price, "zaman_utc": "2026-12-24T10:17:20+00:00", "bayat": False, **extra}
+
+
+def test_live_price_prefers_platform_spot_quote(monkeypatch):
+    monkeypatch.setattr(live_mod, "_yahoo_intraday", _quotes)
+    monkeypatch.setattr(live_mod, "_platform_spot", lambda: _spot_quote())
+    monkeypatch.setattr(live_mod, "_goldprice_spot", lambda: pytest.fail("spot varken ikinci kaynak sorulmamalı"))
+    live = live_mod.live_snapshot(pd.Timestamp("2026-12-23"), 3604.5, 50.0, 0.9961, ref_is_fix=False)["canli_spot"]
+    assert live["fiyat"] == 3651.0 and live["kaynak"] == live_mod.SPOT_SOURCE
+    # önceki kapanışa göre değişim tek serinin kendi oranı: spot ÷ vekilin kapanışı değil
+    assert live["onceki_kapanisa_gore_pct"] == pytest.approx((3626.0 / 3594.0 - 1) * 100, abs=0.01)
+    assert live_mod.current_price() == 3651.0
+
+
+def test_live_price_falls_back_to_proxy_without_spot(monkeypatch):
+    monkeypatch.setattr(live_mod, "_yahoo_intraday", _quotes)
+    monkeypatch.setattr(live_mod, "_platform_spot", lambda: None)
+    monkeypatch.setattr(live_mod, "_goldprice_spot", lambda: None)
+    live = live_mod.live_snapshot(pd.Timestamp("2026-12-23"), 3604.5, 50.0, 0.9961, ref_is_fix=False)["canli_spot"]
+    assert live["fiyat"] == 3626.0 and "PAXG" in live["kaynak"]
+    assert live_mod.current_price() == 3626.0
+
+
+def test_implausible_spot_quote_is_ignored(monkeypatch):
+    monkeypatch.setattr(live_mod, "_yahoo_intraday", _quotes)
+    monkeypatch.setattr(live_mod, "_platform_spot", lambda: _spot_quote(365.1))       # kaymış ondalık
+    monkeypatch.setattr(live_mod, "_goldprice_spot", lambda: None)
+    out = live_mod.live_snapshot(pd.Timestamp("2026-12-23"), 3604.5, 50.0, 0.9961, ref_is_fix=False)
+    assert out["canli_spot"]["fiyat"] == 3626.0 and "spot_kotasyon" not in out
+
+
+class _Response:
+    def __init__(self, body):
+        self.body = body
+
+    def raise_for_status(self):
+        return None
+
+    def json(self):
+        return self.body
+
+
+def test_platform_spot_accepts_only_real_spot(monkeypatch):
+    monkeypatch.delenv("MARKET_SERVICE_URL", raising=False)
+    monkeypatch.setattr(live_mod.httpx, "get", lambda *a, **k: pytest.fail("adres yokken istek atılmamalı"))
+    assert live_mod._platform_spot() is None
+    monkeypatch.setenv("MARKET_SERVICE_URL", "http://market-service:8001/")
+    seen = []
+    body = {"price": 3651.02, "as_of": "2026-12-24T10:20:33+00:00", "kind": "spot", "stale": False}
+    monkeypatch.setattr(live_mod.httpx, "get", lambda url, **k: seen.append(url) or _Response(body))
+    assert live_mod._platform_spot()["fiyat"] == 3651.02
+    assert seen == ["http://market-service:8001/v1/market/xau/live"]
+    body["kind"] = "spot_proxy"                                                  # servis vekile düşmüş
+    assert live_mod._platform_spot() is None
+
+    def boom(*a, **k):
+        raise live_mod.httpx.ConnectError("kapalı")
+    monkeypatch.setattr(live_mod.httpx, "get", boom)
+    assert live_mod._platform_spot() is None
+
+
+def test_spot_source_has_plain_name():
+    from app.services.commentary_pipeline import plain_source
+    assert plain_source(live_mod.SPOT_SOURCE) == "spot altın"
+    assert plain_source("PAXG-USD (spot izleyen)") == "spot izleyen seri"

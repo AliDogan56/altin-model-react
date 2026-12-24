@@ -2,13 +2,13 @@ import { Link } from 'react-router-dom';
 import SiteFooter from '../components/SiteFooter';
 import SiteNav from '../components/SiteNav';
 import { PANEL_FEATURES } from '../content/panel';
-import { PAGE_META } from '../content/site';
+import { PAGE_META, panelHubDescription } from '../content/site';
 import { useDocumentMeta } from '../app/useDocumentMeta';
 
 /** /panel dizini: her özelliğin kendi SEO sayfasına giden gerçek bir sayfa.
  *  Sitemap ve canonical burayı gösterdiği için doğrudan 200 dönmesi gerekir. */
 function PanelHubPage() {
-  useDocumentMeta(PAGE_META.panel.title, PAGE_META.panel.description, PAGE_META.panel.path);
+  useDocumentMeta(PAGE_META.panel.title, panelHubDescription(PANEL_FEATURES.length), PAGE_META.panel.path);
   return (
     <main className="app article-page">
       <SiteNav/>

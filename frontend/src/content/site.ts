@@ -20,6 +20,12 @@ export const NAV_SECTIONS: [string, string][] = [['/', 'Canlı Panel'], ['/yorum
 /** Türkçe arama için harf katlama: 'İ' ve aksanlar eşleşmeyi bozuyordu. */
 export const fold = (value: string) => value.toLocaleLowerCase('tr').replace(/[\u0300-\u036f]/g, '');
 
+// Dizin sayfalarının açıklaması sayıdan türer; scripts/generate-seo-pages.mjs aynı cümleyi basar.
+export const guidesDescription = (guides: number, categories: number) =>
+  `Ons, gram ve ziynet altın üzerine ${guides} rehber, ${categories} başlık altında: fiyatı etkileyen faktörler, tahmin ve teknik analiz, işçilik hesabı, alım satım pratiği.`;
+export const panelHubDescription = (features: number) =>
+  `Canlı ons altın panelinin ${features} bölümü: tahmin, grafik, trend, pivot seviyeleri, momentum, teknik göstergeler, ziynet fiyatları ve modelin isabet karnesi.`;
+
 export const PAGE_META = {
   home: {
     title: 'Canlı Ons Altın Tahmini ve Analiz Paneli',
@@ -28,12 +34,10 @@ export const PAGE_META = {
   },
   guides: {
     title: 'Ons Altın Rehberi',
-    description: 'Ons, gram ve ziynet altın hakkında 31 rehber: fiyat oluşumu, tahmin okuma, alım satım pratiği ve vergi.',
     path: '/rehber',
   },
   panel: {
     title: 'Canlı Altın Paneli Özellikleri',
-    description: 'Canlı altın panelindeki tahmin, grafik, ziynet fiyatları, teknik gösterge ve pivot bölümleri.',
     path: '/panel',
   },
   /* Başlık sabit: sunucu tarafı parça (`commentary_page.PAGE_TITLE`) ile aynı olmalı.

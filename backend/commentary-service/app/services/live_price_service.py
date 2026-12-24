@@ -1,4 +1,8 @@
-"""Canlı fiyat: spot izleyen PAXG-USD (7/24), vadeli GC=F gün içi, mümkünse goldprice.org spot.
+"""Canlı fiyat: platformun gerçek spot kotasyonu (market-service), yoksa spot izleyen PAXG-USD (7/24) ve vadeli GC=F.
+
+Sıra 2026-12-24'te değişti. Önce spot izleyen seri kullanılıyordu; aynı dakikada ölçüldü: yorum 3.625,96 $,
+panelin gerçek spotu 3.651,02 $ (−%0,69). Seviyeler vadeli × baz ile spot düzeyinde hesaplandığı için canlı
+fiyatın 25 $ aşağıdan gelmesi dirence uzaklığı büyütüyor, desteğe uzaklığı küçültüyordu.
 
 Günlük hesaplar (momentum, trend, seviye) tamamlanmış mumlara dayanır; bu modül yalnız
 "şu an" bloğunu üretir: canlı fiyat, gün içi aralık, önceki kapanışa ve LBMA fiksine göre değişim,
@@ -7,7 +11,9 @@ bugünkü hareketin olağan dalgalanmaya (ATR) oranı. Kaynaklar harmanlanmaz, h
 from __future__ import annotations
 
 import datetime as dt
+import os
 
+import httpx
 import pandas as pd
 
 from ..market_constants import YAHOO_CHART_URL
@@ -45,6 +51,54 @@ def _goldprice_spot() -> dict | None:
         return None
 
 
+SPOT_SOURCE = "spot kotasyon"
+PLATFORM_TIMEOUT_SECONDS = 6
+# Platform kotasyonu vekil serilerden bu kadar saparsa bozuk sayılır (spot izleyen seri ~%0,7, vadeli ~%0,5 uzakta durur).
+SPOT_MAX_DEVIATION = 0.03
+
+
+def _platform_spot() -> dict | None:
+    """Sitenin başlığında görünen fiyat: market-service `/v1/market/xau/live`.
+
+    Yalnız gerçek spot (`kind == "spot"`) kabul edilir; o uç spot kaynakları susunca kendi vekil
+    zincirine düşer ve vekil bu modülde zaten var. `MARKET_SERVICE_URL` boşsa (test, tek başına
+    çalıştırma) hiç sorulmaz. Tek deneme, kısa süre: fiyat kontrolü 5 dakikada bir koşar.
+    """
+    base = os.getenv("MARKET_SERVICE_URL", "").rstrip("/")
+    if not base:
+        return None
+    try:
+        response = httpx.get(f"{base}/v1/market/xau/live", timeout=PLATFORM_TIMEOUT_SECONDS)
+        response.raise_for_status()
+        quote = response.json()
+        price = float(quote["price"])
+        if quote.get("kind") != "spot" or not price > 0:
+            return None
+        return {"kaynak": SPOT_SOURCE, "fiyat": price, "zaman_utc": str(quote["as_of"]), "bayat": bool(quote.get("stale")),
+                "aciklama": "Gerçek spot alış/satış ortası; sitenin başlığındaki fiyatla aynı kaynak."}
+    except Exception:  # noqa: BLE001 - isteğe bağlı kaynak; yoksa vekil seriler kullanılır
+        return None
+
+
+def _plausible(spot: dict | None, *others: float | None) -> dict | None:
+    """Spot kotasyonu eldeki vekil fiyatlardan `SPOT_MAX_DEVIATION`'dan fazla sapıyorsa atılır."""
+    if not spot:
+        return None
+    for other in others:
+        if other and abs(spot["fiyat"] / other - 1) > SPOT_MAX_DEVIATION:
+            return None
+    return spot
+
+
+def _session_change_pct(out: dict) -> float | None:
+    """Önceki kapanışa göre değişim, tek kaynağın kendi oranı: canlı ile kapanış farklı seriden alınmaz."""
+    for key in ("spot_canli", "vadeli_canli"):
+        quote = out.get(key) or {}
+        if quote.get("fiyat") and quote.get("onceki_kapanis"):
+            return round((quote["fiyat"] / quote["onceki_kapanis"] - 1) * 100, 2)
+    return None
+
+
 def live_snapshot(spot_ref_date: pd.Timestamp, spot_ref_price: float, atr_fut: float, basis: float, ref_is_fix: bool = True) -> dict:
     """`ref_is_fix` yanlışsa referans vadeli kapanış × bazdır: "fikse göre" alanları boş kalır,
     bugünkü hareketin olağan dalgalanmaya oranı yine o referanstan hesaplanır."""
@@ -60,11 +114,18 @@ def live_snapshot(spot_ref_date: pd.Timestamp, spot_ref_price: float, atr_fut: f
         out["vadeli_canli"]["aciklama"] = "COMEX ön ay vadeli; spotun üstünde taşıma maliyeti kadar işlem görür."
     except Exception as exc:  # noqa: BLE001
         out["hatalar"]["GC=F"] = str(exc)
-    gp = _goldprice_spot()
+    proxy = (out.get("spot_canli") or {}).get("fiyat")
+    futures = (out.get("vadeli_canli") or {}).get("fiyat")
+    platform = _plausible(_platform_spot(), proxy, futures * basis if futures else None)
+    if platform:
+        out["spot_kotasyon"] = platform
+    gp = None if platform else _goldprice_spot()
     if gp:
         out["spot_goldprice"] = gp
-    # canlı spot tercihi: goldprice > PAXG > vadeli × basis
-    if gp:
+    # canlı spot tercihi: platformun spot kotasyonu > goldprice > spot izleyen seri > vadeli × basis
+    if platform:
+        live, src = platform["fiyat"], SPOT_SOURCE
+    elif gp:
         live, src = gp["fiyat"], "goldprice.org spot"
     elif "spot_canli" in out:
         live, src = out["spot_canli"]["fiyat"], "PAXG-USD (spot izleyen)"
@@ -73,14 +134,13 @@ def live_snapshot(spot_ref_date: pd.Timestamp, spot_ref_price: float, atr_fut: f
     else:
         out["canli_spot"] = None
         return out
-    prev = (out.get("spot_canli") or {}).get("onceki_kapanis")
     atr_spot = atr_fut * basis
     out["canli_spot"] = {
         "fiyat": round(live, 2),
         "kaynak": src,
         "fikse_gore_pct": round((live / spot_ref_price - 1) * 100, 2) if ref_is_fix else None,
         "fikse_gore_dolar": round(live - spot_ref_price, 2) if ref_is_fix else None,
-        "onceki_kapanisa_gore_pct": round((live / prev - 1) * 100, 2) if prev else None,
+        "onceki_kapanisa_gore_pct": _session_change_pct(out),
         "hareket_atr_kati": round((live - spot_ref_price) / atr_spot, 2) if atr_spot else None,
         "atr_spot": round(atr_spot, 2),
     }
@@ -104,7 +164,12 @@ def levels_vs_live(levels: dict, live_price: float, margin: float) -> dict:
 
 
 def current_price() -> float | None:
-    """Tetik kontrolü için tek sayı: PAXG (spot vekili), olmazsa vadeli; ikisi de yoksa None (karar ertelenir)."""
+    """Tetik kontrolü için tek sayı: platformun spot kotasyonu, yoksa spot izleyen seri, o da yoksa vadeli;
+    hiçbiri yoksa None (karar ertelenir). Üretimde yazılan fiyatla aynı sıra: aksi hâlde tetik, kaynaklar
+    arasındaki seviye farkını fiyat hareketi sanardı."""
+    spot = _platform_spot()
+    if spot:
+        return float(spot["fiyat"])
     for symbol in ("PAXG-USD", "GC=F"):
         try:
             return float(_yahoo_intraday(symbol)["fiyat"])

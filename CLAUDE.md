@@ -919,6 +919,19 @@ sitede bu soruya ayrılmış sayfa yoktu. 38. rehber, kategori "Temel Kavramlar"
 - **Açık:** tatil takvimi genel anlatıldı (25 Aralık, 1 Ocak, Paskalya öncesi cuma kapalı; diğer ABD tatillerinde kısa seans);
   yıla özgü saatler yazılmadı
 
+### Kısa açıklamalar uzatıldı (2026-12-24)
+
+Dizine açık 13 sayfanın (rehberler hariç) dokuzunda açıklama 84–124 karakterdi; hepsi 136–160 aralığına çekildi: üç panel
+(`altin-pivot-seviyeleri`, `altin-teknik-gostergeler`, `ons-altin-tahmini`), dört kurumsal sayfa, `/panel` ve `/rehber` dizinleri.
+`summary` aynı zamanda sayfada görünen giriş cümlesidir. noindex panellere dokunulmadı.
+
+- **Dizin sayfalarında ön render ile React ayrışmıştı:** React açıklaması "31 rehber" diyordu (gerçek 38), iki taraf "beş başlık"
+  yazıyordu (gerçek 7). Artık `content/site.ts` → `guidesDescription(n, kategori)` / `panelHubDescription(n)` ve üreticideki aynı
+  cümle sayıdan türer; iki dizinin `og:description` ve `twitter:description`'ı da kendi açıklamasını taşır (önce anasayfanınkini)
+- **Açık:** `/panel` dizininin başlığı ön render'da "Panel Bölümleri", React'te "Canlı Altın Paneli Özellikleri". Gizlilik
+  sayfasının gövdesi eski akışı anlatıyor ("tarayıcınız doğrudan bir piyasa veri akışına bağlanır", "seçimler yalnız sekmenin
+  belleğinde"); canlı fiyat artık servisten geliyor ve tema, başlık yuvaları, yorum damgası `localStorage`'da
+
 ## Sekmeli çalışma alanı ("terminal" yerleşimi, 2026-09-05; 14 Eylül'de koddan yeniden indekslendi)
 
 `DashboardPage` (137 satır) beş sekmeli bir çalışma alanı: **01 Genel bakış** (tahmin kartları +
@@ -1219,6 +1232,16 @@ Ayrıntı: `backend/commentary-service/README.md`.
   Baz, fiks dönene kadar 29 Eylül'deki 0,9961'de sabit. **Açık:** fiks için başka kaynak aranmadı; bayat
   vadeli seri üretimi durdurmaz, yalnız uyarır. Testler `test_price_refresh.py` (6).
 
+- **Canlı fiyat gerçek spottan (2026-12-24):** yorum canlı fiyatı spot izleyen seriden alıyordu; aynı dakikada ölçüldü:
+  yorum 3.625,96 $, panelin spotu 3.651,02 $ (−%0,69). Seviyeler vadeli × baz ile spot düzeyinde olduğu için dirence uzaklık
+  büyük, desteğe uzaklık küçük görünüyordu. `live_price_service._platform_spot` artık market-service'in `/v1/market/xau/live`
+  ucunu sorar (`MARKET_SERVICE_URL`, compose'da tanımlı; boşsa sorulmaz) ve yalnız `kind == "spot"` yanıtı kabul eder; vekil
+  serilerden %3'ten fazla sapan kotasyon atılır. Sıra: spot kotasyon → goldprice → spot izleyen seri → vadeli × baz; tetik
+  fiyatı (`current_price`) aynı sırayı izler. "Önceki kapanışa göre" yüzdesi tek serinin kendi oranıdır (spot ÷ vekilin
+  kapanışı değil). Kaynak etiketi "spot kotasyon" → sayfada ve pencerede "spot altın". Yorum servisi piyasa servisine
+  **yumuşak** bağlıdır: uç yanıt vermezse eski zincir çalışır. Dağıtımdan sonraki ilk kontrolde kayıtlı fiyat eski
+  çerçevede olduğu için ~%0,6 "hareket" görülür ve 60 dk dolmuşsa bir tur yazılır. Testler `test_price_refresh.py` (11)
+
 ## Dağıtım
 
 - `docker-compose.yml`: api-gateway, market-service, model-service, commentary-service, web. Yalnız `web`
@@ -1277,7 +1300,7 @@ Ayrıntı: `backend/commentary-service/README.md`.
 
 ```
 frontend: 32 dosya, 227 test (24 Aralık) (vitest: domain + lib + app/routes + services + content + features)
-backend : model-service 106 · market-service 58 · api-gateway 5 · commentary-service 60 (pytest)
+backend : model-service 106 · market-service 58 · api-gateway 5 · commentary-service 73 (pytest)
 tsc --noEmit temiz; build: giriş 301 KB ham / 96 KB gzip, panel parçası 179 / 56, CSS 138 / 24 (14 Eylül)
 ```
 

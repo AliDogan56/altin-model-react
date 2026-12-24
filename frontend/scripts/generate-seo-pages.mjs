@@ -283,7 +283,10 @@ let panelHubHtml = dropSchema(dropSchema(rawBaseHtml, 'ItemList'), 'WebApplicati
       itemListElement: features.map((feature, index) => ({ '@type': 'ListItem', position: index + 1, name: feature.title, url: `${siteUrl}/panel/${feature.slug}` })) },
     creator] })}\n  </head>`);
 panelHubHtml = replaceAttribute(panelHubHtml, 'link\\s+rel="canonical"', 'href', `${siteUrl}/panel`);
-panelHubHtml = setMeta(panelHubHtml, 'description', `Canlı ons altın panelinin ${features.length} bölümü: tahmin, grafik, ziynet fiyatları, teknik göstergeler, pivot seviyeleri ve daha fazlası.`);
+const panelHubHtmlDescription = `Canlı ons altın panelinin ${features.length} bölümü: tahmin, grafik, trend, pivot seviyeleri, momentum, teknik göstergeler, ziynet fiyatları ve modelin isabet karnesi.`;
+panelHubHtml = setMeta(panelHubHtml, 'description', panelHubHtmlDescription);
+panelHubHtml = setMeta(panelHubHtml, 'og:description', panelHubHtmlDescription, true);
+panelHubHtml = setMeta(panelHubHtml, 'twitter:description', panelHubHtmlDescription);
 panelHubHtml = setMeta(panelHubHtml, 'og:title', 'Panel Bölümleri | Ons Altın Analiz', true);
 panelHubHtml = setMeta(panelHubHtml, 'og:url', `${siteUrl}/panel`, true);
 await mkdir(join(root, 'dist/panel'), { recursive: true });
@@ -293,7 +296,7 @@ await writeFile(join(root, 'dist/panel/index.html'), withPreload(panelHubHtml, R
    Navbar'daki 31 kalemlik açılır liste yerine gerçek bir hedef sayfa; breadcrumb de buraya işaret eder. */
 const hubBody = `<main class="seo-prerender" data-seo-page="hub">
       <nav aria-label="İçerik yolu"><a href="/">Ana Sayfa</a> / Altın Rehberi</nav>
-      <header><h1>Ons Altın Rehberi</h1><p>Canlı fiyatı okumaktan model tahminlerini değerlendirmeye, gram ve ziynet altın hesabından alım satım pratiğine kadar ${articles.length} rehber; beş başlık altında toplandı.</p></header>
+      <header><h1>Ons Altın Rehberi</h1><p>Canlı fiyatı okumaktan model tahminlerini değerlendirmeye, gram ve ziynet altın hesabından alım satım pratiğine kadar ${articles.length} rehber; ${categories.length} başlık altında toplandı.</p></header>
       ${categories.map(category => `<section><h2>${escapeHtml(category)}</h2><ul>${byCategory(category).map(article => `<li><a href="/rehber/${escapeHtml(article.id)}"><strong>${escapeHtml(article.title)}</strong></a> — ${escapeHtml(article.summary)}</li>`).join('')}</ul></section>`).join('\n      ')}
       <footer>${PANEL_NAV}${LEGAL}<nav aria-label="Footer bağlantıları"><a href="/">Canlı ons paneli</a> · <a href="/sitemap.xml">Sitemap</a></nav></footer>
     </main>`;
@@ -314,7 +317,10 @@ let hubHtml = dropSchema(dropSchema(rawBaseHtml, 'ItemList'), 'WebApplication')
   .replace('<div id="root"></div>', `<div id="root">${hubBody}</div>`)
   .replace('</head>', `    ${jsonLd(hubSchema)}\n  </head>`);
 hubHtml = replaceAttribute(hubHtml, 'link\\s+rel="canonical"', 'href', `${siteUrl}/rehber`);
-hubHtml = setMeta(hubHtml, 'description', `Ons altın, gram altın ve ziynet altın üzerine ${articles.length} rehber; beş başlık altında derlendi.`);
+const hubHtmlDescription = `Ons, gram ve ziynet altın üzerine ${articles.length} rehber, ${categories.length} başlık altında: fiyatı etkileyen faktörler, tahmin ve teknik analiz, işçilik hesabı, alım satım pratiği.`;
+hubHtml = setMeta(hubHtml, 'description', hubHtmlDescription);
+hubHtml = setMeta(hubHtml, 'og:description', hubHtmlDescription, true);
+hubHtml = setMeta(hubHtml, 'twitter:description', hubHtmlDescription);
 hubHtml = setMeta(hubHtml, 'og:title', 'Ons Altın Rehberi | Ons Altın Analiz', true);
 hubHtml = setMeta(hubHtml, 'og:url', `${siteUrl}/rehber`, true);
 await mkdir(join(root, 'dist/rehber'), { recursive: true });

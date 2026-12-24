@@ -108,6 +108,7 @@ services:
       CORS_ORIGINS: http://api-gateway:8000
       AUTO_GENERATE: "true"
       PIPELINE_MODE: full
+      MARKET_SERVICE_URL: http://market-service:8001
     volumes:
       - gold-commentary:/data
     networks: [gold-network]
