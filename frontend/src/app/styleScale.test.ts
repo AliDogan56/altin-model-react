@@ -14,8 +14,7 @@ beforeAll(async () => {
   const dir = new URL('../styles/', import.meta.url);
   sources = (fs.readdirSync(dir) as string[])
     .filter(name => name.endsWith('.scss') && name !== '_tokens.scss')
-    // @font-face bir kural değil yüz tanımıdır: `font-weight:400 900` değişken yazı tipinin aralığıdır.
-    .map(name => [name, (fs.readFileSync(new URL(name, dir), 'utf8') as string).replace(/@font-face\s*\{[^}]*\}/g, '')]);
+    .map(name => [name, fs.readFileSync(new URL(name, dir), 'utf8') as string]);
 });
 
 /** Token dışı kalmasına bilinçli izin verilenler. */

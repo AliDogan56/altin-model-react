@@ -1,6 +1,4 @@
 import { describe, expect, it } from 'vitest';
-// @ts-expect-error — .mjs modülü; tipleri scripts/karne-view.d.ts içinde
-import { headerMarks, punch, punchSvg, rulerPercent, stampDate } from '../../../scripts/karne-view.mjs';
 import { KARNE_PAGE, KARNE_SNAPSHOT, hasView, karneCells, karneFromScorecard } from './page';
 
 describe('/karne sayfası', () => {
@@ -34,26 +32,5 @@ describe('/karne sayfası', () => {
   it('açıklama arama sonucuna sığar', () => {
     expect(KARNE_PAGE.summary.length).toBeGreaterThanOrEqual(130);
     expect(KARNE_PAGE.summary.length).toBeLessThanOrEqual(160);
-  });
-
-  it('damga geometrisi: sekizgen kare, kartuş etiketle genişler, oval köşesiz', () => {
-    expect(punch('oct', 'OA', 34)).toMatchObject({ w: 34, h: 34 });
-    expect(punch('rect', 'GÖRÜŞ VAR', 32).w).toBeGreaterThan(punch('rect', 'OA', 32).w);
-    expect(punch('oval', '24·12·26', 34).points).toBeNull();
-    expect(punch('rect', '529 GÜN', 34).points.split(' ')).toHaveLength(8);
-  });
-
-  it('vurulmamış damga ayrı sınıf taşır ve etiketini erişilebilir ad olarak verir', () => {
-    expect(punchSvg('rect', 'GÖRÜŞ YOK', 32, false)).toContain('class="hallmark is-blank"');
-    expect(punchSvg('rect', 'GÖRÜŞ VAR', 32)).toContain('aria-label="GÖRÜŞ VAR"');
-  });
-
-  it('başlık damgaları: en küçük örneklem ve gün·ay·yıl', () => {
-    expect(stampDate('2026-12-24')).toBe('24·12·26');
-    expect(headerMarks(KARNE_SNAPSHOT.rows, '2026-12-24')).toEqual([['oct', 'OA'], ['rect', `${Math.min(...KARNE_SNAPSHOT.rows.map(r => r.oofRows))} GÜN`], ['oval', '24·12·26']]);
-  });
-
-  it('cetvel işareti 0–100 arasında kalır', () => {
-    expect([rulerPercent(-1), rulerPercent(0.365), rulerPercent(2)]).toEqual([0, 36.5, 100]);
   });
 });

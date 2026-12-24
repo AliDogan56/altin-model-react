@@ -1479,32 +1479,21 @@ Tasarım incelemesinin ilk iki adımı; kimliğe (yazı tipi, logo, renk) dokunu
   eksen sayıları serilerden sonra çizilir ve zemin renginde haleli; trend ucu etiketi mumların karşı tarafında
 - Yerel doğrulama: `.claude/launch.json` → `frontend-dev-canli-api` (vite, `/backend` proxy'si canlı API'ye)
 
-## `/karne` "ayar evi" diliyle yeniden kuruldu (2026-12-24, commit edilmedi)
+## `/karne` kimlik denemesi geri alındı (2026-12-24)
 
-Tasarım incelemesinin kimlik adımı, yalnız bu sayfada. Maket: tasarım tuvali "Karne sayfası yön maketi".
+Sayfa aynı gün serif başlık yüzü (Besley), "ayar damgası" kartuşları ve vade defteriyle yeniden kurulup `1f625b1`
+ile canlıya çıktı; kullanıcı dili "modern ve özgün değil" bulup geri aldırdı. Yazı tipi dosyaları, `Hallmark`
+bileşeni, `scripts/karne-view.mjs` ve `--font-display` token'ı kaldırıldı; sayfa ve ön render önceki işaretlemede.
+"Web font yüklenmez" kararı yine istisnasız geçerli.
 
-- **Başlık yüzü Besley, siteden sunulur.** `src/assets/fonts/` içinde iki dosya (latin 36,6 KB, latin-ext 18,5 KB,
-  SIL OFL; lisans yanında). **Bağımlılık olarak eklenmedi:** Docker derlemesi `pnpm install --frozen-lockfile`
-  kullanır, `package.json`'a paket eklemek `pnpm-lock.yaml` güncellenmeden derlemeyi kırar. Token `--font-display`;
-  `@font-face` `_karne.scss`'te, tarayıcı dosyayı yalnız yüzü kullanan sayfada indirir. Gövde ve tablolar sistem
-  yığınında kaldı ("web font yüklenmez" kararının istisnası yalnız başlıklar). CSP değişmedi (`font-src 'self'`).
-  Ön render edilen `/karne` iki dosyayı `preload` eder; dosya bulunamazsa derleme hata verir
-- **Ayar damgası** (`components/ui/Hallmark.tsx`): kesik köşeli kartuş. Başlıkta üçlü: ölçen `OA`, en küçük
-  örneklem `529 GÜN`, ölçüm tarihi `24·12·26`. Vade defterinde durum: eşiği geçen vadede dolu ("GÖRÜŞ VAR"),
-  geçemeyende **vurulmamış** (kesikli, boş). Kural: damga yalnız ölçülmüş bir değerin yanında durur
-- **Vade defteri ve ağırlık cetveli:** üç vade yan yana (30 gün önde), büyük sayı "değişmez kuralına üstünlük";
-  altında yön, yanılma, gün ve 0–1 cetvelinde ağırlık (0,20 eşiği kesikli çizgi). Tablo altında duruyor
-  (alıntı ve şema için); bölümler numaralı, başlık solda metin sağda (860 px altında alt alta)
-- **Tek kaynak `scripts/karne-view.mjs`** (`punch`, `punchSvg`, `headerMarks`, `stampDate`, `rulerPercent`):
-  React ve `generate-seo-pages.mjs` aynı geometriyi ve aynı sınıfları basar. Sabit kısa etiketler
-  `features/scorecard/page.ts` (`KARNE_KICKER`…) ve üreticide **iki yerde**; biri değişirse diğeri de değişmeli
-- Canlı ölçüm gelince tarih damgası bugünün tarihine döner (anlık görüntüde ölçüm tarihi)
-- **Yolda düzeltilen:** 375 px'te tablo kutusundan 16–37 px taşıyor, "Durum" sütunu kaydırmanın arkasında
-  kalıyordu (terminal katmanının `padding:10px 8px` kuralı eski mobil daraltmayı eziyordu). "Son güncelleme"
-  ISO tarih basıyordu, artık `24 Aralık 2026`. Ön render'da çıplak `header{display:flex}` başlığı satıra diziyordu
-- Ölçüldü (derlenmiş dist, 1280 ve 375 px, iki tema): taşma 0, tablo 327/327 px, yazı tipi iki dosya yüklendi,
-  JavaScript'siz ön render aynı düzeni veriyor, hidrasyondan sonra `.seo-prerender` yok. CSS 121,7 → 127,7 KB ham
-- **Açık:** üst menüdeki logo eski; sekizgen `OA` yalnız damga olarak kullanılıyor. Diğer sayfalar eski dilde
+- **Kalan iki düzeltme:** "Son güncelleme" metin tarih basar (`24 Aralık 2026`, iki tarafta) ve 375 px'te tablo
+  kutusuna sığar (`_karne.scss`: terminal katmanının `padding:10px 8px` kuralı eski mobil daraltmayı eziyordu;
+  ölçüldü 327/327 px)
+- **Tuzak (denemede görüldü):** Docker derlemesi `pnpm install --frozen-lockfile` kullanır; `package.json`'a paket
+  eklemek `pnpm-lock.yaml` güncellenmeden imajı kırar
+- **Sıradaki yön yalnız makette:** tasarım tuvali "Karne sayfası: yeni yön (koni)". Ortalama yanılma konisi ana
+  görsel, "dolu konuşur, boş susar" kuralı, tek yazı ailesi (Archivo, genişlik ekseni), mürekkep + tek sarı.
+  Kullanıcı onaylamadan koda uygulanmaz
 
 ## Komutlar
 

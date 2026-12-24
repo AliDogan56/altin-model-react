@@ -31,8 +31,6 @@ export const shortDate = (iso: string, withYear = false) => {
   return withYear ? `${day}.${month}.${year.slice(2)}` : `${day}.${month}`;
 };
 
-/** Yerel takvim günü, ISO biçiminde ('2026-12-24'); `toISOString` UTC'ye çevirip günü kaydırabilir. */
-export const localIsoDate = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 export const longDate = (iso: string) => fullDate.format(new Date(`${iso}T00:00:00`));
 
 const AYLAR_KISA = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
