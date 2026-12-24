@@ -38,7 +38,8 @@ def test_body_escapes_llm_text_and_embeds_json():
     body = page.page_body(ITEM)
     assert "&lt;faiz&gt;" in body and "&quot;baskı&quot;" in body and "<faiz>" not in body
     assert "&lt;/script&gt; denemesi" in body
-    assert "<h1>" in body and body.count("<h2>") == 2 and "Ons altın yorumu · 15 Eylül 2026, 15:54" in body
+    assert "<h1>Ons Altın Yorumu: 15 Eylül 2026</h1>" in body   # sabit kalıp; manşet h2
+    assert body.count("<h2>") == 3 and "Yapay zekâ masası · 15 Eylül 2026, 15:54" in body
     assert "spot izleyen seri" in body and "PAXG" not in body.split("<script")[0]   # kaynak kodu metinde yok
     assert "4.292,75 $" in body and "4.267,10 $" in body
     start = body.index(f'id="{page.EMBED_ID}">') + len(f'id="{page.EMBED_ID}">')

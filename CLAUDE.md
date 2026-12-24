@@ -832,6 +832,26 @@ etiketi (`seoTitle`), açıklama (`summary`) ve `updated` değişti, URL'ler ve 
   ve `/panel/ons-altin-tahmini` ile aynı başlığa kayma riski var
 - Başlık etiketi 57–63 karakter, açıklama 142–146. Etki ölçümü: aynı sorguların tıklama oranı, en erken 3–4 hafta sonra
 
+### "Yorum" sorgularında üç sayfanın iş bölümü (2026-12-24)
+
+Ölçüm (içinde "yorum" geçen sorgular, sayfa kırılımı): 16–31 Ağustos anasayfa 92 gösterim / konum 21,8;
+1–14 Eylül anasayfa 40 / 49,3 (**düşüş `/yorum` yayına girmeden önce**); 16 Ekim–22 Aralık anasayfa
+45 / 65,0, `/yorum` 27 / 55,8, rehber 23 / 47,8. Üç sayfa aynı sorguda dönüşümlü çıkıyordu; başlıklar
+neredeyse aynıydı ("Ons Altın Yorumu" ↔ "Ons Altın Yorumu Bugün") ve `/yorum`'un `h1`'i her üretimde değişen
+LLM manşetiydi.
+
+- **`/yorum` günün yorumunun sahibi.** `h1` sabit kalıpta: "Ons Altın Yorumu: 24 Aralık 2026"
+  (`commentary_page.page_heading` ↔ `features/commentary/page.commentaryHeading`, ikisi aynı kural);
+  LLM manşeti altında `h2` (`.ai-headline`), üst yazı "Yapay zekâ masası · tarih, saat". Başlık etiketi değişmedi
+- **Rehber başka sorguya çekildi:** `ons-altin-yorum` başlığı "Ons Altın Yorumu Nasıl Okunur?", açıklamadan
+  "bugünkü" çıktı; URL ve gövde aynı, yönlendirme yok
+- **Bağlantı metinleri hedefi söylüyor:** menü "Ons Altın Yorumu" (önce "AI Yorumu"), altbilgi ve ön render
+  "Bugünkü ons altın yorumu". Pencere düğmesi "AI yorumu" olarak kaldı (kullanıcı kararı, bkz. yorum servisi)
+- **Yolda düzeltilen:** `index.html` açıklaması "1, 3 ve 6 aylık tahminler", ön render anasayfa metni
+  "1 haftalık, 1 aylık ve 3 aylık" diyordu; model 7/14/30 gün verir. İkisi de düzeltildi
+- Dağıtım sırası: `h1` değişikliği iki tarafta; önce commentary-service, sonra web. Yeniden başlatma tam tur
+  atmaz (`_seed_from_store`). Menü 770 ve 1024 px'te ölçüldü: taşma 0, satır kırılması 0
+
 ## Sekmeli çalışma alanı ("terminal" yerleşimi, 2026-09-05; 14 Eylül'de koddan yeniden indekslendi)
 
 `DashboardPage` (137 satır) beş sekmeli bir çalışma alanı: **01 Genel bakış** (tahmin kartları +

@@ -12,8 +12,12 @@ Kurallar:
 - LLM metni HTML'e **kaçırılarak** girer (`html.escape`); JSON gömüsünde `<` `\\u003c` olur.
 - Yorum yoksa parçalar yine 200 döner (SSI hata metni basmasın) ama sayfa `noindex` alır;
   "hazırlanıyor" hâli dizine girmemeli.
-- Başlık sabit ve kabukta (`Ons Altın Yorumu Bugün`); tarih görünür üst yazıda ve
-  `dateModified` içinde. Servis düşerse sayfa başlıksız kalmaz, yalnız açıklaması eksilir.
+- Başlık etiketi sabit ve kabukta (`Ons Altın Yorumu Bugün`). Servis düşerse sayfa başlıksız
+  kalmaz, yalnız açıklaması eksilir.
+- `h1` de sabit kalıptadır: "Ons Altın Yorumu: 24 Aralık 2026" (`page_heading`). LLM manşeti
+  hemen altında `h2` olur. Önceden `h1` manşetin kendisiydi ve 1–4 saatte bir değişiyordu;
+  "ons altın yorumu" ifadesi sayfa başlığında hiç geçmeyebiliyordu (Search Console,
+  24 Aralık 2026: sayfa "yorum" sorgularında 55,8. sırada, rehberle ve anasayfayla yarışıyor).
 """
 from __future__ import annotations
 
@@ -68,6 +72,12 @@ def tarih_tr(iso_utc: str | None) -> str:
 def tarih_saat_tr(iso_utc: str | None) -> str:
     t = _tr_time(iso_utc)
     return f"{t.day} {AYLAR[t.month - 1]} {t.year}, {t:%H:%M}" if t else ""
+
+
+def page_heading(item: dict | None) -> str:
+    """Sayfanın sabit kalıplı başlığı; React tarafındaki `commentaryHeading` ile aynı."""
+    date = tarih_tr(item.get("generated_at")) if item else ""
+    return f"Ons Altın Yorumu: {date}" if date else "Ons Altın Yorumu"
 
 
 def _money(value: object) -> str:
@@ -175,8 +185,9 @@ def page_body(item: dict | None) -> str:
         for s in item.get("sections") or [])
     return (
         "<article>"
-        f"<header><p>Ons altın yorumu · {_e(tarih_saat_tr(stamp))}</p>"
-        f"<h1>{_e(item.get('headline') or '')}</h1>"
+        f"<header><p>Yapay zekâ masası · {_e(tarih_saat_tr(stamp))}</p>"
+        f"<h1>{_e(page_heading(item))}</h1>"
+        f"<h2>{_e(item.get('headline') or '')}</h2>"
         f"<p>{_e(item.get('summary') or '')}</p></header>"
         f"{_facts(item)}"
         f"<p><small>{DISCLOSURE}</small></p>"

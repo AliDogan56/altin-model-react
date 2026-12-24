@@ -83,6 +83,8 @@
    Bölümler `.standalone-body > section` kutularıdır; okunan bölüm altın zeminle vurgulanır. */
 .ai-page-tools { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 16px; }
 .ai-page-tools .ai-speech-status { margin:0; padding:0; border:0; background:none; font-size:12px; color:var(--muted); }
+/* LLM manşeti: sabit kalıplı h1'in altında ikinci başlık (bkz. commentaryHeading). */
+.ai-page header .ai-headline { margin:10px 0 0; color:var(--text-strong); font-size:clamp(17px,2.4vw,22px); font-weight:650; line-height:1.4; }
 .ai-page .ai-facts { margin-bottom:18px; }
 .ai-page .ai-disclosure { margin:0 0 8px; padding:12px 14px; border-left:3px solid var(--gold-fill); background:var(--surface-2); font-size:13px; line-height:1.6; color:var(--text); }
 .ai-page .ai-disclosure a { color:var(--gold); }

@@ -45,7 +45,7 @@ const ROUTE = { panel: 'src/pages/DashboardRoute.tsx', article: 'src/pages/Artic
   guideHub: 'src/pages/GuideHubPage.tsx', panelHub: 'src/pages/PanelHubPage.tsx', site: 'src/pages/SitePageView.tsx',
   commentary: 'src/pages/CommentaryPage.tsx' };
 /* Günün AI yorumu; her ön render edilmiş altbilgiden bağlanır ki 40+ sayfa ona iç bağlantı versin. */
-const YORUM_LINK = '<a href="/yorum">Bugünkü AI yorumu</a>';
+const YORUM_LINK = '<a href="/yorum">Bugünkü ons altın yorumu</a>';
 const YORUM_TITLE = 'Ons Altın Yorumu Bugün';   // content/site.ts PAGE_META.commentary ve commentary_page.PAGE_TITLE ile aynı
 
 const categories = [...new Set(articles.map(article => article.category))];
@@ -319,7 +319,7 @@ await writeFile(join(root, 'dist/rehber/index.html'), withPreload(hubHtml, ROUTE
    Eskiden <div id="root"></div> boş gidiyordu: tarayıcıya h1 dahil hiçbir gövde
    ulaşmıyor, 31 rehbere giden iç linkler yalnız JS çalışınca oluşuyordu. */
 const homeFallback = `<main class="seo-prerender" data-seo-page="home">
-      <header><h1>Canlı Ons Altın Tahmin ve Senaryo Analiz Paneli</h1><p>Canlı ONS/XAUUSD fiyatı, reel faiz ve dolar endeksi gibi makro girdilerle beslenen 1 haftalık, 1 aylık ve 3 aylık altın tahminleriyle birlikte sunulur.</p><p>Tahmin, eğitim ve hata ölçümü doğrudan XAU/USD günlük serisine dayanır. Bu platform eğitim ve araştırma amaçlıdır, yatırım tavsiyesi değildir.</p></header>
+      <header><h1>Canlı Ons Altın Tahmin ve Senaryo Analiz Paneli</h1><p>Canlı ONS/XAUUSD fiyatı, reel faiz ve dolar endeksi gibi makro girdilerle beslenen 7, 14 ve 30 günlük altın tahminleriyle birlikte sunulur.</p><p>Tahmin, eğitim ve hata ölçümü doğrudan XAU/USD günlük serisine dayanır. Bu platform eğitim ve araştırma amaçlıdır, yatırım tavsiyesi değildir.</p></header>
       <section><h2>Panel bölümleri</h2><p>Kendi anlatısı olan bölümler aşağıda; tümü <a href="/panel">Panel Bölümleri</a> sayfasında.</p>
         <ul>${indexedFeatures.map(feature => `<li><a href="/panel/${escapeHtml(feature.slug)}"><strong>${escapeHtml(feature.title)}</strong></a> — ${escapeHtml(feature.summary)}</li>`).join('\n        ')}</ul>
       </section>

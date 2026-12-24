@@ -15,7 +15,7 @@ export const openLegal = () => window.dispatchEvent(new Event('legal:open'));
 
 /* Bölümler artık Panel açılır menüsünde; ayrı '#tahmin' bağlantısı hem gereksizdi
    hem de kartların id'si feature-tahmin olduğu için çalışmıyordu. */
-export const NAV_SECTIONS: [string, string][] = [['/', 'Canlı Panel'], ['/yorum', 'AI Yorumu']];
+export const NAV_SECTIONS: [string, string][] = [['/', 'Canlı Panel'], ['/yorum', 'Ons Altın Yorumu']];
 
 /** Türkçe arama için harf katlama: 'İ' ve aksanlar eşleşmeyi bozuyordu. */
 export const fold = (value: string) => value.toLocaleLowerCase('tr').replace(/[\u0300-\u036f]/g, '');

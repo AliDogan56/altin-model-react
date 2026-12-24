@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DESCRIPTION_MAX, pageDescription, turkishDateTime } from './page';
+import { DESCRIPTION_MAX, commentaryHeading, pageDescription, turkishDateTime } from './page';
 
 describe('/yorum sayfası yardımcıları', () => {
   it('tarihi Türkiye saatinde ve Türkçe ay adıyla yazar', () => {
@@ -17,5 +17,11 @@ describe('/yorum sayfası yardımcıları', () => {
     expect(desc).not.toMatch(/ …$/);
     expect(pageDescription('Kısa   özet.')).toBe('Kısa özet.');
     expect(pageDescription(null)).toContain('yeniden yazılır');
+  });
+
+  it('sayfa başlığı sabit kalıpta ve Türkiye gününü taşır', () => {
+    expect(commentaryHeading('2026-09-15T12:54:39+00:00')).toBe('Ons Altın Yorumu: 15 Eylül 2026');
+    expect(commentaryHeading('2026-09-15T22:30:00Z')).toBe('Ons Altın Yorumu: 16 Eylül 2026');
+    expect(commentaryHeading(null)).toBe('Ons Altın Yorumu');
   });
 });

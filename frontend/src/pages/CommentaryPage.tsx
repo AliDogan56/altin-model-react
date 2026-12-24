@@ -7,7 +7,7 @@ import Spinner from '../components/Spinner';
 import DataTimestamp from '../components/ui/DataTimestamp';
 import { COMMENTARY_STALE_MS, COMMENTARY_TEXT as T, liveSourceLabel } from '../content/commentary';
 import { openLegal } from '../content/site';
-import { COMMENTARY_PAGE_PATH, COMMENTARY_PAGE_TITLE, commentaryFromPage, pageDescription, turkishDateTime } from '../features/commentary/page';
+import { COMMENTARY_PAGE_PATH, COMMENTARY_PAGE_TITLE, commentaryFromPage, commentaryHeading, pageDescription, turkishDateTime } from '../features/commentary/page';
 import { speechChunks } from '../features/commentary/speech';
 import { SEEN_AFTER_MS } from '../features/commentary/unread';
 import { useCommentary } from '../features/commentary/useCommentary';
@@ -51,7 +51,7 @@ function CommentaryPage() {
     {status === 'pending' && <header id="icerik"><span className="eyebrow">{T.pageEyebrow}</span><h1>{T.pendingTitle}</h1><p>{T.pending}</p></header>}
     {status === 'error' && !data && <header id="icerik"><span className="eyebrow">{T.pageEyebrow}</span><h1>{COMMENTARY_PAGE_TITLE}</h1><p>{T.error}</p></header>}
     {data && <>
-      <header id="icerik"><span className="eyebrow">{T.pageEyebrow} · {stamp}</span><h1>{data.headline}</h1>
+      <header id="icerik"><span className="eyebrow">{T.pageEyebrow} · {stamp}</span><h1>{commentaryHeading(data.generatedAt)}</h1><h2 className="ai-headline">{data.headline}</h2>
         <p className={speech.current === 'summary' ? 'is-speaking' : undefined}>{data.summary}</p></header>
       <div className="standalone-body ai-page-body">
         {speech.supported && <div className="ai-page-tools">

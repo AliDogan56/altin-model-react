@@ -25,6 +25,16 @@ export const turkishDateTime = (iso: string | null | undefined): string => {
   return `${t.getUTCDate()} ${AYLAR[t.getUTCMonth()]} ${t.getUTCFullYear()}, ${hh}:${mm}`;
 };
 
+/** '2026-09-15T22:30:00Z' → '16 Eylül 2026' (Türkiye günü); bozuk girdi boş dize. */
+export const turkishDate = (iso: string | null | undefined): string => turkishDateTime(iso).split(',')[0];
+
+/** Sayfanın sabit kalıplı `h1`'i; sunucudaki `commentary_page.page_heading` ile aynı.
+ *  LLM manşeti `h1` değil: her üretimde değişiyor ve "ons altın yorumu" ifadesini taşımayabiliyordu. */
+export const commentaryHeading = (iso: string | null | undefined): string => {
+  const date = turkishDate(iso);
+  return date ? `Ons Altın Yorumu: ${date}` : 'Ons Altın Yorumu';
+};
+
 /** Özetten arama sonucu açıklaması: kelime sınırında kesilir, sonuna üç nokta. */
 export const pageDescription = (summary: string | null | undefined): string => {
   const text = (summary ?? '').split(/\s+/).filter(Boolean).join(' ');

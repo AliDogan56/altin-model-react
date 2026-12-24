@@ -29,7 +29,7 @@ export const COMMENTARY_TEXT = {
   /* /yorum sayfası. Şeffaflık paragrafı sunucu parçasıyla (`commentary_page.DISCLOSURE`) aynı. */
   fullPage: 'Yorumu tam sayfada oku',
   pendingTitle: 'Bugünkü ons altın yorumu hazırlanıyor',
-  pageEyebrow: 'Ons altın yorumu',
+  pageEyebrow: 'Yapay zekâ masası',
   disclosure: 'Bu metni beş rolden oluşan bir yapay zekâ masası yazdı: teknik analist, takvim ve haber gözcüsü, makro analist, baş analist ve anlatıcı. Metindeki her sayı o an ölçülmüş veri paketinden gelir ve yayımlanmadan önce paketle karşılaştırılır. Masa fiyatı beş dakikada bir kontrol eder; fiyat yarım yüzdeden fazla oynadıysa ya da dört saat geçtiyse metni yeniden yazar.',
   liveOnPanel: 'Canlı fiyat ve model görüşü panelde.',
   guideEyebrow: 'Yorumu nasıl okumalı',
