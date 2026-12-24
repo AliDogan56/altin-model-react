@@ -59,6 +59,7 @@ function ScorecardSection({ focus }: { focus?: string }) {
           </details>
           <p className="analysis-note">“Görüş yok”, ilgili vadede model ağırlığının tahmin yayımlamak için yeterli olmadığı anlamına gelir. Bu ağırlık bir güven yüzdesi değildir.</p>
           {scorecard.rows.some(row => !row.evaluationVersion) && <p className="analysis-note">Eski OOF ölçümü bulunan vadelerde bağımsız kalibrasyon doğrulanmadı; bu sonuçlar yeni dış-test ölçümüyle eşdeğer değildir.</p>}
+          <p className="analysis-note"><a href="/karne">Karnenin tam sayfası: nasıl ölçüyoruz, neyi söylemez</a></p>
           <p className="evaluation-version">Aktif model <code>{scorecard.version || 'bilinmiyor'}</code></p>
         </>}
       </section>

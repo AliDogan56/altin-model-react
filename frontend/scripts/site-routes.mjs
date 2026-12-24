@@ -12,6 +12,8 @@ export const siteRoutes = async (today = new Date().toISOString().slice(0, 10)) 
   const articles = await read('seo-articles.json');
   const features = await read('panel-features.json');
   const pages = await read('site-pages.json');
+  const karne = await read('scorecard-page.json');
+  const karneSnapshot = await read('scorecard-snapshot.json');
   /* `lastmod` içeriğin kendi tarihidir, derleme tarihi değil: her dağıtımda bugüne
      çekilen tarih Google'a "değişti" der ama sayfa aynıdır; tutarsız lastmod toptan
      yok sayılır. Dizin sayfaları listeledikleri içeriğin en yeni tarihini taşır.
@@ -24,6 +26,8 @@ export const siteRoutes = async (today = new Date().toISOString().slice(0, 10)) 
        Sitemap'te bu girdinin tarihi nginx SSI ile yorum servisinden alınır
        (`lastmodSsi`, generate-seo-pages.mjs); `lastmod` yalnız yedek. */
     { path: '/yorum', lastmod: today, lastmodSsi: '/_yorum/lastmod', changefreq: 'hourly', priority: '0.9' },
+    /* Karne: metnin ya da ölçüm anlık görüntüsünün en yeni tarihi (ikisi de depoda, derleme günü değil). */
+    { path: `/${karne.slug}`, lastmod: [karne.updated, karneSnapshot.measuredAt].sort().at(-1), changefreq: 'weekly', priority: '0.8' },
     { path: '/rehber', lastmod: newest(articles, today), changefreq: 'weekly', priority: '0.9' },
     { path: '/panel', lastmod: newest(indexed, today), changefreq: 'weekly', priority: '0.9' },
     /* Yalnız kendi anlatısı olan panel sayfası sitemap'e girer. Bölümsüz bir

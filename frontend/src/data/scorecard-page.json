@@ -1,0 +1,76 @@
+{
+  "slug": "karne",
+  "title": "Ons Altın Tahmin Karnesi: Model Ne Kadar Tutturuyor?",
+  "seoTitle": "Altın Tahmin Modelinin İsabet Karnesi",
+  "summary": "Ons altın tahmin modelimizin ölçülmüş isabeti: vade vade ortalama yanılma, yönü bilme oranı ve tahmin yapmamaya göre üstünlük. Tutmayanlar dahil.",
+  "updated": "2026-12-24",
+  "intro": "Bu sayfa modelimizin geçmişte ne kadar yanıldığını gösterir. Sayılar, modelin eğitimde görmediği günlerde ölçülmüştür. İyi çıkmayan vadeleri de yazıyoruz: bir vadede model \"fiyat değişmez\" demekten daha iyi sonuç vermiyorsa o vadede tahmin yayımlamıyoruz ve bunu tabloda açıkça gösteriyoruz.",
+  "tableCaption": "Vade başına ölçülen tahmin isabeti; model her günü eğitimde görmeden tahmin etmiştir.",
+  "columns": [
+    "Vade",
+    "Ölçülen gün",
+    "Ortalama yanılma",
+    "Yönü bilme",
+    "\"Değişmez\" kuralına üstünlük",
+    "Durum"
+  ],
+  "sections": [
+    {
+      "heading": "Bu sayılar ne demek",
+      "paragraphs": [
+        "Ortalama yanılma, modelin tahmin ettiği getiri ile gerçekleşen getiri arasındaki farkın ortalamasıdır. Dolar değil yüzde cinsindendir. Örnek: ons 3.600 dolarken yüzde 4,5'lik yanılma yaklaşık 160 dolar eder. Düşük olması iyidir, ama tek başına bir şey söylemez; altın sakin bir dönemdeyse her tahmin az yanılır.",
+        "Yönü bilme, modelin görüş bildirdiği günlerde fiyatın yükseleceğini ya da düşeceğini doğru söyleme oranıdır. Yazı tura yüzde 50 verir. Altın uzun süre yükseldiği bir dönemde hep \"yükselir\" diyen biri de yüksek oran tutturur; bu yüzden bu sayı da tek başına yeterli değildir.",
+        "\"Değişmez\" kuralına üstünlük en önemli sütundur. Hiç tahmin yapmayan, yalnız \"fiyat bugünkü yerinde kalır\" diyen birinin hatasıyla modelin hatasını karşılaştırır. Sıfır, modelin o kurala hiçbir şey katmadığı anlamına gelir. Pozitif değer, modelin hatayı o oranda azalttığını gösterir."
+      ]
+    },
+    {
+      "heading": "Nasıl ölçüyoruz",
+      "paragraphs": [
+        "Model, sınandığı günleri eğitimde görmez. Geçmişin bir bölümüyle eğitilir, hemen sonraki günlerde denenir, sonra eğitim penceresi ileri alınır ve işlem tekrarlanır. Üç ayrı dönemde yapılan bu sınamaların tamamı tabloya girer.",
+        "Tahmin 7, 14 ya da 30 gün sonrasını hedeflediği için, eğitim döneminin son günlerinin sonucu sınama döneminin içine düşer. Bu günler eğitimden çıkarılır; çıkarılmazsa model cevabın bir kısmını önceden görmüş olur ve isabet olduğundan yüksek çıkar.",
+        "Her vade ayrı bir model olarak eğitilir ve ayrı ölçülür. Veri yalnız günlük ons altın fiyatı ile ABD faiz, dolar, oynaklık, petrol ve enflasyon serileridir; her girdi, o gün gerçekten bilinen son değerle eşlenir."
+      ]
+    },
+    {
+      "heading": "Neden bazı vadelerde susuyoruz",
+      "paragraphs": [
+        "Her vadenin bir ağırlığı vardır: modelin tahmini ile gerçekleşen arasındaki ilişkinin gücü, sıfır ile bir arasında. Ağırlık 0,2'nin altındaysa o vadede tahmin göstermiyoruz ve \"görüş yok\" yazıyoruz. Zayıf bir tahmini sıfıra yakın bir sayı olarak göstermek, okuyucuya var olmayan bir bilgi vermek olurdu.",
+        "7 günlük vade bunun en açık örneği. Ağustos 2026'daki eğitimde bu vadenin ağırlığı 0,92 çıkmıştı. 3 Eylül 2026'da aynı veriyle yapılan yeniden eğitimde ağırlık 0,00'a düştü. Veri değişmemişti; değişen yalnız eğitimin rastgele başlangıcıydı. Bir haftalık altın hareketinde modelin yakaladığı şey bu kadar kırılgansa, ona tahmin demek doğru olmaz. Vade o günden beri kapalı.",
+        "14 günlük vadede model \"değişmez\" kuralını çok az geçiyor ve ağırlığı eşiğin altında kalıyor. Bugün görüş bildirdiğimiz tek vade 30 gün."
+      ]
+    },
+    {
+      "heading": "Bu karne neyi söylemez",
+      "paragraphs": [
+        "Geçmiş isabet gelecek için garanti değildir. Ölçüm yaklaşık 530 işlem gününe dayanır ve bu dönemde altın çoğunlukla yükseldi; farklı bir piyasa döneminde sonuçlar değişebilir.",
+        "Yüzde 70 yön isabeti, önümüzdeki tahminin yüzde 70 olasılıkla tutacağı anlamına gelmez. Bu, geçmişteki günlerin ortalamasıdır. Tek bir tahmin tutar ya da tutmaz.",
+        "Canlı panelde gösterilen tahmin, burada ölçülen tahminden küçük bir noktada ayrılır: uzun süredir güncellenmeyen bir ekonomik gösterge varsa model o göstergeyi hesaba katmaz. Karne bu düzeltme olmadan ölçülür.",
+        "Bu sayfadaki hiçbir şey yatırım tavsiyesi değildir."
+      ]
+    },
+    {
+      "heading": "Bu veriyi kullanmak isteyenler için",
+      "paragraphs": [
+        "Tablodaki sayıları kaynak göstererek alıntılayabilirsiniz. Kaynak olarak bu sayfanın adresini ve ölçüm tarihini vermeniz yeterli. Yöntemle ilgili soru ya da düzeltme için iletişim sayfasındaki adresi kullanabilirsiniz; hata bildirimlerini yayımlıyor ve düzeltiyoruz."
+      ]
+    }
+  ],
+  "links": [
+    {
+      "href": "/panel/ons-altin-tahmini",
+      "label": "Güncel ons altın tahmini"
+    },
+    {
+      "href": "/rehber/yapay-zeka-altin-tahmini",
+      "label": "Yapay zeka altın tahmini ne kadar tutuyor?"
+    },
+    {
+      "href": "/yazar",
+      "label": "Yazar ve metodoloji"
+    },
+    {
+      "href": "/iletisim",
+      "label": "İletişim"
+    }
+  ]
+}

@@ -12,6 +12,8 @@ const linkedInUrl = 'https://www.linkedin.com/in/ali-do%C4%9Fan-86b57721a/';
 const articles = JSON.parse(await readFile(join(root, 'src/data/seo-articles.json'), 'utf8'));
 const features = JSON.parse(await readFile(join(root, 'src/data/panel-features.json'), 'utf8'));
 const sitePages = JSON.parse(await readFile(join(root, 'src/data/site-pages.json'), 'utf8'));
+const karnePage = JSON.parse(await readFile(join(root, 'src/data/scorecard-page.json'), 'utf8'));
+const karneSnapshot = JSON.parse(await readFile(join(root, 'src/data/scorecard-snapshot.json'), 'utf8'));
 const rawBaseHtml = await readFile(join(root, 'dist/index.html'), 'utf8');
 const today = new Date().toISOString().slice(0, 10);
 const RELATED_COUNT = 5;
@@ -21,7 +23,7 @@ const LEGAL = `<section class="legal-note"><h2>Yasal uyarı ve sorumluluk reddi<
         <p>Bu sitede yer alan bilgi, yorum, tahmin ve tavsiyeler <strong>yatırım danışmanlığı kapsamında değildir</strong>. Yatırım danışmanlığı hizmeti, yetkili kuruluşlar tarafından kişilerin risk ve getiri tercihleri dikkate alınarak kişiye özel sunulur. Buradaki içerik geneldir; mali durumunuza ve risk-getiri tercihlerinize uygun olmayabilir.</p>
         <p>Fiyat tahminleri geçmiş verilerden türetilmiş istatistiksel kestirimlerdir; kesinlik, isabet ya da kâr garantisi taşımaz. Veriler üçüncü taraf kaynaklardan alınır ve doğruluğu garanti edilmez; gösterge niteliğindedir.</p>
         <p>Bu platform hiçbir finansal ürün için alım-satım teklifi ya da çağrısı değildir. İçeriğe dayanarak alınan kararlardan ve doğabilecek doğrudan veya dolaylı zararlardan site sahibi sorumlu tutulamaz. Yatırım kararlarınızın sorumluluğu size aittir.</p>
-        <nav aria-label="Site bilgileri"><a href="/hakkimizda">Hakkımızda</a> · <a href="/yazar">Yazar ve metodoloji</a> · <a href="/iletisim">İletişim</a> · <a href="/gizlilik">Gizlilik</a></nav></section>`;
+        <nav aria-label="Site bilgileri"><a href="/karne">Tahmin isabet karnesi</a> · <a href="/hakkimizda">Hakkımızda</a> · <a href="/yazar">Yazar ve metodoloji</a> · <a href="/iletisim">İletişim</a> · <a href="/gizlilik">Gizlilik</a></nav></section>`;
 /* Rota parçaları tembel yüklenir (app/App.tsx). Ön render edilen sayfa kendi
    parçasını baştan istesin diye manifestten parça ve bağımlılıkları çözülür;
    giriş paketinin zaten yüklediği ortak parçalar atlanır. Ölçüm: preload'suz
@@ -43,7 +45,7 @@ const withPreload = (html, source) => {
 };
 const ROUTE = { panel: 'src/pages/DashboardRoute.tsx', article: 'src/pages/ArticlePage.tsx',
   guideHub: 'src/pages/GuideHubPage.tsx', panelHub: 'src/pages/PanelHubPage.tsx', site: 'src/pages/SitePageView.tsx',
-  commentary: 'src/pages/CommentaryPage.tsx' };
+  commentary: 'src/pages/CommentaryPage.tsx', scorecard: 'src/pages/ScorecardPage.tsx' };
 /* Günün AI yorumu; her ön render edilmiş altbilgiden bağlanır ki 40+ sayfa ona iç bağlantı versin. */
 const YORUM_LINK = '<a href="/yorum">Bugünkü ons altın yorumu</a>';
 const YORUM_TITLE = 'Ons Altın Yorumu Bugün';   // content/site.ts PAGE_META.commentary ve commentary_page.PAGE_TITLE ile aynı
@@ -382,6 +384,72 @@ for (const page of sitePages) {
   await writeFile(join(root, 'dist', page.slug, 'index.html'), withPreload(html, ROUTE.site));
 }
 
+
+/* /karne — modelin isabet karnesi (2026-12-24). Dış bağlantı alabilecek tek özgün
+   veri bu ve kendi adresi yoktu. Tablo derlemede depodaki anlık görüntüden basılır
+   (`scorecard-snapshot.json`; derleme ağa çıkmaz), tarayıcıda canlı servisle tazelenir.
+   Hücre kuralları `features/scorecard/page.ts` → `karneCells` ile aynı olmalı. */
+const trPct = (value, digits) => new Intl.NumberFormat('tr-TR', { style: 'percent', minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value);
+const KARNE_CONFIDENT = 0.2;   // services/api/model.ts → CONFIDENT_WEIGHT
+const karneCells = row => [
+  `${row.horizon} gün`, row.oofRows.toLocaleString('tr-TR'), trPct(row.mae, 2),
+  row.direction == null ? '—' : trPct(row.direction, 1),
+  `${row.skill > 0 ? '+' : ''}${trPct(row.skill, 1)}`,
+  row.weight >= KARNE_CONFIDENT ? 'Görüş var' : 'Görüş yok',
+];
+const trLongDate = iso => new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
+const karneBody = `<main class="seo-prerender" data-seo-page="karne">
+      <nav aria-label="İçerik yolu"><a href="/">Ana Sayfa</a> / ${escapeHtml(karnePage.title)}</nav>
+      <article>
+        <header><h1>${escapeHtml(karnePage.title)}</h1><p>${escapeHtml(karnePage.summary)}</p></header>
+        <p>${escapeHtml(karnePage.intro)}</p>
+        <div class="article-table-wrap"><table class="article-table karne-table"><caption>${escapeHtml(karnePage.tableCaption)}</caption>
+          <thead><tr>${karnePage.columns.map(column => `<th scope="col">${escapeHtml(column)}</th>`).join('')}</tr></thead>
+          <tbody>${karneSnapshot.rows.map(row => { const [horizon, ...cells] = karneCells(row); return `<tr><th scope="row">${escapeHtml(horizon)}</th>${cells.map(cell => `<td>${escapeHtml(cell)}</td>`).join('')}</tr>`; }).join('')}</tbody>
+        </table></div>
+        <p><small>Ölçüm tarihi: ${escapeHtml(trLongDate(karneSnapshot.measuredAt))} · Model <code>${escapeHtml(karneSnapshot.model)}</code></small></p>
+        ${karnePage.sections.map(section => `<section><h2>${escapeHtml(section.heading)}</h2>${section.paragraphs.map(p => `<p>${escapeHtml(p)}</p>`).join('')}</section>`).join('\n        ')}
+        <p><small>Son güncelleme: ${escapeHtml(karnePage.updated)}</small></p>
+      </article>
+      <nav aria-label="İlgili sayfalar"><h2>İlgili sayfalar</h2><ul>${karnePage.links.map(link => `<li><a href="${escapeHtml(link.href)}">${escapeHtml(link.label)}</a></li>`).join('')}</ul></nav>
+      <footer>${PANEL_NAV}${LEGAL}<nav aria-label="Footer bağlantıları"><a href="/">Canlı ons paneli</a> · ${YORUM_LINK} · <a href="/rehber">Altın rehberleri</a> · <a href="/sitemap.xml">Sitemap</a></nav></footer>
+    </main>`;
+{
+  const url = `${siteUrl}/${karnePage.slug}`;
+  const title = `${karnePage.seoTitle} | Ons Altın Analiz`;
+  const modified = [karnePage.updated, karneSnapshot.measuredAt].sort().at(-1);
+  let html = dropSchema(dropSchema(rawBaseHtml, 'ItemList'), 'FAQPage');
+  html = setMeta(html, 'description', karnePage.summary);
+  html = setMeta(html, 'og:title', title, true);
+  html = setMeta(html, 'og:description', karnePage.summary, true);
+  html = setMeta(html, 'og:url', url, true);
+  html = setMeta(html, 'twitter:title', title);
+  html = setMeta(html, 'twitter:description', karnePage.summary);
+  html = html.replace(/<title>.*?<\/title>/, `<title>${escapeHtml(title)}</title>`);
+  html = replaceAttribute(html, 'link rel="canonical"', 'href', url);
+  html = html.replace('</head>', `    ${jsonLd({
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'WebPage', '@id': url, url, name: title, description: karnePage.summary,
+        dateModified: modified, inLanguage: 'tr-TR', author: { '@id': `${siteUrl}/#creator` } },
+      { '@type': 'Dataset', '@id': `${url}#veri`, name: 'Ons altın tahmin modelinin isabet ölçümleri',
+        description: `XAU/USD için 7, 14 ve 30 günlük getiri tahminlerinin, modelin eğitimde görmediği günlerde ölçülen isabeti: ortalama mutlak hata, yön isabeti ve sıfır getiri kuralına göre beceri. Model sürümü ${karneSnapshot.model}.`,
+        url, inLanguage: 'tr-TR', isAccessibleForFree: true, dateModified: karneSnapshot.measuredAt,
+        creator: { '@id': `${siteUrl}/#creator` }, measurementTechnique: 'Purge uygulanmış genişleyen walk-forward doğrulama',
+        variableMeasured: ['Ortalama mutlak hata (getiri)', 'Yön isabeti', 'Sıfır getiri kuralına göre beceri', 'Sınanan gün sayısı'],
+        keywords: ['ons altın tahmini', 'XAU/USD', 'model isabeti', 'walk-forward'] },
+      { '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Ana Sayfa', item: `${siteUrl}/` },
+        { '@type': 'ListItem', position: 2, name: karnePage.title, item: url },
+      ] },
+      creator,
+    ],
+  })}\n  </head>`);
+  html = html.replace('<div id="root"></div>', `<div id="root">${karneBody}</div>`);
+  await mkdir(join(root, 'dist', karnePage.slug), { recursive: true });
+  await writeFile(join(root, 'dist', karnePage.slug, 'index.html'), withPreload(html, ROUTE.scorecard));
+}
+
 /* ---- /yorum: günün AI yorumu ----
    İçerik derlemede bilinmez (1–4 saatte bir yeniden yazılır). Burada yalnız kabuk
    basılır; iki SSI direktifi nginx'te her istekte yorum servisinin parçalarıyla
@@ -419,4 +487,4 @@ ${(await siteRoutes(today)).map(route => `  <url><loc>${siteUrl}${route.path}</l
 
 await writeFile(join(root, 'dist/index.html'), withPreload(homeHtml, ROUTE.panel));
 await writeFile(join(root, 'dist/sitemap.xml'), sitemap);
-console.log(`${articles.length} rehber + dizin + ${features.length} panel + ${sitePages.length} kurumsal sayfa + /yorum kabuğu, ön render edilmiş anasayfa ve sitemap oluşturuldu.`);
+console.log(`${articles.length} rehber + dizin + ${features.length} panel + ${sitePages.length} kurumsal sayfa + /karne + /yorum kabuğu, ön render edilmiş anasayfa ve sitemap oluşturuldu.`);

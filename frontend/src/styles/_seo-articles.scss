@@ -61,6 +61,20 @@
   padding:0 18px; border-radius:999px; background:var(--gold-fill); color:var(--on-gold);
   font-weight:800; font-size:13px; text-decoration:none; }
 .article-cta-link:hover { filter:brightness(1.08); }
+/* /karne: görüş bildirilmeyen vadeler soluk; tablo mobilde kendi içinde kayar. */
+.karne-table caption { caption-side:bottom; padding-top:8px; color:var(--muted); font-size:12px; text-align:left; }
+.karne-table tr.karne-muted td, .karne-table tr.karne-muted th { color:var(--muted); }
+.karne-table td:last-child { font-weight:700; white-space:nowrap; }
+.karne-meta { margin:8px 0 22px; color:var(--muted); }
+/* Dar ekranda en önemli sütun (Durum) kaydırmanın arkasında kalıyordu (ölçüm: tablo 403 px, kutu 327 px).
+   Ölçülen gün sayısı metinde de yazdığı için o sütun gizlenir ve tablo sığar. */
+@media (max-width:559px) {
+  .karne-table th:nth-child(2), .karne-table td:nth-child(2) { display:none; }
+  .karne-table { min-width:0; width:100%; }
+  .karne-table th, .karne-table td { padding-left:6px; padding-right:6px; }
+  .karne-table td:last-child { white-space:normal; }
+  .karne-table tbody th { white-space:nowrap; }
+}
 .article-cta-link:focus-visible { outline:2px solid var(--text-strong); outline-offset:2px; }
 
 /* Girişin hemen altındaki kompakt yönlendirme: yazı sonundaki kart ilk ekranda görünmüyor. */

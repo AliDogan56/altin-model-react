@@ -852,6 +852,26 @@ LLM manşetiydi.
 - Dağıtım sırası: `h1` değişikliği iki tarafta; önce commentary-service, sonra web. Yeniden başlatma tam tur
   atmaz (`_seed_from_store`). Menü 770 ve 1024 px'te ölçüldü: taşma 0, satır kırılması 0
 
+### `/karne`: isabet karnesi kendi adresinde (2026-12-24)
+
+Search Console'da siteye bağlantı veren alan adı **0**. Kaynak gösterilebilecek tek özgün veri modelin
+ölçülmüş isabeti ve yalnız panelin Model sekmesindeydi, URL'i yoktu. Plan: `docs/seo/dis-baglanti-plani.md`.
+
+- Sayfa `pages/ScorecardPage.tsx` (ayrı parça, rota `/karne`, tür `scorecard`); metin `data/scorecard-page.json`,
+  saf yardımcılar `features/scorecard/page.ts` (`karneCells`, `hasView`; 5 test)
+- **Tablo iki kaynaktan:** tarayıcıda canlı `/v1/learning/metrics`; ön render ve ilk boyama depodaki
+  `data/scorecard-snapshot.json`. Derleme ağa çıkmaz (imaj kurulumu üçüncü bir servise bağlanmasın diye);
+  anlık görüntü elle tazelenir: `node scripts/snapshot-scorecard.mjs`. **Model yeniden eğitilince çalıştır**,
+  yoksa Google'ın gördüğü tablo eski kalır (sayfa ölçüm tarihini yazar). Hücre kuralı üreticide (`karneCells`)
+  ve React'te aynı
+- Metinde bugünkü duruma bağlı iki cümle var ("7 günlük vade kapalı", "görüş bildirdiğimiz tek vade 30 gün");
+  yeniden eğitim bunu değiştirirse `scorecard-page.json` da güncellenmeli
+- Şema WebPage + **Dataset** + BreadcrumbList; sitemap 51 URL, `lastmod` metnin ya da anlık görüntünün en yenisi
+- İç bağlantı: her ön render edilmiş altbilgi ("Site bilgileri"), React altbilgisi, paneldeki karne bölümü,
+  `yapay-zeka-altin-tahmini` rehberinde `liveCta` kartı; dist sayımı **58** sayfa
+- Ölçüldü (375 px): taşma 0; "Ölçülen gün" sütunu 560 px altında gizlenir, aksi hâlde en önemli sütun (Durum)
+  kaydırmanın arkasında kalıyordu (tablo 403 px, kutu 327 px). 1280 px'te altı sütun, koyu temada okunur
+
 ## Sekmeli çalışma alanı ("terminal" yerleşimi, 2026-09-05; 14 Eylül'de koddan yeniden indekslendi)
 
 `DashboardPage` (137 satır) beş sekmeli bir çalışma alanı: **01 Genel bakış** (tahmin kartları +

@@ -12,7 +12,7 @@ function SiteFooter() {
       {/* Dizine açık panel sayfaları: ön render'daki `PANEL_NAV` ile aynı liste (generate-seo-pages.mjs). */}
       <nav aria-label="Canlı analizler"><h2>Canlı analizler</h2>{INDEXED_PANEL_FEATURES.map(feature=><Link key={feature.slug} to={`/panel/${feature.slug}`}>{shortPanelTitle(feature)}</Link>)}<Link to="/panel">Tüm panel bölümleri</Link></nav>
       {/* Güven sayfaları: YMYL kategorisinde her sayfadan erişilebilir olmalı. */}
-      <nav aria-label="Site bilgileri"><h2>Site</h2><a href="/hakkimizda">Hakkımızda</a><a href="/yazar">Yazar ve metodoloji</a><a href="/iletisim">İletişim</a><a href="/gizlilik">Gizlilik</a></nav>
+      <nav aria-label="Site bilgileri"><h2>Site</h2><Link to="/karne">Tahmin isabet karnesi</Link><a href="/hakkimizda">Hakkımızda</a><a href="/yazar">Yazar ve metodoloji</a><a href="/iletisim">İletişim</a><a href="/gizlilik">Gizlilik</a></nav>
       <nav aria-label="Öne çıkan altın rehberleri"><h2>Araştırma</h2><Link to="/rehber/ons-altin-tahmini">Tahmin nasıl üretilir?</Link><Link to="/rehber/yapay-zeka-altin-tahmini">Model güvenilirliği</Link><Link to="/rehber/altin-fiyatini-etkileyen-faktorler">Piyasa parametreleri</Link><Link to="/rehber/ons-gram-altin-hesaplama">Ons / gram hesabı</Link></nav>
     </div>
     

@@ -3267,6 +3267,13 @@
   },
   {
     "id": "yapay-zeka-altin-tahmini",
+    "liveCta": {
+      "href": "/karne",
+      "eyebrow": "Ölçümün tamamı",
+      "title": "Tahmin isabet karnesi",
+      "summary": "Vade vade ortalama yanılma, yönü bilme oranı ve tahmin yapmamaya göre üstünlük; kapalı vadeler dahil.",
+      "cta": "Karneyi aç"
+    },
     "keyword": "yapay zeka altın tahmini",
     "title": "Yapay Zekâ ile Altın Tahmini Güvenilir mi?",
     "seoTitle": "Yapay Zeka Altın Tahmini Ne Kadar Tutuyor?",
