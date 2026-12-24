@@ -1,3 +1,4 @@
+import { num } from '../../lib/format';
 import { emaSeries, sma, wilder } from './math';
 
 export type Candle = { date: string; h: number; l: number; c: number };
@@ -61,25 +62,25 @@ export function indicators(candles: Candle[]): Indicators | null {
   const state=(text:string,tone:string)=>({text,tone});   // value döndürmüyor: yayılma sırasında gerçek değeri eziyordu
   return {
     rows:[
-      {name:'RSI (14)',value:rsi.toFixed(1),
+      {name:'RSI (14)',value:num(rsi, 1),
        ...(rsi>=70?state('Aşırı alım','warn'):rsi<=30?state('Aşırı satım','warn'):state('Nötr bölge','flat')),note:''},
-      {name:'Stochastic %K (14)',value:stochK.toFixed(1),
+      {name:'Stochastic %K (14)',value:num(stochK, 1),
        ...(stochK>=80?state('Aşırı alım','warn'):stochK<=20?state('Aşırı satım','warn'):state('Nötr bölge','flat')),
-       note:`%D ${stochD.toFixed(1)}`},
-      {name:'Williams %R (14)',value:williams.toFixed(1),
+       note:`%D ${num(stochD, 1)}`},
+      {name:'Williams %R (14)',value:num(williams, 1),
        ...(williams>=-20?state('Aşırı alım','warn'):williams<=-80?state('Aşırı satım','warn'):state('Nötr bölge','flat')),note:''},
-      {name:'CCI (20)',value:cci.toFixed(0),
+      {name:'CCI (20)',value:num(cci, 0),
        ...(cci>=100?state('Aşırı alım','warn'):cci<=-100?state('Aşırı satım','warn'):state('Nötr bölge','flat')),note:''},
-      {name:'MACD (12,26,9)',value:macd!=null?macd.toFixed(1):'—',
+      {name:'MACD (12,26,9)',value:macd!=null?num(macd, 1):'—',
        ...(hist==null?state('—','flat'):hist>=0?state('Sinyalin üstünde','up'):state('Sinyalin altında','down')),
-       note:signal!=null?`Sinyal ${signal.toFixed(1)}`:''},
-      {name:'ADX (14)',value:adx!=null?adx.toFixed(1):'—',
+       note:signal!=null?`Sinyal ${num(signal, 1)}`:''},
+      {name:'ADX (14)',value:adx!=null?num(adx, 1):'—',
        ...(adx==null?state('—','flat'):adx>=25?state('Güçlü trend','up'):adx>=20?state('Trend güçleniyor','flat'):state('Yönsüz / yatay','flat')),
-       note:`+DI ${pdiNow.toFixed(0)} · −DI ${mdiNow.toFixed(0)}`},
-      {name:'ATR (14)',value:`%${atrPct.toFixed(2)}`,
+       note:`+DI ${num(pdiNow, 0)} · −DI ${num(mdiNow, 0)}`},
+      {name:'ATR (14)',value:`%${num(atrPct, 2)}`,
        ...(atrPct>=atrMed*1.3?state('Yüksek oynaklık','warn'):atrPct<=atrMed*0.7?state('Düşük oynaklık','flat'):state('Normal oynaklık','flat')),
-       note:`Medyan %${atrMed.toFixed(2)}`},
-      {name:'ROC (12)',value:`%${roc.toFixed(2)}`,
+       note:`Medyan %${num(atrMed, 2)}`},
+      {name:'ROC (12)',value:`%${num(roc, 2)}`,
        ...(roc>=0?state('12 gün önceye göre yukarıda','up'):state('12 gün önceye göre aşağıda','down')),note:''},
     ],
     averages:[5,10,20,50,100,200].map(n=>({n,

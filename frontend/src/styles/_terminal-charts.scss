@@ -4,7 +4,7 @@
 .terminal-trend {
   min-width:0;
   padding:16px 12px 0;
-  border-radius:6px;
+  border-radius:var(--radius-md);
   background:var(--surface);
   overflow:hidden;
 
@@ -19,9 +19,9 @@
   }
 
   .chart-head > div { min-width:0; }
-  .chart-head h2 { margin:0; font-size:15px; line-height:1.4; }
-  .chart-head p { margin:4px 0 0; font-size:12px; line-height:1.5; }
-  .chart-update { color:var(--muted); font-size:12px; }
+  .chart-head h2 { margin:0; font-size:var(--fs-base); line-height:1.4; }
+  .chart-head p { margin:4px 0 0; font-size:var(--fs-xs); line-height:1.5; }
+  .chart-update { color:var(--muted); font-size:var(--fs-xs); }
 
   .chart-tools {
     width:100%;
@@ -48,8 +48,8 @@
     flex:0 0 58px;
     min-height:0;
     color:var(--muted);
-    font-size:11px;
-    font-weight:500;
+    font-size:var(--fs-2xs);
+    font-weight:var(--fw-medium);
     letter-spacing:0;
     text-transform:none;
   }
@@ -62,7 +62,7 @@
     padding:2px;
     gap:2px;
     border:1px solid var(--line);
-    border-radius:5px;
+    border-radius:var(--radius-sm);
     background:var(--surface-2);
     overflow:visible;
   }
@@ -72,9 +72,9 @@
     min-width:44px;
     min-height:44px;
     padding:6px;
-    border-radius:3px;
+    border-radius:var(--radius-xs);
     color:var(--text-soft);
-    font-weight:600;
+    font-weight:var(--fw-semibold);
     white-space:nowrap;
   }
 
@@ -100,17 +100,17 @@
   .now-line-label { fill:var(--teal); }
   .now-dot-ons { fill:var(--teal); stroke:var(--surface); stroke-width:2; }
   .now-card { fill:var(--teal-bg); stroke:var(--teal-line); }
-  .now-value { fill:var(--teal); font-size:11px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .now-value { fill:var(--teal); font-size:var(--fs-2xs); font-weight:var(--fw-bold); font-variant-numeric:tabular-nums; }
   .sr-zone.pivot .sr-label { fill:var(--gold); }
   .sr-zone.near .sr-mid { stroke-width:1; }
-  .chart-hint { margin:8px 0 12px; text-align:left; color:var(--muted); font-size:11px; line-height:1.5; }
-  .chart-status { margin:8px 0 12px; color:var(--muted); font-size:12px; }
+  .chart-hint { margin:8px 0 12px; text-align:left; color:var(--muted); font-size:var(--fs-2xs); line-height:1.5; }
+  .chart-status { margin:8px 0 12px; color:var(--muted); font-size:var(--fs-xs); }
 
   .chart-legend {
     justify-content:flex-start;
     gap:8px 16px;
     margin:12px 0;
-    font-size:11px;
+    font-size:var(--fs-2xs);
   }
 
   .history-key { background:var(--text-soft); }
@@ -128,24 +128,24 @@
     min-height:48px;
     padding:8px 0;
     color:var(--text-soft);
-    font-size:12px;
-    font-weight:600;
+    font-size:var(--fs-xs);
+    font-weight:var(--fw-semibold);
     cursor:pointer;
     list-style:none;
   }
   .chart-help summary::-webkit-details-marker { display:none; }
-  .chart-help summary::after { content:'+'; font-size:18px; font-weight:400; }
+  .chart-help summary::after { content:'+'; font-size:var(--fs-xl); font-weight:var(--fw-regular); }
   .chart-help[open] summary::after { content:'−'; }
   .chart-help-content { padding:0 0 16px; }
-  .chart-help-content p { max-width:90ch; margin:0 0 12px; color:var(--muted); font-size:12px; line-height:1.7; }
+  .chart-help-content p { max-width:90ch; margin:0 0 12px; color:var(--muted); font-size:var(--fs-xs); line-height:1.7; }
   .chart-help-content p:last-child { margin-bottom:0; }
   .chart-level-summary { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; margin:12px 0; }
-  .chart-level-summary dt { color:var(--muted); font-size:11px; }
-  .chart-level-summary dd { margin:4px 0 0; color:var(--text); font-size:13px; font-variant-numeric:tabular-nums; }
+  .chart-level-summary dt { color:var(--muted); font-size:var(--fs-2xs); }
+  .chart-level-summary dd { margin:4px 0 0; color:var(--text); font-size:var(--fs-sm); font-variant-numeric:tabular-nums; }
 
-  .day-stepper { gap:4px; padding:2px; border-radius:5px; width:100%; margin:8px 0 0; }
-  .day-stepper > b { flex:1; text-align:center; font-size:11px; white-space:normal; }
-  .day-stepper button { min-width:44px; min-height:44px; padding:0 8px; border-radius:3px; }
+  .day-stepper { gap:4px; padding:2px; border-radius:var(--radius-sm); width:100%; margin:8px 0 0; }
+  .day-stepper > b { flex:1; text-align:center; font-size:var(--fs-2xs); white-space:normal; }
+  .day-stepper button { min-width:44px; min-height:44px; padding:0 8px; border-radius:var(--radius-xs); }
   .day-stepper .day-stepper-close { min-width:44px; padding:0 8px; }
 }
 
@@ -164,10 +164,10 @@
     min-width:0;
     padding:6px 8px;
     border:1px solid transparent;
-    border-radius:4px;
+    border-radius:var(--radius-sm);
     background:transparent;
     color:var(--text-soft);
-    font-size:11px;
+    font-size:var(--fs-2xs);
     line-height:1.2;
   }
 
@@ -176,15 +176,15 @@
   button.off { opacity:1; color:var(--muted); }
   button.off i { opacity:.45; }
   button:disabled { opacity:.5; cursor:not-allowed; }
-  .layer-state { color:var(--muted); font-size:10px; }
+  .layer-state { color:var(--muted); font-size:var(--fs-2xs); }
 }
 
 .terminal-chart {
-  .chart-probe { padding:12px; border:1px solid var(--line); border-radius:4px; background:var(--surface-2); }
-  .chart-probe-title { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 12px; color:var(--muted); font-size:11px; }
-  .chart-probe-title b { font-weight:500; }
-  .chart-probe > strong { display:block; margin-top:6px; color:var(--text-strong); font-size:20px; font-variant-numeric:tabular-nums; }
-  .chart-probe p { margin:6px 0 0; color:var(--text-soft); font-size:12px; font-variant-numeric:tabular-nums; }
+  .chart-probe { padding:12px; border:1px solid var(--line); border-radius:var(--radius-sm); background:var(--surface-2); }
+  .chart-probe-title { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 12px; color:var(--muted); font-size:var(--fs-2xs); }
+  .chart-probe-title b { font-weight:var(--fw-medium); }
+  .chart-probe > strong { display:block; margin-top:6px; color:var(--text-strong); font-size:var(--fs-2xl); font-variant-numeric:tabular-nums; }
+  .chart-probe p { margin:6px 0 0; color:var(--text-soft); font-size:var(--fs-xs); font-variant-numeric:tabular-nums; }
   .has-selection .chart.compact .hover-card { display:none; }
 }
 
@@ -195,19 +195,19 @@
   .chart-tools .tool-group > span { flex:0 0 auto; }
   .chart-tools .segmented { width:100%; overflow:visible; }
   .trend-context { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:6px 16px; margin:16px 0 0; }
-  .trend-context strong { font-size:14px; font-weight:600; }
+  .trend-context strong { font-size:var(--fs-md); font-weight:var(--fw-semibold); }
   .trend-context strong.up { color:var(--teal); }
   .trend-context strong.down { color:var(--red); }
   .trend-context strong.flat { color:var(--text-soft); }
-  .trend-context > span { color:var(--muted); font-size:11px; }
+  .trend-context > span { color:var(--muted); font-size:var(--fs-2xs); }
   .trend-wrap { height:280px; margin-top:12px; }
   .trend-metrics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0; margin:12px 0; border-block:1px solid var(--line); }
   .trend-metrics > div { min-width:0; padding:12px 8px; border-bottom:1px solid var(--line-soft); }
   .trend-metrics > div:nth-child(odd) { padding-left:0; }
   .trend-metrics > div:last-child { grid-column:1 / -1; border-bottom:0; }
-  .trend-metrics dt { color:var(--muted); font-size:11px; }
-  .trend-metrics dd { margin:5px 0; color:var(--text-strong); font-size:17px; font-weight:600; font-variant-numeric:tabular-nums; }
-  .trend-metrics small { display:block; margin-top:5px; color:var(--muted); font-size:11px; font-weight:400; line-height:1.4; }
+  .trend-metrics dt { color:var(--muted); font-size:var(--fs-2xs); }
+  .trend-metrics dd { margin:5px 0; color:var(--text-strong); font-size:var(--fs-xl); font-weight:var(--fw-semibold); font-variant-numeric:tabular-nums; }
+  .trend-metrics small { display:block; margin-top:5px; color:var(--muted); font-size:var(--fs-2xs); font-weight:var(--fw-regular); line-height:1.4; }
   .trend-placeholder { position:relative; min-height:280px; overflow:hidden; }
   .trend-placeholder > span { position:relative; padding:8px; background:var(--surface); }
   .trend-skeleton { position:absolute; inset:24px 0; border-block:1px solid var(--line); }

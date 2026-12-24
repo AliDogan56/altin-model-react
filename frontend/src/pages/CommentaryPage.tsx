@@ -14,7 +14,7 @@ import { useCommentary } from '../features/commentary/useCommentary';
 import { useNarration } from '../features/commentary/useNarration';
 import type { SpeechState } from '../features/commentary/useSpeech';
 import { useSpeech } from '../features/commentary/useSpeech';
-import { money2, pct, shortDate } from '../lib/format';
+import { money2, pct, textDate } from '../lib/format';
 
 /**
  * /yorum — günün AI yorumunun dizine açık sayfası. Pencere (`CommentaryDock`) aynı
@@ -65,8 +65,8 @@ function CommentaryPage() {
         </div>}
         <dl className="ai-facts">
           {data.live && <div><dt>{T.writtenAt}</dt><dd>{money2(data.live.price)}</dd><small>{liveSourceLabel(data.live.source)}{data.live.changeVsFixPct != null && <> · {T.vsFix} {data.live.changeVsFixPct >= 0 ? '+' : ''}{pct(data.live.changeVsFixPct / 100)}</>}</small></div>}
-          {data.officialFix && <div><dt>{T.fix}</dt><dd>{money2(data.officialFix.price)}</dd><small>{shortDate(data.officialFix.date)}</small></div>}
-          <div><dt>{T.generatedAt}</dt><dd><DataTimestamp time={data.generatedAt} label="Üretildi" staleAfterMs={COMMENTARY_STALE_MS}/></dd><small>{shortDate(data.asOf, true)}</small></div>
+          {data.officialFix && <div><dt>{T.fix}</dt><dd>{money2(data.officialFix.price)}</dd><small>{textDate(data.officialFix.date, true)}</small></div>}
+          <div><dt>{T.generatedAt}</dt><dd><DataTimestamp time={data.generatedAt} label="Üretildi" staleAfterMs={COMMENTARY_STALE_MS}/></dd><small>{textDate(data.asOf, true)}</small></div>
         </dl>
         <p className="ai-disclosure">{T.disclosure} <Link to="/">{T.liveOnPanel}</Link></p>
         {data.sections.map(section => <section key={section.id} className={speech.current === section.id ? 'is-speaking' : undefined} aria-current={speech.current === section.id ? 'true' : undefined}>

@@ -3,7 +3,7 @@ import type { Candle } from '../../domain/indicators';
 import { candleWidth } from '../../domain/chart/candles';
 import type { Trend } from '../../domain/chart/trend';
 import { useElementSize } from '../chart/useElementSize';
-import { money } from '../../lib/format';
+import { money, num } from '../../lib/format';
 import type { RangeSpec } from './ranges';
 
 const COMPACT_WIDTH = 650;
@@ -68,9 +68,7 @@ function TrendChart({ rows, trend, spec }: {
           const v = min + (max - min) * k / (TICKS - 1);
           return <g key={k}>
             <line className="gridline" x1={m.l} y1={y(v)} x2={W - m.r} y2={y(v)}/>
-            {compact
-              ? <text className="axis inside" x={m.l + 4} y={y(v) - 4}>{Math.round(v).toLocaleString('tr-TR')}</text>
-              : <text className="axis" x={m.l - 8} y={y(v) + 3} textAnchor="end">{Math.round(v).toLocaleString('tr-TR')}</text>}
+            {!compact && <text className="axis" x={m.l - 8} y={y(v) + 3} textAnchor="end">{num(v)}</text>}
           </g>;
         })}
 
@@ -113,8 +111,16 @@ function TrendChart({ rows, trend, spec }: {
             {kisaTarih(r.date, spec.bucket)}
           </text>) : null)}
 
+        {/* Dar grafikte eksen sayıları serilerin üstünde ve haleli (tahmin grafiğiyle aynı kural). */}
+        {compact && Array.from({ length: TICKS }, (_, k) => {
+          const v = min + (max - min) * k / (TICKS - 1);
+          return <text key={k} className="axis inside" x={m.l + 4} y={y(v) - 4}>{num(v)}</text>;
+        })}
+
+        {/* Trend ucu etiketi son mumların karşı tarafına yazılır: fiyat trendin üstündeyse
+            çizginin altına, altındaysa üstüne (ölçüm: etiket mumların üstüne biniyordu). */}
         {trend && <text className="trend-endpoint" x={x(rows.length - 1) - 6}
-          y={y(trend.last) - 8} textAnchor="end">{money(trend.last)}</text>}
+          y={y(trend.last) + (rows[rows.length - 1].c >= trend.last ? 18 : -10)} textAnchor="end">{money(trend.last)}</text>}
       </>}
     </svg>
   </div>;

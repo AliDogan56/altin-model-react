@@ -6,7 +6,7 @@
  */
 import { ZIYNET_SPECS } from '../../domain/ziynet';
 import type { FeatureMap } from '../../domain/model/types';
-import { pct, tryMoney } from '../../lib/format';
+import { num, pct, signedNum, tryMoney } from '../../lib/format';
 import { ZIYNET } from '../../services/realtime/harem';
 import type { Quote } from '../../services/realtime/types';
 
@@ -70,7 +70,6 @@ export const applySlot = (slots: readonly string[], index: number, id: string): 
   return next;
 };
 
-const signed = (value: number, digits: number): string => `${value > 0 ? '+' : ''}${value.toFixed(digits)}`;
 
 /** Yuvanın gösterdiği metin; veri yoksa `null` (arayüz "—" basar). */
 export const tickerValue = (id: string, data: { ziynet: Record<string, Quote>; live: FeatureMap }): string | null => {
@@ -84,8 +83,8 @@ export const tickerValue = (id: string, data: { ziynet: Record<string, Quote>; l
   if (typeof value !== 'number' || !Number.isFinite(value)) return null;
   switch (option.kind) {
     case 'pct': return pct(value);
-    case 'points': return `${signed(value, 2)} puan`;
-    case 'level': return value.toFixed(1);
+    case 'points': return `${signedNum(value, 2)} puan`;
+    case 'level': return num(value, 1);
     case 'pct_units': return pct(value / 100);
   }
 };

@@ -2,21 +2,19 @@
 /* ---- Mobile first: kontroller ve grafik yoğunluğu ---- */
 @media (max-width:650px) {
   .chart-tools { gap:8px; justify-content:stretch; }
-  .chart-tools .tool-group { flex:1 1 100%; justify-content:space-between; }
+  .chart-tools .tool-group { flex:1 1 100%; }
   /* Katman anahtarları yatay kaydırılan çip şeridi */
   .chart-canvas { height:clamp(400px,68vh,560px); }
-  .chart-legend { gap:9px; font-size:12px; }
-  .market-snapshot { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .snapshot-card strong { font-size:15px; }
+  .chart-legend { font-size:var(--fs-xs); }
 }
 
 /* Efsane hem açıklama hem katman anahtarı */
 .chart-legend button { display:flex; align-items:center; gap:5px; min-height:34px; padding:0 11px;
-  border:1px solid var(--line); border-radius:999px; background:var(--surface-2); color:var(--text-soft);
-  font:inherit; font-size:12px; cursor:pointer; }
+  border:1px solid var(--line); border-radius:var(--radius-pill); background:var(--surface-2); color:var(--text-soft);
+  font:inherit; font-size:var(--fs-xs); cursor:pointer; }
 .chart-legend button:hover { border-color:var(--gold-line); color:var(--text-strong); }
 .chart-legend button.off { opacity:.45; }
-.chart-legend button:disabled,.chart-legend .legend-unavailable { opacity:.35; cursor:not-allowed; }
+.chart-legend button:disabled { opacity:.35; cursor:not-allowed; }
 .chart-legend button.off i { filter:grayscale(1); }
 .chart-legend button:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
 @media (max-width:650px) {
@@ -27,7 +25,7 @@
   .chart-tools .tool-group > span { flex:0 0 80px; }
   .chart-tools .tool-group .segmented { flex:1 1 auto; min-width:0; }
   .chart-legend { gap:7px; }
-  .chart-legend button { min-height:38px; font-size:12px; padding:0 12px; }
+  .chart-legend button { min-height:38px; font-size:var(--fs-xs); padding:0 12px; }
 }
 
 /* styles.scss'teki .band{fill:rgb(var(--gold-fill-rgb) / .13)} üzerine: bant altın çizginin etrafında
@@ -35,30 +33,24 @@
 .band { fill:rgb(var(--gold-fill-rgb) / .06); }
 
 /* Destek / direnç seviyeleri — yalnız geçmiş bölgesinde, ince ve ikincil */
-.sr line { stroke-width:1; stroke-dasharray:5 5; opacity:.55; }
-.sr text { font-size:12px; font-weight:700; opacity:.9; }
-.sr.res line { stroke:var(--red); } .sr.res text { fill:var(--red); }
-.sr.sup line { stroke:var(--teal); } .sr.sup text { fill:var(--teal); }
 .sr-key { background:linear-gradient(90deg,var(--teal-fill) 50%,var(--red-fill) 50%); }
-.gram-grid em { color:var(--muted); font-size:12px; font-style:normal; }
 
 /* ---- Pivot seviyeleri ---- */
 
 /* Mum görünümü açıklaması; yalnız mum modunda görünür. */
-.candle-note { border-left:3px solid var(--gold-line); padding-left:11px; }
 .chart-tools button[disabled] { opacity:.45; cursor:not-allowed; }
 
 /* Gün gün gezinme çubuğu; imleç sabitlendiğinde görünür.
    Parmakla sürükleme kabaca yaklaştırır, bu düğmeler tam güne oturtur. */
 .day-stepper { display:flex; align-items:center; justify-content:center; gap:10px;
   margin:8px auto 0; padding:5px 6px; width:fit-content; max-width:100%;
-  border:1px solid var(--line); border-radius:999px; background:var(--surface-2); }
-.day-stepper > b { color:var(--text-strong); font-size:12px; font-variant-numeric:tabular-nums;
+  border:1px solid var(--line); border-radius:var(--radius-pill); background:var(--surface-2); }
+.day-stepper > b { color:var(--text-strong); font-size:var(--fs-xs); font-variant-numeric:tabular-nums;
   white-space:nowrap; }
-.day-stepper button { min-width:34px; min-height:34px; padding:0 9px; border:0; border-radius:999px;
-  background:transparent; color:var(--gold); font:inherit; font-size:18px; font-weight:800;
+.day-stepper button { min-width:34px; min-height:34px; padding:0 9px; border:0; border-radius:var(--radius-pill);
+  background:transparent; color:var(--gold); font:inherit; font-size:var(--fs-xl); font-weight:var(--fw-bold);
   line-height:1; cursor:pointer; }
 .day-stepper button:hover { background:var(--surface-3); color:var(--text-strong); }
 .day-stepper button:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
-.day-stepper .day-stepper-close { font-size:12px; font-weight:700; color:var(--muted);
+.day-stepper .day-stepper-close { font-size:var(--fs-xs); font-weight:var(--fw-bold); color:var(--muted);
   min-width:auto; padding:0 11px; }

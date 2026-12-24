@@ -12,24 +12,15 @@
 .trend-line.down { stroke:var(--red); }
 .trend-line.flat { stroke:var(--muted); }
 
-.trend-endpoint { font-size:11px; font-weight:800; fill:var(--text-soft); }
+.trend-endpoint { font-size:var(--fs-2xs); font-weight:var(--fw-bold); fill:var(--text-soft); }
 
 .trend-key { background:var(--muted); }
 .trend-key.up { background:var(--teal); }
 .trend-key.down { background:var(--red); }
 
-.snapshot-card.trend-card.up { border-left:3px solid var(--teal); }
-.snapshot-card.trend-card.down { border-left:3px solid var(--red); }
-.snapshot-card.trend-card.flat { border-left:3px solid var(--line-strong); }
-
 .trend-placeholder {
   display:flex; align-items:center; justify-content:center; gap:10px;
-  min-height:220px; color:var(--muted); font-size:13.5px;
-}
-
-.trend-note {
-  margin:12px 0 0; color:var(--muted); font-size:12.5px; line-height:1.6;
-  max-width:80ch;
+  min-height:220px; color:var(--muted); font-size:var(--fs-md);
 }
 
 @media (max-width:650px) {

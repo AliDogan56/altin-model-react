@@ -6,7 +6,6 @@
 @use '_layout';
 @use '_controls';
 @use '_cards';
-@use '_impact';
 @use '_chart-base';
 @use '_zones';
 @use '_legacy-responsive';
@@ -27,8 +26,6 @@
 @use '_chart-extras';
 @use '_pivots';
 @use '_quotes';
-@use '_indicators';
-@use '_scorecard';
 @use '_momentum';
 @use '_legal';
 @use '_collapsible';
@@ -41,3 +38,4 @@
 @use '_terminal-charts';
 @use '_terminal-editorial';
 @use '_commentary';
+@use '_karne';

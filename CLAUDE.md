@@ -928,9 +928,13 @@ Dizine açık 13 sayfanın (rehberler hariç) dokuzunda açıklama 84–124 kara
 - **Dizin sayfalarında ön render ile React ayrışmıştı:** React açıklaması "31 rehber" diyordu (gerçek 38), iki taraf "beş başlık"
   yazıyordu (gerçek 7). Artık `content/site.ts` → `guidesDescription(n, kategori)` / `panelHubDescription(n)` ve üreticideki aynı
   cümle sayıdan türer; iki dizinin `og:description` ve `twitter:description`'ı da kendi açıklamasını taşır (önce anasayfanınkini)
-- **Açık:** `/panel` dizininin başlığı ön render'da "Panel Bölümleri", React'te "Canlı Altın Paneli Özellikleri". Gizlilik
-  sayfasının gövdesi eski akışı anlatıyor ("tarayıcınız doğrudan bir piyasa veri akışına bağlanır", "seçimler yalnız sekmenin
-  belleğinde"); canlı fiyat artık servisten geliyor ve tema, başlık yuvaları, yorum damgası `localStorage`'da
+- **Açık:** `/panel` dizininin başlığı ön render'da "Panel Bölümleri", React'te "Canlı Altın Paneli Özellikleri"
+- **Gizlilik sayfası yeniden yazıldı (aynı gün), koddan ve sunucudan doğrulanarak:** erişim kaydı IP, tarayıcı bilgisi ve
+  yönlendiren adresi de içerir (eski metin yalnız zaman/yol/kod/süre diyordu); host nginx 14 gün, konteyner günlükleri 3 × 10 MB
+  tutar, metin "birkaç hafta" der. `localStorage`'da üç anahtar var (`oaa-theme`, `oaa-ticker-slots`, `oaa-commentary-seen-at`);
+  **yeni bir anahtar eklenirse sayfa güncellenmeli**. Canlı fiyat sunucudan gelir, ama panel hâlâ üçüncü taraf sokete bağlanmayı
+  dener; metin bunu istisna olarak yazar (soket kodu kaldırılırsa o paragraf da kalkmalı). Sunucu çerez göndermez (dört uçta
+  ölçüldü). Hukuki yeterlilik (KVKK aydınlatma metni biçimi) değerlendirilmedi
 
 ## Sekmeli çalışma alanı ("terminal" yerleşimi, 2026-09-05; 14 Eylül'de koddan yeniden indekslendi)
 
@@ -1426,6 +1430,72 @@ sebepleri git geçmişinde (`90c4f4c` içindeki `docs/technical/VALIDATION.md`).
   bırakma kararı ham beceriye bakarken rapor ağırlıklı beceriyi yazıyordu.
 - Ölü dosyalar silindi: `app/schemas.py`, `data/initial_model.json` (86 KB),
   `data/gold_model_localhost.sqlite3`. `on_event` yerine `lifespan` kullanılıyor.
+
+## Biçim ve stil ölçeği (2026-12-24, commit edilmedi)
+
+Tasarım incelemesinin ilk iki adımı; kimliğe (yazı tipi, logo, renk) dokunulmadı.
+
+- **Sayı ve tarih tek biçimleyiciden** (`lib/format.ts`). Arayüzde `toFixed` kullanılmaz: nokta ayracı
+  basıyor, aynı ekranda `%70.1` ile `%0,7` yan yana düşüyordu. Düz sayı `num` / `signedNum`, yüzde
+  `pct` / `pct2` / `signedPct2` (im önde: `+%1,33`). Metin içi tarih `textDate` (`24 Ara`, yılla
+  `24 Ara 2026`), zaman damgası `textDateTime`, pivot dönemi `periodLabel`; rakamlı `24.12` yalnız
+  grafik eksenlerinde (`shortDate`), ISO tarih arayüze basılmaz. Gösterge satırlarının `value` alanı
+  artık virgüllü dize; sayıya çevirirken virgül değiştirilmeli (`indicators.test.ts`)
+- **Stil ölçeği `_tokens.scss`'te, bekçisi `src/app/styleScale.test.ts`.** Sayım: 32 yarıçap, 39 punto,
+  10 ağırlık, 22 harf aralığı ve 24 gölge tarifi vardı. Şimdi: yarıçap `--radius-xs/sm/md/lg/pill`
+  (2/4/6/8/999), punto `--fs-2xs…5xl` (11, 12, 13, 14, 15, 16, 18, 20, 22, 24, 30), ağırlık
+  `--fw-regular/medium/semibold/bold` (400/500/600/700), harf aralığı `--tracking-caps/wide/tight/display`,
+  düşen gölge `--shadow-raised/overlay/sheet`. Test çıplak değeri reddeder; izinli istisnalar testin
+  içinde yazılı (SVG içi 9.5 px, iki tekil gösterim başlığı, `clamp()` başlıklar, halka ve ışıltı gölgeleri)
+- **Ölçüm (dönüşüm öncesi/sonrası hesaplanan stiller, 11 sayfa masaüstü + 5 sayfa 375 px):** taşma 0,
+  kırpılan metin 0, sayfa yüksekliği en çok %1,1 arttı. Görünür farklar: 10 px etiketler 11 px,
+  17→18 ve 19→20 px başlıklar, 550→500 ve 650→600 ağırlık, AI düğmesi gölgesi bir kademe hafif.
+  Eski modüllerdeki 14–22 px yarıçaplar zaten ezme katmanının altında etkisizdi. 15 px basamağı
+  bilinçli tutuldu: 16'ya yuvarlamak makale sayfasını %4 uzatıyordu
+- **Tuzak:** vitest stil dosyalarını boş dizeye çevirir, `?raw` ile de. `import.meta.glob` ile yazılan
+  ilk bekçi her zaman geçiyordu; test dosyaları diskten okur ve bildirim sayısını da doğrular
+- **Ezme katmanının altı temizlendi (aynı gün).** Stil dosyalarında 1.674 kuralın **317'si** kaynakta hiç
+  geçmeyen sınıflara aitti (`snapshot-card`, `live-price`, `score-row`, `pulse-*`, `push-*`…: sekmeli düzen
+  öncesinin kalıntıları) ve 348 bildirim aynı seçiciyle sonradan koşulsuz eziliyordu. İkisi de silindi;
+  `_impact`, `_indicators`, `_scorecard` tamamen boşaldığı için kaldırıldı (o bölümlerin stili
+  `_terminal-analysis` / `_terminal-tables` içinde). Stil kaynağı 182 → 139 KB, derlenmiş CSS
+  157 → **121,7 KB ham / 21,2 KB gzip**. Doğrulama: 18 sayfa/durum × 1280 px, 12 × 375 px, 12 × 828 px'te
+  her ögenin (ve `::before/::after`'ın) hesaplanan stili öncesiyle karşılaştırıldı; fark yalnız süren
+  animasyonlar ve imleç altındaki bağlantı. Üzerine gelme ve odak durumları ölçülmedi (aynı seçici, aynı
+  özgüllük: mantıkça güvenli)
+- **Kalan:** `_terminal*.scss` hâlâ ayrı dosyalar ve `index.scss`'in sonunda; eski modülleri **farklı
+  seçiciyle** ezdiği yerler duruyor (ölçülmedi). Dosyaları fiilen taşımak sıra değiştirir, yapılmadı
+- **AI düğmesi** 640 px altında sayfa kaydırılınca ikona iner (`useScrolledPast`, eşik 8 px);
+  `.terminal-app` alt dolgusu düğmeyi karşılar (mobil 148 px, masaüstü 92 px). **Grafik:** dar grafikte
+  eksen sayıları serilerden sonra çizilir ve zemin renginde haleli; trend ucu etiketi mumların karşı tarafında
+- Yerel doğrulama: `.claude/launch.json` → `frontend-dev-canli-api` (vite, `/backend` proxy'si canlı API'ye)
+
+## `/karne` "ayar evi" diliyle yeniden kuruldu (2026-12-24, commit edilmedi)
+
+Tasarım incelemesinin kimlik adımı, yalnız bu sayfada. Maket: tasarım tuvali "Karne sayfası yön maketi".
+
+- **Başlık yüzü Besley, siteden sunulur.** `src/assets/fonts/` içinde iki dosya (latin 36,6 KB, latin-ext 18,5 KB,
+  SIL OFL; lisans yanında). **Bağımlılık olarak eklenmedi:** Docker derlemesi `pnpm install --frozen-lockfile`
+  kullanır, `package.json`'a paket eklemek `pnpm-lock.yaml` güncellenmeden derlemeyi kırar. Token `--font-display`;
+  `@font-face` `_karne.scss`'te, tarayıcı dosyayı yalnız yüzü kullanan sayfada indirir. Gövde ve tablolar sistem
+  yığınında kaldı ("web font yüklenmez" kararının istisnası yalnız başlıklar). CSP değişmedi (`font-src 'self'`).
+  Ön render edilen `/karne` iki dosyayı `preload` eder; dosya bulunamazsa derleme hata verir
+- **Ayar damgası** (`components/ui/Hallmark.tsx`): kesik köşeli kartuş. Başlıkta üçlü: ölçen `OA`, en küçük
+  örneklem `529 GÜN`, ölçüm tarihi `24·12·26`. Vade defterinde durum: eşiği geçen vadede dolu ("GÖRÜŞ VAR"),
+  geçemeyende **vurulmamış** (kesikli, boş). Kural: damga yalnız ölçülmüş bir değerin yanında durur
+- **Vade defteri ve ağırlık cetveli:** üç vade yan yana (30 gün önde), büyük sayı "değişmez kuralına üstünlük";
+  altında yön, yanılma, gün ve 0–1 cetvelinde ağırlık (0,20 eşiği kesikli çizgi). Tablo altında duruyor
+  (alıntı ve şema için); bölümler numaralı, başlık solda metin sağda (860 px altında alt alta)
+- **Tek kaynak `scripts/karne-view.mjs`** (`punch`, `punchSvg`, `headerMarks`, `stampDate`, `rulerPercent`):
+  React ve `generate-seo-pages.mjs` aynı geometriyi ve aynı sınıfları basar. Sabit kısa etiketler
+  `features/scorecard/page.ts` (`KARNE_KICKER`…) ve üreticide **iki yerde**; biri değişirse diğeri de değişmeli
+- Canlı ölçüm gelince tarih damgası bugünün tarihine döner (anlık görüntüde ölçüm tarihi)
+- **Yolda düzeltilen:** 375 px'te tablo kutusundan 16–37 px taşıyor, "Durum" sütunu kaydırmanın arkasında
+  kalıyordu (terminal katmanının `padding:10px 8px` kuralı eski mobil daraltmayı eziyordu). "Son güncelleme"
+  ISO tarih basıyordu, artık `24 Aralık 2026`. Ön render'da çıplak `header{display:flex}` başlığı satıra diziyordu
+- Ölçüldü (derlenmiş dist, 1280 ve 375 px, iki tema): taşma 0, tablo 327/327 px, yazı tipi iki dosya yüklendi,
+  JavaScript'siz ön render aynı düzeni veriyor, hidrasyondan sonra `.seo-prerender` yok. CSS 121,7 → 127,7 KB ham
+- **Açık:** üst menüdeki logo eski; sekizgen `OA` yalnız damga olarak kullanılıyor. Diğer sayfalar eski dilde
 
 ## Komutlar
 

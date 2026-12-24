@@ -6,7 +6,10 @@ import { intervalLabel, buildDailyPath } from '../../domain/model/predict';
 import type { Forecast } from '../../domain/model/types';
 import type { Candle } from '../../domain/indicators';
 import type { LadderItem } from '../../domain/pivots';
-import { longDate, money, shortDate, signedPct2 } from '../../lib/format';
+import { longDate, money, num, shortDate, signedPct2 } from '../../lib/format';
+
+/** İçeride duran eksen sayısının kapladığı genişlik (12 px punto, "4.397" ≈ 34 px) + pay. */
+const INSIDE_AXIS_WIDTH = 50;
 import { useChartGestures } from './useChartGestures';
 import { useElementSize } from './useElementSize';
 
@@ -237,9 +240,7 @@ function ForecastChart({
             const v = domain.min + (domain.max - domain.min) * k / 4;
             return <g key={k}>
               <line className="gridline" x1={m.l} y1={y(v)} x2={W - m.r} y2={y(v)}/>
-              {compact
-                ? <text className="axis inside" x={m.l + 4} y={y(v) - 4}>{Math.round(v).toLocaleString('tr-TR')}</text>
-                : <text className="axis" x={m.l - 8} y={y(v) + 3} textAnchor="end">{Math.round(v).toLocaleString('tr-TR')}</text>}
+              {!compact && <text className="axis" x={m.l - 8} y={y(v) + 3} textAnchor="end">{num(v)}</text>}
             </g>;
           })}
 
@@ -289,10 +290,19 @@ function ForecastChart({
             <line className="now-line" x1={m.l} y1={y(spot.price)} x2={W - m.r} y2={y(spot.price)}/>
             {/* Destek çizgileri de yeşil; canlı fiyat kendi etiketiyle ayrışsın.
                 Etiket, S/R çizgilerindeki adlandırma düzeniyle aynı yerde durur. */}
-            <text className="now-line-label" x={m.l + 8} y={y(spot.price) + 12}>{spot.live ? 'CANLI' : 'SON FİYAT'}</text>
+            {/* Dar grafikte eksen sayıları çizim alanının içinde; etiket onların sağından başlar
+                (ölçüm, 375 px: "SON FİYAT" 3.566 etiketinin üstüne biniyordu). */}
+            <text className="now-line-label" x={m.l + (compact ? INSIDE_AXIS_WIDTH : 8)} y={y(spot.price) + 12}>{spot.live ? 'CANLI' : 'SON FİYAT'}</text>
             <circle className="now-dot-ons" cx={x(0)} cy={y(spot.price)} r="5"/>
             </g>}
           </g>
+
+          {/* Dar grafikte eksen sayıları serilerden SONRA çizilir ve zemin renginde haleli:
+              önce çizilince fiyat çizgisi sayının üstünden geçiyordu (ölçüm: 4.397). */}
+          {compact && [0, 1, 2, 3, 4].map(k => {
+            const v = domain.min + (domain.max - domain.min) * k / 4;
+            return <text key={k} className="axis inside" x={m.l + 4} y={y(v) - 4}>{num(v)}</text>;
+          })}
 
           <line className="today-divider" x1={x(0)} y1={m.t} x2={x(0)} y2={H - m.b}/>
           <text className="today-caption" x={x(0)} y={m.t - 4} textAnchor="middle">bugün</text>
@@ -362,7 +372,7 @@ function ForecastChart({
                     <text x="11" y={92 + shift} className="tip-error">Sapma</text>
                     <text x={boxW - 11} y={92 + shift} textAnchor="end"
                           className={`tip-value ${Math.abs(errorPct!) <= .01 ? 'tip-error-ok' : 'tip-error-bad'}`}>
-                      {errorPct! >= 0 ? '+' : ''}{(errorPct! * 100).toFixed(2)}%</text>
+                      {signedPct2(errorPct!)}</text>
                   </>}
                 </>}
               </g>

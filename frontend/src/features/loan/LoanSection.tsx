@@ -3,7 +3,7 @@ import Spinner from '../../components/Spinner';
 import Collapsible from '../../components/Collapsible';
 import { PANEL_FEATURES, featureBy } from '../../content/panel';
 import { HORIZON_LABELS } from '../../content/site';
-import { pct, tryAmount, tryMoney, tryRate } from '../../lib/format';
+import { pct, pct2, tryAmount, tryMoney, tryRate } from '../../lib/format';
 import { useDashboard } from '../dashboard/DashboardContext';
 
 function LoanSection({ focus }: { focus?: string }) {
@@ -77,7 +77,7 @@ function LoanSection({ focus }: { focus?: string }) {
                 <article className={`loan-scenario ${s.tone} ${s.monthly == null ? 'none' : ''}`} key={s.label}>
                   <span>{s.label}</span>
                   <strong>{s.monthly == null ? 'Başa baş yok'
-                    : `%${(s.monthly * 100).toFixed(2).replace('.', ',')}`}</strong>
+                    : pct2(s.monthly)}</strong>
                   <small>{s.monthly == null
                     ? 'Bu senaryoda altın TL bazında kazandırmıyor; hiçbir finansman maliyeti karşılanmaz.'
                     : 'Bu senaryoyu karşılayan azami aylık maliyet'}</small>

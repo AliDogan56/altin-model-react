@@ -21,6 +21,10 @@ export type KarnePage = {
 };
 
 export const KARNE_PAGE = pageJson as KarnePage;
+/** Sayfanın sabit kısa etiketleri; ön render (`generate-seo-pages.mjs`) aynı dizeleri basar. */
+export const KARNE_KICKER = 'İSABET KARNESİ';
+export const KARNE_MARKS_NOTE = 'Ölçen · örneklem · tarih';
+export const KARNE_WEIGHT_LABEL = 'Ağırlık';
 export const KARNE_PATH = `/${KARNE_PAGE.slug}`;
 export const KARNE_SNAPSHOT = snapshotJson as KarneData;
 

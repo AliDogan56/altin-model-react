@@ -1,8 +1,9 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { siteRoutes } from './site-routes.mjs';
 import { parseInline } from './inline-links.mjs';
+import { RULER_THRESHOLD, headerMarks, punchSvg, rulerPercent } from './karne-view.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const siteUrl = 'https://onsaltinanaliz.com';
@@ -408,18 +409,40 @@ const karneCells = row => [
   row.weight >= KARNE_CONFIDENT ? 'Görüş var' : 'Görüş yok',
 ];
 const trLongDate = iso => new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
+/* İşaretleme `pages/ScorecardPage.tsx` ile aynı sınıfları taşır; damga ve cetvel `karne-view.mjs`'ten. */
+const trNum2 = value => new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value);
+const karneHorizon = row => {
+  const [horizon, days, mae, direction, skill] = karneCells(row);
+  const view = row.weight >= KARNE_CONFIDENT;
+  const line = (label, value) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`;
+  return `<div class="karne-horizon${view ? '' : ' is-muted'}">
+            <div class="karne-horizon-head"><strong>${escapeHtml(horizon)}</strong>${punchSvg('rect', view ? 'GÖRÜŞ VAR' : 'GÖRÜŞ YOK', 32, view)}</div>
+            <p class="karne-figure">${escapeHtml(skill)}</p>
+            <p class="karne-figure-label">${escapeHtml(karnePage.columns[4])}</p>
+            <dl class="karne-lines">${line(karnePage.columns[3], direction)}${line(karnePage.columns[2], mae)}${line(karnePage.columns[1], days)}${line('Ağırlık', trNum2(row.weight))}</dl>
+            <div class="karne-ruler" role="img" aria-label="Ağırlık ${trNum2(row.weight)}, eşik ${trNum2(RULER_THRESHOLD)}"><span class="karne-ruler-threshold"></span><span class="karne-ruler-mark" style="left:${rulerPercent(row.weight)}%"></span></div>
+            <div class="karne-ruler-scale" aria-hidden="true"><span>0</span><span>eşik ${trNum2(RULER_THRESHOLD)}</span><span>1</span></div>
+          </div>`;
+};
 const karneBody = `<main class="seo-prerender" data-seo-page="karne">
       <nav aria-label="İçerik yolu"><a href="/">Ana Sayfa</a> / ${escapeHtml(karnePage.title)}</nav>
-      <article>
-        <header><h1>${escapeHtml(karnePage.title)}</h1><p>${escapeHtml(karnePage.summary)}</p></header>
-        <p>${escapeHtml(karnePage.intro)}</p>
+      <article class="karne-page">
+        <header>
+          <p class="karne-kicker"><b>İSABET KARNESİ</b><span aria-hidden="true">·</span><span>Ölçüm tarihi ${escapeHtml(trLongDate(karneSnapshot.measuredAt))}</span></p>
+          <h1>${escapeHtml(karnePage.title)}</h1><p class="karne-summary">${escapeHtml(karnePage.summary)}</p>
+          <div class="karne-marks">${headerMarks(karneSnapshot.rows, karneSnapshot.measuredAt).map(([kind, label]) => punchSvg(kind, label, 34)).join('')}<small>Ölçen · örneklem · tarih</small></div>
+        </header>
+        <div class="karne-body">
+        <div class="karne-ledger">${[...karneSnapshot.rows].sort((a, b) => b.horizon - a.horizon).map(karneHorizon).join('\n          ')}</div>
+        <p class="karne-intro">${escapeHtml(karnePage.intro)}</p>
         <div class="article-table-wrap"><table class="article-table karne-table"><caption>${escapeHtml(karnePage.tableCaption)}</caption>
           <thead><tr>${karnePage.columns.map(column => `<th scope="col">${escapeHtml(column)}</th>`).join('')}</tr></thead>
-          <tbody>${karneSnapshot.rows.map(row => { const [horizon, ...cells] = karneCells(row); return `<tr><th scope="row">${escapeHtml(horizon)}</th>${cells.map(cell => `<td>${escapeHtml(cell)}</td>`).join('')}</tr>`; }).join('')}</tbody>
+          <tbody>${karneSnapshot.rows.map(row => { const [horizon, ...cells] = karneCells(row); return `<tr${row.weight >= KARNE_CONFIDENT ? '' : ' class="karne-muted"'}><th scope="row">${escapeHtml(horizon)}</th>${cells.map(cell => `<td>${escapeHtml(cell)}</td>`).join('')}</tr>`; }).join('')}</tbody>
         </table></div>
-        <p><small>Ölçüm tarihi: ${escapeHtml(trLongDate(karneSnapshot.measuredAt))} · Model <code>${escapeHtml(karneSnapshot.model)}</code></small></p>
-        ${karnePage.sections.map(section => `<section><h2>${escapeHtml(section.heading)}</h2>${section.paragraphs.map(p => `<p>${escapeHtml(p)}</p>`).join('')}</section>`).join('\n        ')}
-        <p><small>Son güncelleme: ${escapeHtml(karnePage.updated)}</small></p>
+        <p class="karne-meta"><small>Ölçüm tarihi: ${escapeHtml(trLongDate(karneSnapshot.measuredAt))} · Model <code>${escapeHtml(karneSnapshot.model)}</code></small></p>
+        <div class="karne-sections">${karnePage.sections.map(section => `<section><h2>${escapeHtml(section.heading)}</h2><div>${section.paragraphs.map(p => `<p>${escapeHtml(p)}</p>`).join('')}</div></section>`).join('\n        ')}</div>
+        <p class="article-updated"><small>Son güncelleme: ${escapeHtml(trLongDate(karnePage.updated))}</small></p>
+        </div>
       </article>
       <nav aria-label="İlgili sayfalar"><h2>İlgili sayfalar</h2><ul>${karnePage.links.map(link => `<li><a href="${escapeHtml(link.href)}">${escapeHtml(link.label)}</a></li>`).join('')}</ul></nav>
       <footer>${PANEL_NAV}${LEGAL}<nav aria-label="Footer bağlantıları"><a href="/">Canlı ons paneli</a> · ${YORUM_LINK} · <a href="/rehber">Altın rehberleri</a> · <a href="/sitemap.xml">Sitemap</a></nav></footer>
@@ -457,6 +480,11 @@ const karneBody = `<main class="seo-prerender" data-seo-page="karne">
   })}\n  </head>`);
   html = html.replace('<div id="root"></div>', `<div id="root">${karneBody}</div>`);
   await mkdir(join(root, 'dist', karnePage.slug), { recursive: true });
+  /* Başlık yüzü h1'de: stil dosyası gelene kadar beklenmesin diye iki dosya da önden istenir
+     (Türkçe harfler latin-ext dosyasında). Dosya bulunamazsa derleme hata verir. */
+  const fonts = (await readdir(join(root, 'dist/assets'))).filter(name => /^besley-.*\.woff2$/.test(name));
+  if (fonts.length !== 2) throw new Error(`Başlık yüzü dosyaları bulunamadı: ${fonts.join(', ')}`);
+  html = html.replace('</head>', `  ${fonts.map(name => `<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/${name}" />`).join('\n    ')}\n  </head>`);
   await writeFile(join(root, 'dist', karnePage.slug, 'index.html'), withPreload(html, ROUTE.scorecard));
 }
 

@@ -4,7 +4,10 @@ import { BREAK, DIRECTION, TREND, feedNote } from '../../content/momentum';
 import { PANEL_FEATURES, featureBy } from '../../content/panel';
 import { breakPotential, momentumTarget, touchingLevel,
   type PanelLevel } from '../../domain/momentum/breakPotential';
-import { money, pct2 } from '../../lib/format';
+import { money, num, pct2 } from '../../lib/format';
+
+/** Bileşen skoru (seans sigması biriminde); eksikse çizgi. */
+const comp = (value: number | null | undefined) => value == null ? '—' : num(value, 2);
 import type { Momentum } from '../../services/api/momentum';
 import { useDashboard } from '../dashboard/DashboardContext';
 
@@ -69,7 +72,7 @@ function LevelCard({ item, price, barSigmaPct, kind, hedef }: {
       {/* Uzaklık hem yüzde hem "kaç seans dalgalanması" olarak: ikincisi
           seansın kendi ölçeğinde ne kadar uzak olduğunu söyler. */}
       <small>{item.name} · {pct2(uzaklik)} uzakta
-        {sigma !== null && <> · {sigma.toFixed(1)} seans dalgalanması</>}</small>
+        {sigma !== null && <> · {num(sigma, 1)} seans dalgalanması</>}</small>
     </article>
   );
 }
@@ -173,18 +176,18 @@ function MomentumSection({ focus }: { focus?: string }) {
           <summary>Bu skor neyden oluşuyor?</summary>
           <ul>
             <li><b>Hız</b> — son bir saatteki birikmiş hareket, rastgele yürüyüşten
-              beklenen dağılıma bölünür: {momentum.components.velocity?.toFixed(2) ?? '—'}</li>
+              beklenen dağılıma bölünür: {comp(momentum.components.velocity)}</li>
             <li><b>Sürüklenme</b> — seans açılışından bu yana biriken hareket. Hız yalnız
               son bir saate bakar; gün boyu süren yavaş bir trendi bu satır yakalar:{' '}
-              {momentum.components.drift?.toFixed(2) ?? '—'}</li>
+              {comp(momentum.components.drift)}</li>
             <li><b>İvme</b> — bu saatin hızı ile bir önceki saatinki arasındaki fark:{' '}
-              {momentum.components.acceleration?.toFixed(2) ?? '—'}</li>
+              {comp(momentum.components.acceleration)}</li>
             <li><b>RSI</b> — gün içi momentum göstergesi, ortası sıfıra çekilmiş:{' '}
-              {momentum.components.rsi?.toFixed(2) ?? '—'}</li>
+              {comp(momentum.components.rsi)}</li>
             <li><b>MACD</b> — histogram, fiyat oynaklığına bölünmüş:{' '}
-              {momentum.components.macd?.toFixed(2) ?? '—'}</li>
+              {comp(momentum.components.macd)}</li>
             <li><b>Hacim</b> — {momentum.session.hasVolume
-              ? <>son bir saatin hacmi seans medyanına göre: {momentum.components.volume?.toFixed(2)}</>
+              ? <>son bir saatin hacmi seans medyanına göre: {comp(momentum.components.volume)}</>
               : <>bu seansta hacim verisi gelmiyor; hesap hacimsiz kuruldu</>}</li>
           </ul>
           <p className="momentum-meta">

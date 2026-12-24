@@ -1,10 +1,10 @@
 /* Bugün çizgisi, köken tahmini ve direnç katmanları. */
 /* Vadesi gelmiş tahmin satırları */
 .crosshair .tip-divider { stroke:var(--line-strong); stroke-width:1; }
-.crosshair .tip-real { fill:var(--blue-bright); font-size:12px; font-weight:800; }
-.crosshair .tip-error { fill:var(--text-soft); font-size:12px; }
-.crosshair .tip-error-ok { fill:var(--teal); font-size:12px; font-weight:800; }
-.crosshair .tip-error-bad { fill:var(--red); font-size:12px; font-weight:800; }
+.crosshair .tip-real { fill:var(--blue-bright); font-size:var(--fs-xs); font-weight:var(--fw-bold); }
+.crosshair .tip-error { fill:var(--text-soft); font-size:var(--fs-xs); }
+.crosshair .tip-error-ok { fill:var(--teal); font-size:var(--fs-xs); font-weight:var(--fw-bold); }
+.crosshair .tip-error-bad { fill:var(--red); font-size:var(--fs-xs); font-weight:var(--fw-bold); }
 .origin-key { background:var(--blue-fill); }
 
 /* ============ Grafik tasarım dili ============
@@ -18,31 +18,25 @@
 .today-divider { stroke:var(--line-vivid); stroke-width:1.2; stroke-dasharray:4 4; opacity:.8; }
 
 /* Tek referans çizgisi + sağ kenarda birleşik canlı fiyat kartı */
-.now-line { stroke:var(--teal); stroke-width:1; stroke-dasharray:2 5; opacity:.5; }
+.now-line { opacity:.5; }
 /* Canlı fiyat. Nokta dolgusu doygun tonda (`--teal` aydınlık temada koyu yeşil
    ve 5 pikselde kayboluyordu); yatay çizgi fiyatı sağdaki etikete bağlar; hale
    atımı "bu sayı akıyor" bilgisini taşır. */
 .now-line { stroke:var(--teal-fill); stroke-width:2; stroke-dasharray:7 5; }
-.now-line-label { fill:var(--teal-fill); font-size:9.5px; font-weight:800; letter-spacing:.09em; }
+.now-line-label { fill:var(--teal-fill); font-size:9.5px; font-weight:var(--fw-bold); letter-spacing:var(--tracking-caps); }
 .now-dot-ons { fill:var(--teal-fill); stroke:var(--bg); stroke-width:2.5; }
 /* Ölçek kullanılıyor: CSS'te SVG `r` özelliğini canlandırmak her tarayıcıda
    desteklenmiyor. `transform-box:fill-box` olmadan ölçek dairenin kendi
    merkezinden değil viewBox kökeninden uygulanır. */
-.now-dot-halo { fill:var(--teal-fill); transform-box:fill-box; transform-origin:center;
-  animation:now-pulse 2.1s ease-out infinite; }
 
 @keyframes now-pulse {
   0%   { transform:scale(1);   opacity:.45; }
   70%  { transform:scale(2.9); opacity:0; }
   100% { transform:scale(2.9); opacity:0; }
 }
-@media (prefers-reduced-motion:reduce) { .now-dot-halo { animation:none; opacity:.3; } }
-.now-dot-token { fill:var(--blue); stroke:var(--line-soft); stroke-width:1.5; }
 .now-card { fill:var(--teal-bg); stroke:var(--teal); stroke-opacity:.55; }
-.now-tag { fill:var(--teal); font-size:10px; font-weight:800; letter-spacing:.06em; }
-.now-tag.alt { fill:var(--blue); }
-.now-value { fill:var(--text-strong); font-size:13px; font-weight:800; }
-.now-value.alt { fill:var(--text); font-size:12px; }
+.now-value { fill:var(--text-strong); font-size:var(--fs-sm); font-weight:var(--fw-bold); }
+.now-value.alt { fill:var(--text); font-size:var(--fs-xs); }
 
 /* Karşılaştırma katmanı ikincil: dolgu yok, yalnız kesikli çizgi. Dolgulu hâli
    canlı bandı ve gelecek gölgesini bastırıp altın tahmin çizgisini okunmaz yapıyordu. */

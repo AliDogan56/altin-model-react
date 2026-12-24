@@ -1,5 +1,5 @@
 import DataTimestamp from '../../components/ui/DataTimestamp';
-import { money2, pct, tryRate, shortDate } from '../../lib/format';
+import { money2, pct, tryRate, textDate } from '../../lib/format';
 import { useDashboard } from './DashboardContext';
 import { GROUP_LABEL, TICKER_OPTIONS, optionOf, tickerValue, type TickerGroup } from './tickerOptions';
 import { useTickerSlots } from './useTickerSlots';
@@ -23,7 +23,7 @@ function PanelHeader({ demoted = false }: { demoted?: boolean }) {
       <div className="market-price-line"><strong>{price ? money2(price) : <span className="value-placeholder">—</span>}</strong><span className="price-unit">USD / ons</span></div>
       <div className="market-daily">
         {change != null && changeUsd != null
-          ? <><b className={change >= 0 ? 'positive' : 'negative'}>{change >= 0 ? '↑ +' : '↓ −'}{money2(Math.abs(changeUsd))} <span>({pct(change)})</span></b><span>{shortDate(latest![0])} · günlük kapanış hareketi</span></>
+          ? <><b className={change >= 0 ? 'positive' : 'negative'}>{change >= 0 ? '↑ +' : '↓ −'}{money2(Math.abs(changeUsd))} <span>({pct(change)})</span></b><span>{textDate(latest![0])} · günlük kapanış hareketi</span></>
           : <span>Günlük hareket verisi bekleniyor</span>}
       </div>
     </div>
@@ -45,7 +45,7 @@ function PanelHeader({ demoted = false }: { demoted?: boolean }) {
     </dl>
     <div className="market-data-line">
       <DataTimestamp time={harem.time ?? spot.time} live={harem.live} updating={status.busy}/>
-      <span className="market-macro-date">Makro veri: {featuresDate ? shortDate(featuresDate, true) : 'bekleniyor'}</span>
+      <span className="market-macro-date">Makro veri: {featuresDate ? textDate(featuresDate, true) : 'bekleniyor'}</span>
       <button className="quiet-button" type="button" disabled={status.busy} onClick={() => { void refresh(); refreshForecast(); }}>
         <span aria-hidden="true">↻</span> {status.busy ? 'Güncelleniyor' : 'Yenile'}
       </button>

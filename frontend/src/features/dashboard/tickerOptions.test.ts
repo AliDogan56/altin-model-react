@@ -35,9 +35,9 @@ describe('tickerOptions — başlık kartı yuvaları', () => {
     expect(tickerValue('CEYREK_YENI', data)).toBe('₺11.200');
     expect(tickerValue('YARIM_YENI', data)).toBeNull();
     expect(tickerValue('dollar_return_5d', data)).toBe('%1,2');
-    expect(tickerValue('real_yield_change_5d', data)).toBe('-0.03 puan');
-    expect(tickerValue('yield_curve_10y_2y', data)).toBe('+0.52 puan');
-    expect(tickerValue('vix_level', data)).toBe('17.5');
+    expect(tickerValue('real_yield_change_5d', data)).toBe('-0,03 puan');
+    expect(tickerValue('yield_curve_10y_2y', data)).toBe('+0,52 puan');
+    expect(tickerValue('vix_level', data)).toBe('17,5');
     expect(tickerValue('oil_return_5d', data)).toBe('-%2,1');
     expect(tickerValue('core_cpi_yoy', data)).toBe('%2,2');
     expect(tickerValue('vix_level', { ziynet: {}, live: {} })).toBeNull();

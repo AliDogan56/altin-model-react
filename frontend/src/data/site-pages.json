@@ -108,7 +108,7 @@
     "slug": "gizlilik",
     "title": "Gizlilik ve Çerez Politikası",
     "seoTitle": "Gizlilik ve Çerez Politikası",
-    "summary": "Ons Altın Analiz hangi verileri toplar, hangilerini toplamaz: üyelik ve form yok, reklam ya da takip çerezi yok. Sunucu kayıtları ve haklarınız.",
+    "summary": "Ons Altın Analiz hangi verileri toplar, tarayıcınızda neyi saklar, nereye bağlanır: üyelik, form, çerez ve analitik yok; sunucu kayıtları kısa ömürlüdür.",
     "updated": "2026-12-24",
     "priority": "0.3",
     "sections": [
@@ -116,22 +116,32 @@
         "heading": "Toplanan veriler",
         "paragraphs": [
           "Site üyelik, giriş veya form içermez. Adınızı, e-postanızı, telefonunuzu ya da ödeme bilgilerinizi istemiyoruz ve saklamıyoruz.",
-          "Panelde yaptığınız seçimler (vade, geçmiş aralığı, pivot dönemi gibi) yalnız o sekmenin belleğinde tutulur; sunucuya gönderilmez ve sekmeyi kapattığınızda kaybolur.",
-          "Sunucularımız teknik işleyiş için istek kayıtları tutar: istek zamanı, yol, yanıt kodu ve süre. Bu kayıtlar kişi tanımlamak için kullanılmaz."
+          "Sunucularımız her isteği teknik bir kayıt olarak yazar: IP adresiniz, istek zamanı, istenen sayfa ya da veri yolu, yanıt kodu, tarayıcınızın kendini tanıtan bilgisi ve sizi siteye getiren sayfanın adresi. Bu, hemen her web sunucusunun tuttuğu standart erişim kaydıdır.",
+          "Bu kayıtları arıza ayıklamak ve kötüye kullanımı sınırlamak için kullanıyoruz; veri isteklerine uygulanan hız sınırı IP adresine göre işler. Kayıtlar süresiz tutulmaz; birkaç hafta içinde kendiliğinden silinir. Kimliğinizi belirlemek için başka bir veriyle birleştirilmez, satılmaz ve reklam amacıyla paylaşılmaz."
+        ]
+      },
+      {
+        "heading": "Tarayıcınızda saklananlar",
+        "paragraphs": [
+          "Site, tercihlerinizi hatırlamak için tarayıcınızın yerel depolamasına üç küçük kayıt yazar: seçtiğiniz tema (aydınlık ya da koyu), panel başlığında görmek istediğiniz göstergeler ve en son okuduğunuz yorumun yayın zamanı. Sonuncusu, yeni bir yorum çıktığında düğmedeki işaretin yanması içindir.",
+          "Bu kayıtlar yalnız sizin cihazınızda durur; sunucuya gönderilmez ve sizi tanımlayan bir bilgi içermez. Tarayıcınızın ayarlarından bu sitenin verilerini temizleyerek hepsini silebilirsiniz; site varsayılan ayarlarla çalışmaya devam eder.",
+          "Panelde yaptığınız diğer seçimler (vade, geçmiş aralığı, pivot dönemi gibi) hiçbir yere kaydedilmez; yalnız açık sayfada geçerlidir."
         ]
       },
       {
         "heading": "Üçüncü taraf bağlantıları",
         "paragraphs": [
-          "Canlı ons, USD/TRY ve ziynet fiyatları için tarayıcınız doğrudan bir piyasa veri akışına bağlanır. Bu bağlantı sunucumuzdan geçmez, dolayısıyla ilgili sağlayıcı sizin IP adresinizi görür. Bağlantı yalnız panel sayfalarında kurulur; rehber sayfalarında kurulmaz.",
-          "Fiyat geçmişi, makroekonomik seriler ve haber başlıkları sunucumuz üzerinden alınır; bu isteklerde tarayıcınıza ait bir bilgi dış kaynaklara iletilmez."
+          "Canlı ons fiyatı, USD/TRY kuru, ziynet fiyatları, fiyat geçmişi, makroekonomik seriler ve haber başlıkları sunucumuz üzerinden gelir. Bu verileri dış kaynaklardan sunucumuz alır; kaynaklar sizin tarayıcınızı ya da IP adresinizi görmez.",
+          "Bir istisna var: panel sayfaları açıkken tarayıcınız, üçüncü taraf bir canlı fiyat akışına doğrudan bağlanmayı dener. Bu deneme sunucumuzdan geçmediği için ilgili sağlayıcı IP adresinizi görebilir. Bağlantı rehber, yorum ve kurumsal sayfalarda kurulmaz.",
+          "Günün yorumu ve sesli anlatımı sunucumuzda önceden hazırlanır. Yorumu okumanız ya da dinlemeniz yapay zekâ sağlayıcılarına bir istek göndermez; onlara sizinle ilgili hiçbir bilgi iletilmez. Hazır ses bulunmadığında \"Dinle\" düğmesi cihazınızın kendi sesli okuma özelliğini kullanır; bazı tarayıcılar bu işlemi kendi çevrimiçi hizmetleriyle yapabilir.",
+          "Sitede başka sitelere giden bağlantılar bulunur. Bir bağlantıya tıkladığınızda o sitenin kendi gizlilik kuralları geçerli olur."
         ]
       },
       {
         "heading": "Çerezler ve haklarınız",
         "paragraphs": [
-          "Site reklam, takip veya analitik çerezi kullanmaz. Üçüncü taraf takip kodu yerleştirilmemiştir.",
-          "Kişisel veri toplamadığımız için silinmesini isteyeceğiniz bir kaydınız da bulunmuyor. Yine de bir sorunuz olursa İletişim sayfasındaki adresten ulaşabilirsiniz."
+          "Site çerez kullanmaz: reklam, takip ya da analitik çerezi yoktur ve üçüncü taraf takip kodu yerleştirilmemiştir. Ziyaretçi sayımı için bir analitik hizmeti de çalışmıyor.",
+          "Hakkınızda tuttuğumuz tek veri, yukarıda anlatılan kısa ömürlü sunucu kayıtlarıdır. Bu kayıtlar hakkında bilgi almak ya da bir sorunuzu iletmek için İletişim sayfasındaki yolu kullanabilirsiniz. Tarayıcınızdaki kayıtlar ise tümüyle sizin denetiminizdedir."
         ]
       }
     ]

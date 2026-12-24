@@ -1,6 +1,7 @@
 import Collapsible from '../../components/Collapsible';
 import SegmentedControl from '../../components/ui/SegmentedControl';
 import { PANEL_FEATURES } from '../../content/panel';
+import { periodLabel } from '../../lib/format';
 import { useDashboard } from '../dashboard/DashboardContext';
 import PriceLadder from './PriceLadder';
 
@@ -18,7 +19,7 @@ function PivotSection({ focus }: { focus?: string }) {
       <PriceLadder ladder={pivotLadder}/>
       {pivotLadder && !pivotLadder.nearestUp && <p className="pivot-alert">Fiyat tüm seviyelerin üzerinde; bu dönemde yukarıda kalan bir direnç yok.</p>}
       {pivotLadder && !pivotLadder.nearestDown && <p className="pivot-alert">Fiyat tüm seviyelerin altında; bu dönemde aşağıda kalan bir destek yok.</p>}
-      <p className="pivot-note">Önceki tamamlanmış {pivotPeriod === 'monthly' ? 'ayın' : 'haftanın'} yüksek, düşük ve kapanışından hesaplanır{pivotLadder ? ` (dönem: ${pivotLadder.id})` : ''}.
+      <p className="pivot-note">Önceki tamamlanmış {pivotPeriod === 'monthly' ? 'ayın' : 'haftanın'} yüksek, düşük ve kapanışından hesaplanır{pivotLadder ? ` (${periodLabel(pivotLadder.id)})` : ''}.
         Ana grafik aynı seviyeleri kullanır. Çizgiler kesin sınırlar değil, izlenecek referans bölgeleridir. <a href="/rehber/altin-destek-direnc">Nasıl okunur?</a></p>
     </section>
   </Collapsible>;

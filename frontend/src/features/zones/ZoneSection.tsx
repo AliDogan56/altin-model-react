@@ -2,7 +2,7 @@ import { useMinVisible } from '../../app/useMinVisible';
 import Spinner from '../../components/Spinner';
 import Collapsible from '../../components/Collapsible';
 import { PANEL_FEATURES, featureBy } from '../../content/panel';
-import { money } from '../../lib/format';
+import { money, num } from '../../lib/format';
 import { useDashboard } from '../dashboard/DashboardContext';
 
 function ZoneSection({ focus }: { focus?: string }) {
@@ -34,7 +34,7 @@ function ZoneSection({ focus }: { focus?: string }) {
           <label>Portföy (USD)<input value={capital} onChange={e=>setCapital(+e.target.value)} type="number" inputMode="decimal"/></label>
           <label>Risk (%)<input value={riskPct} onChange={e=>setRiskPct(+e.target.value)} type="number" step=".1" inputMode="decimal"/></label>
         </div>
-        <div className="scenario-result"><span>Risk bütçesine göre örnek azami pozisyon</span><b>{units.toFixed(3)} ons <small>· {money(units*entry)}</small></b>
+        <div className="scenario-result"><span>Risk bütçesine göre örnek azami pozisyon</span><b>{num(units, 3)} ons <small>· {money(units*entry)}</small></b>
           <small>Ons başına planlanan risk: {money(entry-stop)}</small></div>
       </div>
     </div>

@@ -4,7 +4,7 @@ import DataTimestamp from '../../components/ui/DataTimestamp';
 import Spinner from '../../components/Spinner';
 import { COMMENTARY_STALE_MS, COMMENTARY_TEXT as T, liveSourceLabel } from '../../content/commentary';
 import { openLegal } from '../../content/site';
-import { money2, pct, shortDate } from '../../lib/format';
+import { money2, pct, textDate } from '../../lib/format';
 import { useDashboard } from '../dashboard/DashboardContext';
 import type { SpeechState } from './useSpeech';
 import { driftSinceGeneration } from './drift';
@@ -13,6 +13,22 @@ import { speechChunks } from './speech';
 import { useNarration } from './useNarration';
 import { useSpeech } from './useSpeech';
 import { ageLabel, ageMinutes, shouldMarkSeen } from './unread';
+
+/** Sayfa kaydırılmaya başlayınca düğme dar ekranda yalnız ikona iner (bkz. `useScrolledPast`).
+ *  Eşik küçük: 120 px'te okuyucu tahmin kartını okurken etiket hâlâ sayıların üstündeydi. */
+const COMPACT_AFTER_PX = 8;
+
+/** Eşik aşıldı mı; yalnız eşik geçişinde yeniden render eder. */
+function useScrolledPast(threshold: number) {
+  const [past, setPast] = useState(false);
+  useEffect(() => {
+    const check = () => setPast(window.scrollY > threshold);
+    check();
+    window.addEventListener('scroll', check, { passive: true });
+    return () => window.removeEventListener('scroll', check);
+  }, [threshold]);
+  return past;
+}
 
 const FOCUSABLE = 'button, a[href], [tabindex]:not([tabindex="-1"])';
 const PARAM = 'yorum';
@@ -93,6 +109,7 @@ export default function CommentaryDock() {
     const timer = window.setTimeout(dismissArrived, 8000);
     return () => window.clearTimeout(timer);
   }, [arrived, open, dismissArrived]);
+  const compact = useScrolledPast(COMPACT_AFTER_PX);
   const onBodyScroll = () => {
     const el = bodyRef.current; if (!el) return;
     const ratio = el.scrollHeight <= el.clientHeight ? 1 : (el.scrollTop + el.clientHeight) / el.scrollHeight;
@@ -100,7 +117,7 @@ export default function CommentaryDock() {
   };
 
   return <>
-    <button ref={opener} type="button" className={`ai-fab${unread ? ' has-new' : ''}`} onClick={() => { dismissArrived(); setOpen(true); }}
+    <button ref={opener} type="button" className={`ai-fab${unread ? ' has-new' : ''}${compact ? ' is-compact' : ''}`} onClick={() => { dismissArrived(); setOpen(true); }}
       aria-haspopup="dialog" aria-expanded={open} aria-label={unread ? `${T.button} · ${isFast ? T.updatedLabel : T.newLabel}${age ? ` · ${age}` : ''}` : T.button}>
       <span className="ai-fab-glow" aria-hidden="true"/><SparkIcon/>
       <span className="ai-fab-label">{T.button}</span>
@@ -136,8 +153,8 @@ export default function CommentaryDock() {
             <dl className="ai-facts" style={{ '--i': 1 } as React.CSSProperties}>
               <div><dt>{T.live}</dt><dd>{livePrice ? money2(livePrice) : '—'}</dd><small><DataTimestamp time={harem.time} live={harem.live}/></small></div>
               {data.live && <div><dt>{T.writtenAt}</dt><dd>{money2(data.live.price)}{drift && <small className={drift.usd >= 0 ? 'positive' : 'negative'}> {drift.usd >= 0 ? '+' : ''}{pct(drift.pct / 100)} {T.sinceThen}</small>}</dd><small>{liveSourceLabel(data.live.source)}{data.live.changeVsFixPct != null && <> · {T.vsFix} {data.live.changeVsFixPct >= 0 ? '+' : ''}{pct(data.live.changeVsFixPct / 100)}</>}</small></div>}
-              {data.officialFix && <div><dt>{T.fix}</dt><dd>{money2(data.officialFix.price)}</dd><small>{shortDate(data.officialFix.date)}</small></div>}
-              <div><dt>{T.generatedAt}</dt><dd><DataTimestamp time={data.generatedAt} label="Üretildi" staleAfterMs={COMMENTARY_STALE_MS}/></dd><small>{shortDate(data.asOf, true)}</small></div>
+              {data.officialFix && <div><dt>{T.fix}</dt><dd>{money2(data.officialFix.price)}</dd><small>{textDate(data.officialFix.date, true)}</small></div>}
+              <div><dt>{T.generatedAt}</dt><dd><DataTimestamp time={data.generatedAt} label="Üretildi" staleAfterMs={COMMENTARY_STALE_MS}/></dd><small>{textDate(data.asOf, true)}</small></div>
             </dl>
             {drift?.beyondTrigger && <p className="ai-drift-note" style={{ '--i': 2 } as React.CSSProperties}>{T.driftNote}</p>}
             <p className={`ai-summary${speech.current === 'summary' ? ' is-speaking' : ''}`} style={{ '--i': 2 } as React.CSSProperties}>{data.summary}</p>

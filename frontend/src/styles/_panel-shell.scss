@@ -1,10 +1,9 @@
 /* Panel kabuğu, geniş grafik modu ve bölüm sırası. */
 .chart-head { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; }
-.app { max-width:none; width:100%; padding:10px 12px; }
-.layout,.content,.chart-block,.chart-wrap { width:100%; min-width:0; }
+.content, .chart-block, .chart-wrap { width:100%; min-width:0; }
 /* Bölüm sırası eskiden CSS `order` ile kuruluyordu; App.tsx monoliti bölümleri
    başka bir sırada basıyordu. DashboardPage artık istenen sırayı doğrudan DOM'a
    yazıyor, dolayısıyla bu kurallar yalnız sırayı bozuyordu: grafik ve tahmin
    kartları "Ayrıntılar" bölümünün altına düşüyordu. Sıra = DOM sırası. */
-.site-nav .skip-link, .skip-link { position:absolute; left:-9999px; padding:10px 14px; border-radius:9px; background:var(--gold-fill); color:var(--on-gold); font-weight:800; font-size:12px; }
+.site-nav .skip-link, .skip-link { position:absolute; left:-9999px; padding:10px 14px; border-radius:var(--radius-lg); background:var(--gold-fill); color:var(--on-gold); font-weight:var(--fw-bold); font-size:var(--fs-xs); }
 .skip-link:focus { left:10px; top:10px; z-index:40; }
