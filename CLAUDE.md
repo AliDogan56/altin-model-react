@@ -590,7 +590,7 @@ makale indeksi); panele ait hiçbir şey kalmadı (imza dizeleriyle doğrulandı
 
 ## SEO
 
-- 37 rehber makalesi (`data/seo-articles.json`), 12 panel özelliği (`data/panel-features.json`),
+- 38 rehber makalesi (`data/seo-articles.json`; 24 Aralık'ta işlem saatleri eklendi), 12 panel özelliği (`data/panel-features.json`),
   4 kurumsal sayfa (`data/site-pages.json`: hakkımızda, yazar, iletişim, gizlilik)
 - `scripts/generate-seo-pages.mjs` build sonrası: 37 rehber + `/rehber` dizini + 5 dizine açık panel
   sayfası + `/panel` dizini + 4 kurumsal sayfa + ön render edilmiş anasayfa + `/yorum` kabuğu (içerik
@@ -902,6 +902,22 @@ Search Console'da siteye bağlantı veren alan adı **0**. Kaynak gösterilebile
   (metinlerde doğal geçen ifade bulunamadı; zorlama cümle yazılmadı)
 - Stil `.article-page .standalone-body section > p a`: altın renk + altı çizili, renk geçişi yok. Ölçüldü (375 px): kontrast
   aydınlık 5,34, koyu 8,62; taşma 0; hidrasyondan sonra ham işaretleme yok; tıklama uygulama içi gezinme yapıyor
+
+### `ons-altin-islem-saatleri` rehberi (2026-12-24)
+
+Search Console (son 3 ay): "ons altın piyasası saat kaçta açılıyor" 25 gösterim, "ons altın işlem saatleri" 11 gösterim, konum ~65;
+sitede bu soruya ayrılmış sayfa yoktu. 38. rehber, kategori "Temel Kavramlar", panel hedefi `altin-momentum-gucu`; 1.309 kelime,
+8 bölüm, 8 SSS, iki tablo. Sitemap 52 URL.
+
+- **Saatler kaynaktan doğrulandı:** vadeli borsanın takvimi New York saatiyle pazar 18:00 → cuma 17:00, her gün 17:00–18:00 ara;
+  Londra referans fiyatı 10:30 ve 15:00 (Londra saati). Türkiye saatiyle açılış pazartesi 01:00 (ABD yaz) / 02:00 (kış),
+  kapanış cumartesi 00:00 / 01:00. Projenin kendi ölçümüyle tutarlı (cuma 21:00 UTC kapanış, yaz)
+- **Komşu rehberlerdeki hata düzeltildi:** `hafta-sonu-altin-fiyati` (paragraf + SSS) ve `canli-ons-altin-fiyati` (seans tablosu)
+  "Cuma 23:00 – Pazar 01:00" diyordu; ikisi de yukarıdaki saatlere çekildi, hafta sonu rehberi yeni sayfaya bağlanıyor
+- Sayfanın sitemize özgü bölümü: kapalı piyasada panelin ne gösterdiği ("Gecikmeli veri", momentumun yedek seri notu, günlük
+  kapanışla çalışan model). Bu davranışlar değişirse o bölüm de güncellenmeli
+- **Açık:** tatil takvimi genel anlatıldı (25 Aralık, 1 Ocak, Paskalya öncesi cuma kapalı; diğer ABD tatillerinde kısa seans);
+  yıla özgü saatler yazılmadı
 
 ## Sekmeli çalışma alanı ("terminal" yerleşimi, 2026-09-05; 14 Eylül'de koddan yeniden indekslendi)
 

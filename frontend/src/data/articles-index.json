@@ -40,6 +40,16 @@
     "panel": "altin-fiyat-grafigi"
   },
   {
+    "id": "ons-altin-islem-saatleri",
+    "keyword": "ons altın işlem saatleri",
+    "title": "Ons Altın Piyasası Saat Kaçta Açılıyor? İşlem Saatleri",
+    "seoTitle": "Ons Altın Piyasası Saat Kaçta Açılıyor?",
+    "summary": "Ons altın piyasası Türkiye saatiyle pazartesi 01:00 ya da 02:00'de açılır, cumartesi gece yarısı kapanır. Seanslar, günlük ara ve tatiller.",
+    "category": "Temel Kavramlar",
+    "updated": "2026-12-24",
+    "panel": "altin-momentum-gucu"
+  },
+  {
     "id": "ata-yarim-tam-altin-farki",
     "keyword": "ata altın yarım tam altın farkı",
     "title": "Ata, Yarım ve Tam Altın Arasındaki Fark",

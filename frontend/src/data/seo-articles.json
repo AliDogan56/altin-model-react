@@ -32,7 +32,7 @@
           "[Hafta sonu](/rehber/hafta-sonu-altin-fiyati) ise uluslararası piyasa kapalıdır. Kuyumcuların hafta sonu verdiği fiyat, cuma kapanışına kendi risk primini eklemiş bir tahmindir; pazartesi açılışta piyasa farklı bir yerden başlarsa fark ortaya çıkar."
         ],
         "table": {
-          "caption": "Altın piyasası seansları (Türkiye saati, yaklaşık)",
+          "caption": "Altın piyasası seansları (Türkiye saati, ABD kış saatinde; yazın bir saat erken)",
           "columns": [
             "Seans",
             "Saat aralığı",
@@ -41,22 +41,22 @@
           "rows": [
             [
               "Asya (Tokyo, Şanghay)",
-              "03:00 – 11:00",
+              "02:00 – 11:00",
               "Sakin, fiziki talep ağırlıklı"
             ],
             [
               "Avrupa (Londra)",
-              "10:00 – 19:00",
+              "11:00 – 20:00",
               "En derin likidite, referans fiyat"
             ],
             [
               "Amerika (New York)",
-              "16:00 – 23:00",
+              "16:00 – 01:00",
               "En oynak; ABD verileri burada çıkar"
             ],
             [
               "Hafta sonu",
-              "Cuma 23:00 – Pazar 01:00",
+              "Cumartesi 01:00 – Pazartesi 02:00",
               "Piyasa kapalı, fiyat donuk"
             ]
           ]
@@ -663,6 +663,202 @@
     ],
     "category": "Temel Kavramlar",
     "panel": "altin-fiyat-grafigi"
+  },
+  {
+    "id": "ons-altin-islem-saatleri",
+    "keyword": "ons altın işlem saatleri",
+    "title": "Ons Altın Piyasası Saat Kaçta Açılıyor? İşlem Saatleri",
+    "seoTitle": "Ons Altın Piyasası Saat Kaçta Açılıyor?",
+    "updated": "2026-12-24",
+    "summary": "Ons altın piyasası Türkiye saatiyle pazartesi 01:00 ya da 02:00'de açılır, cumartesi gece yarısı kapanır. Seanslar, günlük ara ve tatiller.",
+    "intro": "Ons altın hafta içi neredeyse kesintisiz işlem görür, ama \"neredeyse\" kelimesi önemlidir: her gün bir saatlik bir ara, her hafta iki günlük bir kapanış ve yılda birkaç tatil vardır. Üstelik Türkiye saatiyle açılış ve kapanış yılın bir bölümünde bir saat kayar. Bu sayfa açılış ve kapanış saatlerini Türkiye saatiyle verir, günün hangi saatlerinde fiyatın daha çok oynadığını anlatır ve piyasa kapalıyken ekranda gördüğünüz sayının ne olduğunu açıklar.",
+    "category": "Temel Kavramlar",
+    "panel": "altin-momentum-gucu",
+    "sections": [
+      {
+        "heading": "Kısa cevap: pazartesi gece açılır, cumartesi gece kapanır",
+        "paragraphs": [
+          "Ons altın haftaya New York saatiyle pazar 18:00'de başlar ve cuma 17:00'de bitirir. Türkiye saatiyle bu, pazarı pazartesiye bağlayan gece 01:00 ya da 02:00'de açılış, cumayı cumartesiye bağlayan gece 00:00 ya da 01:00'de kapanış demektir.",
+          "Arada kalan yaklaşık 49 saat boyunca uluslararası piyasada yeni işlem oluşmaz. Hafta içinde ise piyasa günde 23 saat açıktır; her gün aynı saatte bir saatlik bir ara verilir.",
+          "Bu saatler vadeli altın kontratlarının işlem gördüğü borsanın resmî takvimidir. [XAU/USD](/rehber/xauusd-nedir) olarak bilinen spot piyasa tezgah üstü çalışır ve tek bir kapanış zili yoktur, ama pratikte aynı takvimi izler: bankalar ve aracı kurumlar kotasyon vermeyi aynı saatlerde keser."
+        ]
+      },
+      {
+        "heading": "Türkiye saatiyle açılış neden bir saat kayıyor",
+        "paragraphs": [
+          "Türkiye 2016'dan beri yıl boyu aynı saati kullanıyor. ABD ise mart ayının ikinci pazarında saatleri bir saat ileri, kasım ayının ilk pazarında bir saat geri alıyor. Piyasa takvimi New York saatine bağlı olduğu için, bizim saatimizle bakıldığında açılış ve kapanış yılda iki kez yer değiştirir.",
+          "Kabaca kasım başından mart ortasına kadar \"kış\" sütunu, mart ortasından kasım başına kadar \"yaz\" sütunu geçerlidir. Aşağıdaki tablo ikisini yan yana verir."
+        ],
+        "table": {
+          "caption": "Ons altın işlem saatleri: açılış, kapanış ve günlük ara (Türkiye saati)",
+          "columns": [
+            "Olay",
+            "ABD kış saatinde",
+            "ABD yaz saatinde"
+          ],
+          "rows": [
+            [
+              "Haftalık açılış",
+              "Pazartesi 02:00",
+              "Pazartesi 01:00"
+            ],
+            [
+              "Günlük ara (hafta içi her gün)",
+              "01:00 – 02:00",
+              "00:00 – 01:00"
+            ],
+            [
+              "Haftalık kapanış",
+              "Cumartesi 01:00",
+              "Cumartesi 00:00"
+            ],
+            [
+              "ABD verileri (New York 08:30)",
+              "16:30",
+              "15:30"
+            ],
+            [
+              "Fed faiz kararı (New York 14:00)",
+              "22:00",
+              "21:00"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Gün içinde üç seans: Asya, Londra, New York",
+        "paragraphs": [
+          "Açık olduğu 23 saat boyunca piyasa aynı tempoda çalışmaz. Gün, dünyanın üç bölgesindeki işlem masalarının sırayla devreye girmesiyle üç seansa bölünür.",
+          "Asya seansı açılışla başlar. Tokyo, Şanghay ve Singapur'daki işlemler ağırlıklı olarak fiziki talebi yansıtır; fiyat genellikle dar bir aralıkta kalır. Londra sabahı devreye girdiğinde likidite derinleşir, çünkü kurumlar arası spot ticaretin merkezi orasıdır ve günde iki kez yapılan referans fiyat belirlemesi de Londra saatine göre işler.",
+          "New York seansı günün en hareketli bölümüdür. Vadeli kontratların en yoğun işlem gördüğü saatler ve ABD ekonomik verilerinin açıklandığı an buraya düşer."
+        ],
+        "table": {
+          "caption": "Seansların Türkiye saatine göre yaklaşık başlangıcı ve karakteri",
+          "columns": [
+            "Seans",
+            "Kış",
+            "Yaz",
+            "Karakteri"
+          ],
+          "rows": [
+            [
+              "Asya",
+              "02:00",
+              "01:00",
+              "Sakin, dar aralık"
+            ],
+            [
+              "Londra",
+              "11:00",
+              "10:00",
+              "Derin likidite, referans fiyat"
+            ],
+            [
+              "New York",
+              "16:00",
+              "15:00",
+              "En oynak bölüm"
+            ],
+            [
+              "Londra–New York kesişimi",
+              "16:00 – 20:00",
+              "15:00 – 19:00",
+              "Hacmin en yüksek olduğu saatler"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Fiyatın en çok oynadığı saatler",
+        "paragraphs": [
+          "Londra ile New York'un aynı anda açık olduğu dört saat, günün en yüksek hacmini taşır. Türkiye saatiyle bu, öğleden sonra üç-dört ile akşam yedi-sekiz arasıdır. Büyük günlük hareketlerin çoğu bu pencerede başlar.",
+          "İkinci odak noktası veri saatleridir. ABD enflasyon ve istihdam verileri New York saatiyle 08:30'da açıklanır; bizim saatimizle 15:30 ya da 16:30. [Fed faiz](/rehber/enflasyon-fed-altin) kararı ise 14:00'te, yani Türkiye'de 21:00 ya da 22:00'de duyurulur ve yarım saat sonra basın toplantısı başlar.",
+          "Bu anlarda iki şey birlikte olur: fiyat saniyeler içinde onlarca dolar oynar ve alış ile satış arasındaki fark geçici olarak açılır. Veri saatinde ekranda gördüğünüz fiyattan işlem yapabileceğinizi varsaymayın."
+        ],
+        "list": {
+          "items": [
+            "Türkiye saatiyle 15:00–20:00 arası günün en hareketli dilimidir.",
+            "ABD veri günlerinde 15:30 ya da 16:30'u, Fed günlerinde 21:00 ya da 22:00'yi not edin.",
+            "Gece yarısından sabaha kadar olan Asya saatlerinde hareket çoğunlukla küçüktür.",
+            "Günlük aradan hemen önceki ve sonraki dakikalarda likidite incedir."
+          ]
+        }
+      },
+      {
+        "heading": "Günlük bir saatlik ara ne işe yarar",
+        "paragraphs": [
+          "Vadeli borsa her gün New York saatiyle 17:00'de işlemi durdurur ve 18:00'de yeniden başlatır. Bu ara teknik bakım ve günlük hesap kapanışı içindir; bir işlem günü burada biter, yenisi burada başlar.",
+          "Türkiye'den bakıldığında ara gece yarısına denk gelir: yazın 00:00–01:00, kışın 01:00–02:00. Günlük grafiklerdeki mumların neden takvim gününe değil bu saate göre kapandığının sebebi de budur. Salı gününün mumu, bizim saatimizle çarşamba gecesi kapanır.",
+          "Ara sırasında [canlı fiyat](/rehber/canli-ons-altin-fiyati) ekranlarının çoğu son işlem fiyatını göstermeye devam eder. Sayı duruyorsa bu bir arıza değildir."
+        ]
+      },
+      {
+        "heading": "Hafta sonu ve resmî tatiller",
+        "paragraphs": [
+          "Cumartesi ve pazar uluslararası piyasa kapalıdır. Bu sürede kuyumcular fiyat vermeye devam eder, ama o fiyatın arkasında işleyen bir piyasa yoktur; nasıl oluştuğunu [hafta sonu](/rehber/hafta-sonu-altin-fiyati) rehberinde ayrıca anlattık.",
+          "Birkaç gün piyasa gün boyu kapalıdır: 25 Aralık, 1 Ocak ve Paskalya öncesindeki cuma bunların başında gelir. ABD'nin diğer resmî tatillerinde, örneğin Şükran Günü, Bağımsızlık Günü ve İşçi Bayramı'nda, vadeli seans genellikle erken durdurulur ve akşam yeniden açılır. Kesin saatleri borsa her yıl önceden yayımlar.",
+          "Tatil günlerinde piyasa açık olsa bile işlem ince olur. Az sayıda emirle oluşan fiyat, normal bir günün fiyatı kadar bilgi taşımaz; tatil seansındaki sert bir hareketi ertesi gün teyit edilene kadar temkinli okumak gerekir."
+        ]
+      },
+      {
+        "heading": "Gram altın ve kuyumcu fiyatı bu saatlere nasıl bağlı",
+        "paragraphs": [
+          "Gram altının lira fiyatı, ons fiyatı ile dolar kurunun çarpımından türer. Ons tarafı yukarıdaki takvime göre açılır ve kapanır; kur tarafının ise kendi saatleri vardır. Bu yüzden gram fiyatı, ons piyasası açıkken kur hareketsiz kalabildiği gibi, tersine ons kapalıyken kur yüzünden de değişebilir.",
+          "Pratik sonucu şudur: sabah kuyumcuya gittiğinizde gördüğünüz fiyat, gece Asya seansında olan bitenle şekillenmiştir. Akşamüstü gördüğünüz fiyat ise New York açılışının ve varsa o günkü ABD verisinin etkisini taşır.",
+          "Cumartesi sabahı gördüğünüz fiyat ise cuma gecesi kapanışına dayanır ve pazartesi gecesine kadar yeni bir uluslararası fiyat oluşmayacaktır."
+        ]
+      },
+      {
+        "heading": "Bu sitede kapalı piyasa nasıl görünür",
+        "paragraphs": [
+          "Paneldeki ons fiyatının yanında verinin durumu yazar. Son kotasyon beş dakikadan eskiyse \"Canlı\" yerine \"Gecikmeli veri\" ifadesini görürsünüz; hafta sonu ve günlük arada görünen budur. Fiyat sabit kalır, çünkü gösterilecek daha yeni bir işlem yoktur.",
+          "Gün içi momentum bölümü beş dakikalık mumlardan hesaplanır ve piyasa kapalıyken yeni mum gelmez. Vadeli akış bir saatten uzun süre sustuğunda bölüm, hesabı hangi seriden yaptığını ve verinin ne kadar eski olduğunu ayrıca yazar.",
+          "Tahmin modeli ise günlük kapanışlarla çalışır. Yeni bir işlem günü kapanmadan modelin girdileri değişmez; bu yüzden hafta sonu boyunca tahmin kartlarında aynı sayıları görmeniz beklenen davranıştır."
+        ]
+      }
+    ],
+    "points": [
+      "Ons altın Türkiye saatiyle pazartesi 01:00 ya da 02:00'de açılır, cumartesi 00:00 ya da 01:00'de kapanır.",
+      "Hafta içi her gün gece yarısı civarında bir saatlik ara vardır; piyasa günde 23 saat açıktır.",
+      "Türkiye saat değiştirmediği için ABD'nin yaz ve kış saati geçişlerinde tüm saatler bir saat kayar.",
+      "En yoğun dilim Londra ile New York'un kesiştiği 15:00–20:00 arasıdır.",
+      "ABD verileri 15:30 ya da 16:30'da, Fed kararı 21:00 ya da 22:00'de açıklanır.",
+      "25 Aralık ve 1 Ocak gibi günlerde piyasa kapalıdır; diğer ABD tatillerinde seans kısalır."
+    ],
+    "faq": [
+      {
+        "q": "Ons altın piyasası saat kaçta açılıyor?",
+        "a": "Türkiye saatiyle pazarı pazartesiye bağlayan gece açılır: ABD yaz saatindeyken 01:00'de, kış saatindeyken 02:00'de. Bu, New York saatiyle pazar 18:00'e karşılık gelir."
+      },
+      {
+        "q": "Ons altın piyasası saat kaçta kapanıyor?",
+        "a": "Cumayı cumartesiye bağlayan gece kapanır: ABD yaz saatindeyken Türkiye saatiyle 00:00'da, kış saatindeyken 01:00'de. New York saatiyle cuma 17:00'dir."
+      },
+      {
+        "q": "Ons altın 24 saat işlem görür mü?",
+        "a": "Hafta içi günde 23 saat işlem görür. Her gün New York saatiyle 17:00–18:00 arasında, yani Türkiye'de gece yarısı civarında bir saatlik ara verilir."
+      },
+      {
+        "q": "Cumartesi ve pazar ons altın fiyatı değişir mi?",
+        "a": "Uluslararası piyasada değişmez, çünkü işlem yoktur. Ekranda gördüğünüz ons fiyatı cuma kapanışıdır. Kuyumcuların hafta sonu verdiği fiyat kendi risk payını içeren bir kotasyondur."
+      },
+      {
+        "q": "Ons altında en hareketli saatler hangileridir?",
+        "a": "Londra ve New York seanslarının kesiştiği saatler: Türkiye saatiyle yaklaşık 15:00–20:00 arası. ABD verilerinin açıklandığı 15:30 ya da 16:30 bu dilimin en oynak anıdır."
+      },
+      {
+        "q": "Açılış saati neden bazen 01:00, bazen 02:00?",
+        "a": "Piyasa takvimi New York saatine bağlıdır ve ABD yılda iki kez saat değiştirir. Türkiye yıl boyu aynı saati kullandığı için fark mart ortasında ve kasım başında bir saat kayar."
+      },
+      {
+        "q": "Resmî tatillerde ons altın piyasası açık mı?",
+        "a": "25 Aralık, 1 Ocak ve Paskalya öncesindeki cuma günü kapalıdır. ABD'nin diğer resmî tatillerinde vadeli seans genellikle erken durur ve akşam yeniden açılır; işlem hacmi o günlerde düşüktür."
+      },
+      {
+        "q": "Piyasa kapalıyken gram altın neden değişmeye devam ediyor?",
+        "a": "Gram fiyatı ons ile dolar kurunun çarpımıdır ve satıcının kendi payını içerir. Ons kapalıyken bile kur hareket edebilir ya da satıcı pazartesi açılışındaki belirsizlik için fiyatını ayarlayabilir."
+      }
+    ]
   },
   {
     "id": "ata-yarim-tam-altin-farki",
@@ -4423,7 +4619,7 @@
         "heading": "Piyasa ne zaman kapanıyor",
         "paragraphs": [
           "Altın piyasası hafta içi neredeyse kesintisiz açıktır. Pazar akşamı Asya seansıyla başlar, Avrupa ve Amerika seanslarıyla devam eder, cuma akşamı New York kapanışıyla durur.",
-          "Türkiye saatiyle bu, cuma gecesi 23:00 civarında kapanış ve pazar gecesi 01:00 civarında açılış anlamına gelir. Arada geçen yaklaşık 48 saat boyunca yeni işlem oluşmaz.",
+          "Türkiye saatiyle bu, cumayı cumartesiye bağlayan gece 00:00 ya da 01:00'de kapanış, pazarı pazartesiye bağlayan gece 01:00 ya da 02:00'de açılış anlamına gelir; hangisi olduğu ABD'nin yaz ya da kış saatine bağlıdır ve [işlem saatleri](/rehber/ons-altin-islem-saatleri) rehberinde tablo olarak duruyor. Arada geçen yaklaşık 49 saat boyunca yeni işlem oluşmaz.",
           "Kapalı olan şey uluslararası spot piyasadır. Türkiye'deki kuyumcular hafta sonu açık olabilir ve fiyat verirler; ama verdikleri fiyatın arkasında canlı bir piyasa yoktur."
         ]
       },
@@ -4540,7 +4736,7 @@
       },
       {
         "q": "Altın piyasası hafta sonu açık mı?",
-        "a": "Uluslararası spot piyasa kapalıdır: cuma gecesi Türkiye saatiyle 23:00 civarında kapanır, pazar gecesi 01:00 civarında açılır. Türkiye'deki kuyumcular açık olabilir ama arkalarında canlı bir piyasa yoktur."
+        "a": "Uluslararası spot piyasa kapalıdır: Türkiye saatiyle cumartesi 00:00 ya da 01:00'de kapanır, pazartesi 01:00 ya da 02:00'de açılır. Türkiye'deki kuyumcular açık olabilir ama arkalarında canlı bir piyasa yoktur."
       },
       {
         "q": "Ekrandaki ons fiyatı neden değişmiyor?",
