@@ -186,7 +186,7 @@ def base_package() -> dict:
     return {
         "as_of": snap["as_of"], "simdi_utc": dt.datetime.now(dt.UTC).replace(microsecond=0).isoformat(),
         "canli": canli_snap or None, "canli_zaman_utc": snap.get("canli_zaman_utc"), "saat_turkiye": turkiye_saati(snap.get("canli_zaman_utc")), "basis": snap.get("basis"),
-        "resmi_fiks": snap["spot_lbma_pm"], "vadeli": snap["vadeli_gcf"],
+        "resmi_fiks": snap.get("spot_lbma_pm"), "vadeli": snap["vadeli_gcf"],
         "seviyeler_canli": {k: slim(canli.get(k, [])) for k in ("direnc", "destek", "test_edilen", "bugun_gecilen")},
         "momentum": {k: {"skor": v["skor"], "etiket": v["etiket"], "son_bar": (mom or {}).get("son_bar", {}).get(k), "en_guclu": sorted(((n, c["skor"]) for n, c in v["bilesenler"].items() if c["skor"] is not None), key=lambda x: -abs(x[1]))[:1]} for k, v in (mom or {}).get("cerceveler", {}).items()},
         "hizalanma": ((mom or {}).get("hizalanma") or {}).get("durum"),
@@ -194,7 +194,7 @@ def base_package() -> dict:
                   "destek_cizgisi": cizgi(tl.get("destek")), "direnc_cizgisi": cizgi(tl.get("direnc")), "kanal_250": {"konum_sigma": kanal.get("konum_sigma"), "r2": kanal.get("r2")} if kanal else None,
                   "gecersizleme_spot": {k: (v or {}).get("fiyat_spot") for k, v in ((trend or {}).get("gecersizleme") or {}).items()}},
         "taban_koni_80": {k: {"p10": v["p10"], "p90": v["p90"]} for k, v in ((cone or {}).get("ufuklar") or {}).items()},
-        "tazelik": {"spot_yas_gun": ((fresh or {}).get("fiyat") or {}).get("spot_lbma_pm", {}).get("yas_gun"), "uyarilar": (fresh or {}).get("uyarilar")},
+        "tazelik": {"spot_yas_gun": (((fresh or {}).get("fiyat") or {}).get("spot_lbma_pm") or {}).get("yas_gun") if snap.get("spot_lbma_pm") else None, "uyarilar": (fresh or {}).get("uyarilar")},
         "makro_son": snap.get("makro_son"),
     }
 

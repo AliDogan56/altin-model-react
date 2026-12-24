@@ -15,7 +15,7 @@ Markdown, en fazla 300 kelime, tablo yok, altı kısa başlık:
 3. **Seviyeler** — canlı fiyata göre üstte üç direnç, altta üç destek, test edilen ve bugün geçilen seviyeler;
    her seviye spot eşdeğer fiyat, uzaklık yüzdesi ve kaynak sayısı. Kaynak adı pakette yok, uydurma.
 4. **Geçersizleme** — hangi kapanış tezi bozar (`gecersizleme_spot`).
-5. **Bugün** — canlı fiyat ve Türkiye saati, fikse göre değişim ve olağan dalgalanmaya oranı; momentum ve trendin
+5. **Bugün** — canlı fiyat ve Türkiye saati, fikse göre değişim (pakette `resmi_fiks` boşsa fiksten hiç söz etme) ve olağan dalgalanmaya oranı; momentum ve trendin
    son tamamlanan kapanışa ait olduğunu, gün içi hareketin bunlara henüz girmediğini söyle.
 6. **Tek cümle özet.**
 

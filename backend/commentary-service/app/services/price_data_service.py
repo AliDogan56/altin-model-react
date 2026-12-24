@@ -14,6 +14,7 @@ import numpy as np
 import pandas as pd
 
 from ..market_constants import (
+    FIX_MAX_AGE_DAYS,
     LBMA_PM_URL,
     MARKET_CSV,
     PRICES_CSV,
@@ -74,12 +75,34 @@ def build_price_table(spot: pd.DataFrame, fut: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
+def _stored_spot() -> pd.DataFrame:
+    """Diskteki son fiks serisi; fiks kaynağı yanıt vermediğinde vadeli seriyle birleştirilir."""
+    if not PRICES_CSV.exists():
+        return pd.DataFrame({"date": pd.Series(dtype="datetime64[ns]"), "spot_close": pd.Series(dtype=float)})
+    old = pd.read_csv(PRICES_CSV, parse_dates=["date"], usecols=["date", "spot_close"])
+    return old.dropna(subset=["spot_close"]).reset_index(drop=True)
+
+
 def update_prices() -> pd.DataFrame:
-    spot = fetch_lbma_pm()
+    """Vadeli günlük seri fiksten bağımsız tazelenir.
+
+    Ölçüldü (2026-12-24): fiks kaynağı 30 Eylül'den beri 403 dönüyordu ve ikisi aynı adımda
+    çekildiği için vadeli seri de yazılmıyor, tablo 86 gün bayat kalıyordu; seviyeler, trend ve
+    momentum üç aylık veriden hesaplanıyordu. Artık fiks alınamazsa diskteki son fiks serisi
+    korunur, hata `attrs["spot_error"]` ile bildirilir ve vadeli seri yine güncellenir.
+    Vadeli seri alınamazsa hata yükselir (teknik hesapların tamamı ona dayanır).
+    """
     fut = fetch_yahoo_daily("GC=F")
+    spot_error = None
+    try:
+        spot = fetch_lbma_pm()
+    except Exception as exc:  # noqa: BLE001 - fiks isteğe bağlı referans
+        spot_error = str(exc)
+        spot = _stored_spot()
     df = build_price_table(spot, fut)
     PRICES_CSV.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(PRICES_CSV, index=False)
+    df.attrs["spot_error"] = spot_error
     return df
 
 
@@ -125,3 +148,15 @@ def futures_ohlc(prices: pd.DataFrame, include_partial: bool = False) -> pd.Data
 def spot_series(prices: pd.DataFrame) -> pd.Series:
     s = prices.dropna(subset=["spot_close"]).set_index("date")["spot_close"].astype(float)
     return s
+
+
+def reference_series(prices: pd.DataFrame, daily: pd.DataFrame, basis: float, as_of: pd.Timestamp) -> tuple[pd.Series, bool]:
+    """Koni, defter ve "bugünkü hareket" için referans kapanış serisi ve fiks olup olmadığı.
+
+    Fiks `FIX_MAX_AGE_DAYS` içinde güncelse odur. Değilse serinin **tamamı** vadeli kapanış × baz
+    olur; bayat fiksin ucuna vadeli eklenmez (kaynak harmanlanmaz).
+    """
+    spot = spot_series(prices)
+    if len(spot) and (as_of - spot.index[-1]).days <= FIX_MAX_AGE_DAYS:
+        return spot, True
+    return (daily["close"] * basis).rename("spot_close"), False

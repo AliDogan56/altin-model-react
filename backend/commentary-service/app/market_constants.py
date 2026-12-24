@@ -19,6 +19,7 @@ USER_AGENT = (
 )
 
 LBMA_PM_URL = "https://prices.lbma.org.uk/json/gold_pm.json"
+FIX_MAX_AGE_DAYS = 4   # fiks bundan eskiyse pakete, metne ve karta girmez (uzun hafta sonu + tatil payı)
 YAHOO_CHART_URL = "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}"
 YAHOO_PERIOD1 = 946684800  # 2000-01-01
 

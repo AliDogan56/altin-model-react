@@ -1138,6 +1138,20 @@ Ayrıntı: `backend/commentary-service/README.md`.
   kullanıldı: gateway compose'da yorum servisine bağlı olduğu için anahtar eksikken tam `up` gateway'i
   de düşürür. Prompt başlığı ve denetim eşiği bulguları açık.
 
+- **Vadeli günlük seri fiksten ayrıldı (2026-12-24):** Londra fiks kaynağı 30 Eylül'den beri 403 dönüyordu
+  (bu makineden ve sunucudan ölçüldü). `update_prices` fiksi ve vadeli seriyi aynı adımda çekip tek dosyaya
+  yazdığı, `build_snapshot` da hatayı yutup diskteki tabloyu okuduğu için `prices_daily.csv` **86 gün** dondu:
+  seviyeler, trend, momentum ve oynaklık 29 Eylül verisinden hesaplanıyor (ilk direnç 4.294 $, canlı fiyat
+  3.628 $), metin "fikse göre yüzde 12,85 geriledi" yazıyordu; sayı pakette olduğu için denetimden geçiyordu,
+  `last_error` boştu. Artık vadeli seri her turda tazelenir; fiks alınamazsa diskteki son fiks korunur
+  (`attrs["spot_error"]`, tur kaydında "fiks alınamadı"). Fiks `FIX_MAX_AGE_DAYS` (4) günden eskiyse
+  `reference_series` referansın **tamamını** vadeli kapanış × baz yapar (harman yok); `spot_lbma_pm`,
+  `resmi_fiks`, `fikse_gore_*` ve `official_fix` boş kalır, kart satırı çıkmaz, iki istem "fiks boşsa söz etme"
+  der. Tazelik uyarıları kısaltmasız ve modele talimat gibi yazılır; vadeli seri 4 günden eskiyse ayrı uyarı.
+  Gerçek veriyle ölçüldü: son bar 23 Aralık, dirençler +%1,3 / +%3,3 / +%6,1, destekler −%1,6 / −%5,0 / −%8,3.
+  Baz, fiks dönene kadar 29 Eylül'deki 0,9961'de sabit. **Açık:** fiks için başka kaynak aranmadı; bayat
+  vadeli seri üretimi durdurmaz, yalnız uyarır. Testler `test_price_refresh.py` (6).
+
 ## Dağıtım
 
 - `docker-compose.yml`: api-gateway, market-service, model-service, commentary-service, web. Yalnız `web`

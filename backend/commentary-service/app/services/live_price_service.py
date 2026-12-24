@@ -45,9 +45,11 @@ def _goldprice_spot() -> dict | None:
         return None
 
 
-def live_snapshot(spot_ref_date: pd.Timestamp, spot_ref_price: float, atr_fut: float, basis: float) -> dict:
+def live_snapshot(spot_ref_date: pd.Timestamp, spot_ref_price: float, atr_fut: float, basis: float, ref_is_fix: bool = True) -> dict:
+    """`ref_is_fix` yanlışsa referans vadeli kapanış × bazdır: "fikse göre" alanları boş kalır,
+    bugünkü hareketin olağan dalgalanmaya oranı yine o referanstan hesaplanır."""
     now = dt.datetime.now(dt.UTC).replace(microsecond=0)
-    out: dict = {"zaman_utc": now.isoformat(), "spot_referans": {"kaynak": "LBMA PM", "tarih": spot_ref_date.strftime("%Y-%m-%d"), "fiyat": round(spot_ref_price, 2)}, "hatalar": {}}
+    out: dict = {"zaman_utc": now.isoformat(), "spot_referans": {"kaynak": "LBMA PM" if ref_is_fix else "GC=F kapanış × basis", "tarih": spot_ref_date.strftime("%Y-%m-%d"), "fiyat": round(spot_ref_price, 2)}, "hatalar": {}}
     try:
         out["spot_canli"] = _yahoo_intraday("PAXG-USD")
         out["spot_canli"]["aciklama"] = "Spot izleyen token (PAXG); spot altına yaklaşık ±%0,3 yakın, 7/24 işlem görür."
@@ -76,8 +78,8 @@ def live_snapshot(spot_ref_date: pd.Timestamp, spot_ref_price: float, atr_fut: f
     out["canli_spot"] = {
         "fiyat": round(live, 2),
         "kaynak": src,
-        "fikse_gore_pct": round((live / spot_ref_price - 1) * 100, 2),
-        "fikse_gore_dolar": round(live - spot_ref_price, 2),
+        "fikse_gore_pct": round((live / spot_ref_price - 1) * 100, 2) if ref_is_fix else None,
+        "fikse_gore_dolar": round(live - spot_ref_price, 2) if ref_is_fix else None,
         "onceki_kapanisa_gore_pct": round((live / prev - 1) * 100, 2) if prev else None,
         "hareket_atr_kati": round((live - spot_ref_price) / atr_spot, 2) if atr_spot else None,
         "atr_spot": round(atr_spot, 2),

@@ -43,7 +43,8 @@ def build_snapshot(offline: bool = False, as_of: str | None = None) -> dict:
     if not offline:
         try:
             prices = prices_mod.update_prices()
-            log["steps"]["prices"] = "ok"
+            spot_error = prices.attrs.get("spot_error")
+            log["steps"]["prices"] = "ok" + (f" (fiks alınamadı: {spot_error})" if spot_error else "")
         except Exception as error:  # noqa: BLE001
             log["steps"]["prices"] = f"ERROR {error}"
             if not PRICES_CSV.exists():
@@ -70,18 +71,21 @@ def build_snapshot(offline: bool = False, as_of: str | None = None) -> dict:
     daily = prices_mod.futures_ohlc(prices)
     weekly, monthly = to_weekly(daily, as_of_ts), to_monthly(daily, as_of_ts)
     atr_last = float(atr(daily).iloc[-1])
-    basis = float(prices["basis"].dropna().iloc[-20:].median())  # 20 günlük medyan: fiks/vadeli zamanlama gürültüsünü bastırır
+    basis_hist = prices["basis"].dropna()
+    # 20 günlük medyan: fiks/vadeli zamanlama gürültüsünü bastırır. Fiks hiç yoksa baz 1 (vadeli = referans).
+    basis = float(basis_hist.iloc[-20:].median()) if len(basis_hist) else 1.0
 
     momentum = compute_momentum(daily, weekly, monthly, as_of_ts)
     trend = compute_trend(daily, atr_last, as_of_ts, basis=basis)
     levels = compute_levels(daily, weekly, monthly, atr_last, basis, as_of_ts)
     fresh = freshness_report(prices, market, macro, as_of_ts, macro_errors)
-    spot = prices_mod.spot_series(prices)
+    # Fiks güncel değilse referans serinin tamamı vadeli kapanış × bazdır ve fiks pakete girmez.
+    spot, fix_fresh = prices_mod.reference_series(prices, daily, basis, as_of_ts)
 
     live = {"canli_spot": None, "hatalar": {"canli": "offline"}}
     if not offline:
         try:
-            live = live_mod.live_snapshot(spot.index[-1], float(spot.iloc[-1]), atr_last, basis)
+            live = live_mod.live_snapshot(spot.index[-1], float(spot.iloc[-1]), atr_last, basis, ref_is_fix=fix_fresh)
         except Exception as error:  # noqa: BLE001
             live = {"canli_spot": None, "hatalar": {"canli": str(error)}}
     levels["canli"] = live_mod.levels_vs_live(levels, live["canli_spot"]["fiyat"], levels["referans"]["test_marji"] * basis) if live.get("canli_spot") else None
@@ -96,7 +100,7 @@ def build_snapshot(offline: bool = False, as_of: str | None = None) -> dict:
 
     snapshot = {
         "as_of": str(as_of_ts.date()),
-        "spot_lbma_pm": {"tarih": spot.index[-1].strftime("%Y-%m-%d"), "fiyat": float(spot.iloc[-1]), "degisim_pct": {"1g": pct(1), "5g": pct(5), "21g": pct(21), "63g": pct(63), "126g": pct(126), "252g": pct(252)}},
+        "spot_lbma_pm": None if not fix_fresh else {"tarih": spot.index[-1].strftime("%Y-%m-%d"), "fiyat": float(spot.iloc[-1]), "degisim_pct": {"1g": pct(1), "5g": pct(5), "21g": pct(21), "63g": pct(63), "126g": pct(126), "252g": pct(252)}},
         "vadeli_gcf": {"son_tamamlanan_bar": daily.index[-1].strftime("%Y-%m-%d"), "kapanis": float(daily["close"].iloc[-1]), "atr14": round(atr_last, 2), "atr14_pct": round(atr_last / float(daily["close"].iloc[-1]) * 100, 2)},
         "basis": round(basis, 5),
         "canli": live.get("canli_spot"),

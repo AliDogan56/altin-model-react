@@ -16,7 +16,7 @@ kaynak yok.
 - `celiskiler`: ajanlar ayrıştıysa iki tarafı da yaz, tercihini gerekçelendir; uzlaştırma. Yoksa boş liste.
 - `veri_uyarilari`: `tazelik.uyarilar` ve eksik notlar buraya; gizleme.
 - `takvim_one_cikan`: en yakın 1–3 olay, tarih ve Türkiye saatiyle.
-- `bugun.cumle`: canlı fiyat, Türkiye saati, fikse göre değişim ve bugün geçilen seviyeler; tek cümle.
+- `bugun.cumle`: canlı fiyat, Türkiye saati, fikse göre değişim ve bugün geçilen seviyeler; tek cümle. Pakette `resmi_fiks` boşsa fiksten söz etme.
 - `piyasa_anlatisi`: makro kartındaki anlatıyı `ozet`, `altina_etkisi`, `masanin_gorusu` olarak kendi sözlerinle,
   her biri en fazla 60 kelime.
 - `piyasa_sesleri`: yorumcu gözcüsü kayıt verdiyse en fazla iki cümle, **ad vermeden**: "haberlere yansıyan
