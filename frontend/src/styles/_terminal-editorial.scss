@@ -134,12 +134,13 @@
   .editorial-featured article:first-child { padding-left: 0; }
   .editorial-featured article:last-child { padding-right: 0; }
   .editorial-featured article + article { border-top: 0; border-left: 1px solid var(--line); }
-  .footer-grid { grid-template-columns: minmax(0, 1.8fr) repeat(3, minmax(0, 1fr)); gap: 28px; }
-  .footer-about { grid-column: auto; }
+  /* Dört bağlantı sütunu: 760 px'te tanıtım bloğu üstte tam satır, 1020'den itibaren yanda. */
+  .footer-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
   .footer-bottom { flex-direction: row; align-items: flex-start; justify-content: space-between; gap: 32px; }
   .footer-bottom p { max-width: 100ch; }
 }
 @media (min-width: 1020px) {
   .editorial-directory-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .footer-grid { gap: 40px; padding-block: 30px; }
+  .footer-grid { grid-template-columns: minmax(0, 1.8fr) repeat(4, minmax(0, 1fr)); gap: 40px; padding-block: 30px; }
+  .footer-about { grid-column: auto; }
 }

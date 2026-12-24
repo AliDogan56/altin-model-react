@@ -63,6 +63,14 @@ const creator = {
 const escapeHtml = value => String(value)
   .replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
   .replaceAll('"', '&quot;').replaceAll("'", '&#39;');
+/* Dizine açık panel sayfaları her ön render edilmiş altbilgiden bağlanır; React
+   tarafındaki karşılığı SiteFooter'daki "Canlı analizler" sütunu, liste aynı kuraldan
+   gelir (`sections` taşıyan paneller). Ölçüldü (24 Aralık 2026): `/panel` dizinine
+   hiçbir sayfadan bağlantı yoktu ve Google onu hiç taramamıştı; noindex paneller ise
+   dizine açık olanlardan daha çok bağlantı alıyordu. */
+const indexedFeatures = features.filter(feature => feature.sections?.length);
+const shortPanelTitle = feature => feature.title.split(':')[0].trim();
+const PANEL_NAV = `<nav aria-label="Canlı analizler"><h2>Canlı analizler</h2><ul>${indexedFeatures.map(feature => `<li><a href="/panel/${escapeHtml(feature.slug)}">${escapeHtml(shortPanelTitle(feature))}</a></li>`).join('')}<li><a href="/panel">Tüm panel bölümleri</a></li></ul></nav>`;
 
 const jsonLd = value => `<script type="application/ld+json">${JSON.stringify(value).replaceAll('</script', '<\\/script')}</script>`;
 
@@ -141,7 +149,7 @@ const articleBody = (article, related) => `<main class="seo-prerender" data-seo-
         <p><small>Son güncelleme: ${escapeHtml(article.updated)}</small></p>
       </article>
       <nav aria-label="İlgili rehberler"><h2>İlgili Ons Altın Rehberleri</h2><ul>${related.map(item => `<li><a href="/rehber/${escapeHtml(item.id)}">${escapeHtml(item.title)}</a></li>`).join('')}</ul></nav>
-      <footer>${LEGAL}<p>Projenin yaratıcısı: <a href="${linkedInUrl}" rel="me">Ali Doğan — LinkedIn</a></p><nav aria-label="Footer bağlantıları"><a href="/">Canlı ons paneli</a> · ${YORUM_LINK} · <a href="/#rehberler">Altın rehberleri</a> · <a href="/sitemap.xml">Sitemap</a></nav></footer>
+      <footer>${PANEL_NAV}${LEGAL}<p>Projenin yaratıcısı: <a href="${linkedInUrl}" rel="me">Ali Doğan — LinkedIn</a></p><nav aria-label="Footer bağlantıları"><a href="/">Canlı ons paneli</a> · ${YORUM_LINK} · <a href="/#rehberler">Altın rehberleri</a> · <a href="/sitemap.xml">Sitemap</a></nav></footer>
     </main>`;
 
 for (const [index, article] of articles.entries()) {
@@ -210,7 +218,7 @@ for (const [index, article] of articles.entries()) {
 for (const [index, feature] of features.entries()) {
   const url = `${siteUrl}/panel/${feature.slug}`;
   const title = `${feature.seoTitle} | Ons Altın Analiz`;
-  const others = features.filter(item => item.slug !== feature.slug).slice(0, 5);
+  const others = indexedFeatures.filter(item => item.slug !== feature.slug);
   const fallback = `<main class="seo-prerender" data-seo-page="panel-${escapeHtml(feature.slug)}">
       <nav aria-label="İçerik yolu"><a href="/">Canlı Panel</a> / ${escapeHtml(feature.title)}</nav>
       <article>
@@ -220,7 +228,7 @@ for (const [index, feature] of features.entries()) {
         <p><a href="/">Canlı panelde bu bölümü aç</a></p>
       </article>
       <nav aria-label="Diğer panel bölümleri"><h2>Panelin diğer bölümleri</h2><ul>${others.map(item => `<li><a href="/panel/${escapeHtml(item.slug)}">${escapeHtml(item.title)}</a></li>`).join('')}</ul></nav>
-      <footer>${LEGAL}<nav aria-label="Footer bağlantıları"><a href="/">Canlı ons paneli</a> · ${YORUM_LINK} · <a href="/rehber">Altın rehberleri</a> · <a href="/sitemap.xml">Sitemap</a></nav></footer>
+      <footer>${PANEL_NAV}${LEGAL}<nav aria-label="Footer bağlantıları"><a href="/">Canlı ons paneli</a> · ${YORUM_LINK} · <a href="/rehber">Altın rehberleri</a> · <a href="/sitemap.xml">Sitemap</a></nav></footer>
     </main>`;
   const schema = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'WebPage', name: feature.title, description: feature.summary, url, inLanguage: 'tr-TR',
@@ -256,7 +264,7 @@ const panelHubBody = `<main class="seo-prerender" data-seo-page="panel-hub">
       <nav aria-label="İçerik yolu"><a href="/">Canlı Panel</a> / Panel Bölümleri</nav>
       <header><h1>Panel Bölümleri</h1><p>Canlı ons altın panelinin ${features.length} bölümü; her biri kendi sayfasından da açılabilir.</p></header>
       <ul>${features.map(feature => `<li><a href="/panel/${escapeHtml(feature.slug)}"><strong>${escapeHtml(feature.title)}</strong></a> — ${escapeHtml(feature.summary)}</li>`).join('\n      ')}</ul>
-      <footer>${LEGAL}<nav aria-label="Footer bağlantıları"><a href="/">Canlı ons paneli</a> · <a href="/rehber">Altın rehberleri</a> · <a href="/sitemap.xml">Sitemap</a></nav></footer>
+      <footer>${PANEL_NAV}${LEGAL}<nav aria-label="Footer bağlantıları"><a href="/">Canlı ons paneli</a> · <a href="/rehber">Altın rehberleri</a> · <a href="/sitemap.xml">Sitemap</a></nav></footer>
     </main>`;
 let panelHubHtml = dropSchema(dropSchema(rawBaseHtml, 'ItemList'), 'WebApplication')
   .replace(/<title>[^<]*<\/title>/i, '<title>Panel Bölümleri | Ons Altın Analiz</title>')
@@ -281,7 +289,7 @@ const hubBody = `<main class="seo-prerender" data-seo-page="hub">
       <nav aria-label="İçerik yolu"><a href="/">Ana Sayfa</a> / Altın Rehberi</nav>
       <header><h1>Ons Altın Rehberi</h1><p>Canlı fiyatı okumaktan model tahminlerini değerlendirmeye, gram ve ziynet altın hesabından alım satım pratiğine kadar ${articles.length} rehber; beş başlık altında toplandı.</p></header>
       ${categories.map(category => `<section><h2>${escapeHtml(category)}</h2><ul>${byCategory(category).map(article => `<li><a href="/rehber/${escapeHtml(article.id)}"><strong>${escapeHtml(article.title)}</strong></a> — ${escapeHtml(article.summary)}</li>`).join('')}</ul></section>`).join('\n      ')}
-      <footer>${LEGAL}<nav aria-label="Footer bağlantıları"><a href="/">Canlı ons paneli</a> · <a href="/sitemap.xml">Sitemap</a></nav></footer>
+      <footer>${PANEL_NAV}${LEGAL}<nav aria-label="Footer bağlantıları"><a href="/">Canlı ons paneli</a> · <a href="/sitemap.xml">Sitemap</a></nav></footer>
     </main>`;
 
 const hubSchema = { '@context': 'https://schema.org', '@graph': [
@@ -312,13 +320,13 @@ await writeFile(join(root, 'dist/rehber/index.html'), withPreload(hubHtml, ROUTE
    ulaşmıyor, 31 rehbere giden iç linkler yalnız JS çalışınca oluşuyordu. */
 const homeFallback = `<main class="seo-prerender" data-seo-page="home">
       <header><h1>Canlı Ons Altın Tahmin ve Senaryo Analiz Paneli</h1><p>Canlı ONS/XAUUSD fiyatı, reel faiz ve dolar endeksi gibi makro girdilerle beslenen 1 haftalık, 1 aylık ve 3 aylık altın tahminleriyle birlikte sunulur.</p><p>Tahmin, eğitim ve hata ölçümü doğrudan XAU/USD günlük serisine dayanır. Bu platform eğitim ve araştırma amaçlıdır, yatırım tavsiyesi değildir.</p></header>
-      <section><h2>Panel bölümleri</h2><p>Panelin her bölümü kendi sayfasından da açılabilir.</p>
-        <ul>${features.map(feature => `<li><a href="/panel/${escapeHtml(feature.slug)}"><strong>${escapeHtml(feature.title)}</strong></a> — ${escapeHtml(feature.summary)}</li>`).join('\n        ')}</ul>
+      <section><h2>Panel bölümleri</h2><p>Kendi anlatısı olan bölümler aşağıda; tümü <a href="/panel">Panel Bölümleri</a> sayfasında.</p>
+        <ul>${indexedFeatures.map(feature => `<li><a href="/panel/${escapeHtml(feature.slug)}"><strong>${escapeHtml(feature.title)}</strong></a> — ${escapeHtml(feature.summary)}</li>`).join('\n        ')}</ul>
       </section>
       <section id="rehberler"><h2>Ons Altın Analizi ve Tahmin Rehberleri</h2><p>Canlı fiyatı doğru okumak, modeli değerlendirmek ve altını etkileyen ekonomik göstergeleri anlamak için hazırlanan ${articles.length} rehber. Tümü <a href="/rehber">Altın Rehberi</a> sayfasında.</p>
         ${categories.map(category => `<section><h3>${escapeHtml(category)}</h3><ul>${byCategory(category).map(article => `<li><a href="/rehber/${escapeHtml(article.id)}"><strong>${escapeHtml(article.title)}</strong></a> — ${escapeHtml(article.summary)}</li>`).join('')}</ul></section>`).join('\n        ')}
       </section>
-      <footer>${LEGAL}<p>Projenin yaratıcısı: <a href="${linkedInUrl}" rel="me">Ali Doğan — LinkedIn</a></p><nav aria-label="Footer bağlantıları">${YORUM_LINK} · <a href="/sitemap.xml">Sitemap</a></nav></footer>
+      <footer>${PANEL_NAV}${LEGAL}<p>Projenin yaratıcısı: <a href="${linkedInUrl}" rel="me">Ali Doğan — LinkedIn</a></p><nav aria-label="Footer bağlantıları">${YORUM_LINK} · <a href="/sitemap.xml">Sitemap</a></nav></footer>
     </main>`;
 
 const homeItemList = {
@@ -342,7 +350,7 @@ const sitePageBody = page => `<main class="seo-prerender" data-seo-page="${escap
         <p><small>Son güncelleme: ${escapeHtml(page.updated)}</small></p>
       </article>
       <nav aria-label="Diğer sayfalar"><h2>Diğer sayfalar</h2><ul>${sitePages.filter(other => other.slug !== page.slug).map(other => `<li><a href="/${escapeHtml(other.slug)}">${escapeHtml(other.title)}</a></li>`).join('')}</ul></nav>
-      <footer>${LEGAL}<nav aria-label="Footer bağlantıları"><a href="/">Canlı ons paneli</a> · <a href="/rehber">Altın rehberleri</a> · <a href="/sitemap.xml">Sitemap</a></nav></footer>
+      <footer>${PANEL_NAV}${LEGAL}<nav aria-label="Footer bağlantıları"><a href="/">Canlı ons paneli</a> · <a href="/rehber">Altın rehberleri</a> · <a href="/sitemap.xml">Sitemap</a></nav></footer>
     </main>`;
 
 for (const page of sitePages) {
@@ -386,7 +394,7 @@ const yorumBody = `<main class="seo-prerender" data-seo-page="yorum">
       <nav aria-label="İçerik yolu"><a href="/">Ana Sayfa</a> / ${YORUM_TITLE}</nav>
       <!--# include virtual="/_yorum/body" -->
       <nav aria-label="İlgili sayfalar"><h2>İlgili sayfalar</h2><ul><li><a href="/rehber/ons-altin-yorum">Ons altın yorumu nasıl okunur</a></li><li><a href="/panel/altin-momentum-gucu">Gün içi momentum ve kırılım gücü</a></li><li><a href="/panel/altin-pivot-seviyeleri">Pivot seviyeleri</a></li><li><a href="/">Canlı ons paneli</a></li></ul></nav>
-      <footer>${LEGAL}<nav aria-label="Footer bağlantıları"><a href="/">Canlı ons paneli</a> · <a href="/rehber">Altın rehberleri</a> · <a href="/sitemap.xml">Sitemap</a></nav></footer>
+      <footer>${PANEL_NAV}${LEGAL}<nav aria-label="Footer bağlantıları"><a href="/">Canlı ons paneli</a> · <a href="/rehber">Altın rehberleri</a> · <a href="/sitemap.xml">Sitemap</a></nav></footer>
     </main>`;
 const dropMeta = (html, key, property = false) =>
   html.replace(new RegExp(`\\s*<meta\\s+${property ? 'property' : 'name'}="${key}"[^>]*>`, 'i'), '');

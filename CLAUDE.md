@@ -793,6 +793,28 @@ bayrak yok, unutulamaz.
   görünür, `/panel/altin-pivot-seviyeleri` bölümü 72 px'e oturuyor; 1280 px'te `sticky`, `top:60px`,
   taşma 0
 
+### Panel sayfalarına iç bağlantı (2026-12-24, Search Console ölçümü)
+
+Ölçüm (23 Eylül–22 Aralık): 37 tıklama, günde ~42 gösterim (Ağustos: 83), ortalama konum ~40
+(Ağustos ~18), dış bağlantı **0**; 38 sayfa dizinde, 19 değil. Panel sayfalarının hiçbiri gösterim
+almadı. Tarama dökümü (3–21 Aralık, 100 HTML isteği): 27'si üç **noindex** panel sayfasına gitti.
+Canlı 50 sayfanın ön render'ı sayıldı: `/panel` dizinine **0** sayfadan bağlantı vardı, pivot 3,
+momentum 4, teknik göstergeler 6; noindex `ziynet-altin-fiyatlari` 17. React tarafında panel
+bağlantıları yalnız menü **açıkken** DOM'da, yani Google'ın işlediği sayfada hiç yoktu.
+
+- `content/panel.ts` → `INDEXED_PANEL_FEATURES` (`sections` taşıyanlar) ve `shortPanelTitle`
+  (başlığın iki noktadan önceki kısmı). `SiteFooter` "Canlı analizler" sütunu bunları ve `/panel`'i
+  basar; üreticideki `PANEL_NAV` aynı listeyi **her** ön render edilmiş altbilgiye koyar
+- Ön render'da anasayfa listesi ve panel sayfalarının "diğer bölümler" listesi yalnız dizine açık
+  panelleri gösterir (önceden ilk 5 panel, çoğu noindex). Rehberlerin kendi panel CTA'sı değişmedi
+- Altbilgi ızgarası dört bağlantı sütunu: 375 px 2×2, 600 px 3 sütun, 760 px 4 sütun (tanıtım bloğu
+  üstte tam satır), 1020 px'ten itibaren tanıtım + 4. Ölçüldü (375/620/800/1280): taşma 0, kırpılan
+  bağlantı 0
+- Sonuç (dist sayımı): `/panel` ve beş dizine açık panel **56** sayfadan bağlantı alıyor; noindex
+  paneller 2–11
+- `hafta-sonu-altin-fiyati` 1 Aralık'ta "tarandı, dizine eklenmedi"ye düştü; canlı test temiz
+  (200, kaynaklar tam, konsol boş), teknik sebep bulunamadı
+
 ## Sekmeli çalışma alanı ("terminal" yerleşimi, 2026-09-05; 14 Eylül'de koddan yeniden indekslendi)
 
 `DashboardPage` (137 satır) beş sekmeli bir çalışma alanı: **01 Genel bakış** (tahmin kartları +
@@ -1166,6 +1188,12 @@ kapatmış). Başlıktaki ons fiyatı, USD/TRY ve ziynet kartları boş kalmış
   pozitif olmayan ya da satışı alışından düşük satır atlanır. **Çapraz sınama:** gram satışı
   ons × kur ÷ 31,1035'ten %10'dan fazla saparsa tablo hiç verilmez (`rejected`); ölçümde fark %0,003
   (6.070,10 ↔ 6.070,27). 15 dakikadan eski tablo `stale`, arayüz onu almaz
+- **Canlıda (2026-12-24, `54ca2ff`):** önce market-service, sonra web kuruldu. 375 px'te ölçüldü:
+  başlık $3.652,89 → 21 sn sonra $3.652,77, "Canlı", USD/TRY ₺51,629, altı ziynet satırı dolu, taşma 0
+- **Ziynet kaynağı ara sıra yarım JSON dönüyor** (canlıda ilk istekte "Expecting ',' delimiter", sonraki
+  dört istek sağlam; gövde dakika başında yeniden yazılıyor). Servis son sağlam tabloyu tutar ve
+  ayrıştırma hatasında onu döner; yaşı kendi damgasından hesaplanır. **Bu düzeltme henüz canlıda değil**;
+  arayüz boş tabloda eldeki fiyatları koruduğu için etkisi yalnız ilk yüklemeye denk gelen tek yoklama
 - Önbellek: spot ve kur 5 sn, ziynet 30 sn (kaynak dakikada bir güncelliyor). Tarayıcı üçüncü tarafa
   doğrudan bağlanmaz; CSP değişmedi. Testler `tests/test_xau_live.py` (11)
 - **Arayüz** (`useMarketData`): soket 90 sn'dir ons vermediyse 10 sn'de bir (açılışta 2,5 sn sonra,
