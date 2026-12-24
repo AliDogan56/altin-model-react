@@ -5,6 +5,12 @@ import SiteFooter from '../components/SiteFooter';
 import { SEO_ARTICLES } from '../content/articles';
 import { featureBySlug } from '../content/panel';
 import type { SeoArticle } from '../content/types';
+// @ts-expect-error — .mjs modülü; tipleri scripts/inline-links.d.ts içinde
+import { parseInline } from '../../scripts/inline-links.mjs';
+
+/** Paragraf metni; `[metin](/yol)` işaretlemesi uygulama içi bağlantıya döner (ön renderla aynı ayrıştırıcı). */
+const inline = (text: string) => (parseInline(text) as (string | { text: string; href: string })[]).map((part, i) =>
+  typeof part === 'string' ? part : <Link key={i} to={part.href}>{part.text}</Link>);
 
 
 function ArticlePage({article}:{article:SeoArticle}) {
@@ -32,7 +38,7 @@ function ArticlePage({article}:{article:SeoArticle}) {
         <small>canlı veride, hesaplanmış hâliyle</small></p>}
       {article.sections.map((section)=><section key={section.heading}>
         <h2>{section.heading}</h2>
-        {section.paragraphs.map((paragraph:string,i:number)=><p key={i}>{paragraph}</p>)}
+        {section.paragraphs.map((paragraph:string,i:number)=><p key={i}>{inline(paragraph)}</p>)}
         {section.list && (section.list.ordered
           ? <ol className="article-list">{section.list.items.map(item=><li key={item}>{item}</li>)}</ol>
           : <ul className="article-list">{section.list.items.map(item=><li key={item}>{item}</li>)}</ul>)}

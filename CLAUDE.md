@@ -886,6 +886,23 @@ Search Console'da siteye bağlantı veren alan adı **0**. Kaynak gösterilebile
   "Bugün 14 gün görüş yok" cümleleri "7 ve 14 gün" oldu. **Bu sayılar statik metindir**: model yeniden eğitilince
   `scorecard-snapshot.json` ile birlikte bu rehberler de taranmalı (arama deseni: `%70,1`, `%4,53`, `±%7,3`, `0,14`, `+%17,0`)
 
+### Rehberlerde metin içi bağlantı (2026-12-24)
+
+Ölçüm: 37 rehberin hiçbirinde paragraf içinde bağlantı yoktu; her rehber yalnız listelerden, tam 7 sayfadan bağlantı alıyordu.
+
+- **Biçim:** bölüm paragrafında `[görünen metin](/site-içi-yol)`. Ayrıştırıcı tek kaynak: `scripts/inline-links.mjs`
+  (`parseInline`, `plainInline`, `inlineLinks`); hem `ArticlePage` (react-router `Link`) hem `generate-seo-pages.mjs`
+  (`inlineHtml`) onu kullanır, ön render ile render aynı bağlantıyı taşır. Yalnız `/` ile başlayan yollar bağlantı olur
+- **Yalnız bölüm paragraflarında ayrıştırılır.** Özet, giriş, SSS, liste ve tablo düz basılır; oraya yazılan işaretleme ekranda
+  köşeli parantez olarak çıkar (SSS ayrıca şemaya girer). `content/inlineLinks.test.ts` (10 test) bunu, hedefin var olan bir rota
+  olduğunu, kendine bağlanmamayı, paragraf başına 1 / rehber başına 4 sınırını ve yinelenen hedefi denetler
+- **117 bağlantı**, 30 hedef: 25 rehber, beş dizine açık panelin dördü ve `/karne`. Hedef başına en çok 7; en çok alanlar makas,
+  işçilik, dolar endeksi (7'şer). Hiç metin içi bağlantı almayanlar: `xauusd-nedir`, `canli-ons-altin-fiyati`,
+  `altin-fiyatini-etkileyen-faktorler`, `gram-altin-tahmini`, `altin-mi-dolar-mi`, `altin-alirken-nelere-dikkat`, `/yorum`
+  (metinlerde doğal geçen ifade bulunamadı; zorlama cümle yazılmadı)
+- Stil `.article-page .standalone-body section > p a`: altın renk + altı çizili, renk geçişi yok. Ölçüldü (375 px): kontrast
+  aydınlık 5,34, koyu 8,62; taşma 0; hidrasyondan sonra ham işaretleme yok; tıklama uygulama içi gezinme yapıyor
+
 ## Sekmeli çalışma alanı ("terminal" yerleşimi, 2026-09-05; 14 Eylül'de koddan yeniden indekslendi)
 
 `DashboardPage` (137 satır) beş sekmeli bir çalışma alanı: **01 Genel bakış** (tahmin kartları +
@@ -1243,7 +1260,7 @@ Ayrıntı: `backend/commentary-service/README.md`.
 ## Test
 
 ```
-frontend: 29 dosya, 205 test (vitest: domain + lib + app/routes + services + content + features)
+frontend: 32 dosya, 227 test (24 Aralık) (vitest: domain + lib + app/routes + services + content + features)
 backend : model-service 106 · market-service 58 · api-gateway 5 · commentary-service 60 (pytest)
 tsc --noEmit temiz; build: giriş 301 KB ham / 96 KB gzip, panel parçası 179 / 56, CSS 138 / 24 (14 Eylül)
 ```

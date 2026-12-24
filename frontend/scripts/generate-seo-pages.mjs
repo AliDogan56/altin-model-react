@@ -2,6 +2,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { siteRoutes } from './site-routes.mjs';
+import { parseInline } from './inline-links.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const siteUrl = 'https://onsaltinanaliz.com';
@@ -129,8 +130,11 @@ const panelCta = article => {
    basılmıyordu: ön render edilen tablo hem stilsiz kalıyor hem de
    `.article-table-wrap`'in `overflow-x:auto` koruması olmadığı için geniş
    tablolarda mobilde sayfayı yatay kaydırıyordu. */
+const inlineHtml = text => parseInline(text).map(part => typeof part === 'string'
+  ? escapeHtml(part) : `<a href="${escapeHtml(part.href)}">${escapeHtml(part.text)}</a>`).join('');
+
 const sectionHtml = section => `<section><h2>${escapeHtml(section.heading)}</h2>${
-  section.paragraphs.map(p => `<p>${escapeHtml(p)}</p>`).join('')}${
+  section.paragraphs.map(p => `<p>${inlineHtml(p)}</p>`).join('')}${
   section.list ? `<${section.list.ordered ? 'ol' : 'ul'} class="article-list">${section.list.items.map(i => `<li>${escapeHtml(i)}</li>`).join('')}</${section.list.ordered ? 'ol' : 'ul'}>` : ''}${
   section.table ? `<div class="article-table-wrap"><table class="article-table"><caption>${escapeHtml(section.table.caption)}</caption><thead><tr>${
     section.table.columns.map(c => `<th scope="col">${escapeHtml(c)}</th>`).join('')}</tr></thead><tbody>${

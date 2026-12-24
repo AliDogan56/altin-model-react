@@ -102,3 +102,8 @@
 .article-table tbody th { color:var(--text); font-weight:700; }
 .article-table tbody td { color:var(--text-soft); }
 .article-table tbody tr:last-child th, .article-table tbody tr:last-child td { border-bottom:0; }
+
+/* Paragraf içi bağlantı (`[metin](/yol)`). Renk tek başına ayırt edici olmasın diye altı çizili;
+   renk geçişi yok (tema değişiminde bir kare geride kalıyor, bkz. CLAUDE.md). */
+.article-page .standalone-body section > p a { color:var(--gold); font-weight:600; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }
+.article-page .standalone-body section > p a:hover { text-decoration-thickness:2px; }

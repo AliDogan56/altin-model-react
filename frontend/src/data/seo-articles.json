@@ -20,7 +20,7 @@
         "heading": "Alış, satış ve makas",
         "paragraphs": [
           "Canlı ekranlarda tek bir sayı değil iki sayı görürsünüz. Alış, piyasanın sizden almaya razı olduğu fiyattır; satış ise size satmaya razı olduğu fiyat. Satış her zaman alıştan yüksektir.",
-          "Aradaki farka makas denir ve piyasanın likiditesini ölçer. Makas daraldıkça piyasa derin ve işlek, genişledikçe tedirgin ve ince demektir.",
+          "Aradaki farka [makas](/rehber/altin-makasi-nedir) denir ve piyasanın likiditesini ölçer. Makas daraldıkça piyasa derin ve işlek, genişledikçe tedirgin ve ince demektir.",
           "Ons altında makas normal koşullarda çok dardır. Ziynet ürünlerinde ise belirgin biçimde geniştir; çünkü fiziki ürünün saklama, taşıma ve doğrulama maliyeti vardır. Panel her ürün için makası hem lira hem yüzde olarak gösterir."
         ]
       },
@@ -29,7 +29,7 @@
         "paragraphs": [
           "Altın piyasası hafta içi neredeyse kesintisiz açıktır. Pazar akşamı Asya seansıyla başlar, Avrupa ve Amerika seanslarıyla devam eder, cuma akşamı New York kapanışıyla durur.",
           "Bu, hafta içi gece yarısı bile fiyatın hareket ettiği anlamına gelir. Sabah uyandığınızda gördüğünüz fiyat, gece Asya'da olan bitenle şekillenmiş olabilir.",
-          "Hafta sonu ise uluslararası piyasa kapalıdır. Kuyumcuların hafta sonu verdiği fiyat, cuma kapanışına kendi risk primini eklemiş bir tahmindir; pazartesi açılışta piyasa farklı bir yerden başlarsa fark ortaya çıkar."
+          "[Hafta sonu](/rehber/hafta-sonu-altin-fiyati) ise uluslararası piyasa kapalıdır. Kuyumcuların hafta sonu verdiği fiyat, cuma kapanışına kendi risk primini eklemiş bir tahmindir; pazartesi açılışta piyasa farklı bir yerden başlarsa fark ortaya çıkar."
         ],
         "table": {
           "caption": "Altın piyasası seansları (Türkiye saati, yaklaşık)",
@@ -74,7 +74,7 @@
         "heading": "Canlı fiyatı doğru okuma",
         "paragraphs": [
           "Canlı fiyatın en yanıltıcı yanı, saniyelik hareketlerin önemli görünmesidir. Beş dolarlık bir sıçrama ekranda dramatik durur ama yüzde 0,14'lük bir harekettir; günlük gürültü aralığının içindedir.",
-          "Anlamlı bir okuma için hareketi bir referansa oturtmak gerekir: günün açılışına göre nerede, haftanın aralığında nerede, pivot seviyelerine göre nerede.",
+          "Anlamlı bir okuma için hareketi bir referansa oturtmak gerekir: günün açılışına göre nerede, haftanın aralığında nerede, [pivot seviyelerine](/panel/altin-pivot-seviyeleri) göre nerede.",
           "Panel bu referansları canlı fiyatın yanında tutar. Gün içi aralık, dönem pivotları ve modelin vade beklentisi aynı ekranda durur; böylece anlık bir sayı yerine konumu okursunuz."
         ]
       },
@@ -83,7 +83,7 @@
         "paragraphs": [
           "Ons fiyatı dolar cinsindendir; Türkiye'deki karşılığını görmek için dolar kuruna ihtiyaç vardır. Gram saf altın = ons × kur ÷ 31,1035.",
           "Bu, canlı ons ekranını izlerken ikinci bir canlı veriyi de izlemeniz gerektiği anlamına gelir. Ons yükselirken kur gerilerse gram altın artmayabilir.",
-          "Panelde canlı ons, dolar/TL kuru ve bunlardan türeyen gram fiyatı aynı anda güncellenir. Ziynet ürünlerinin fiyatı da aynı zincirden hesaplanır ve piyasadaki satış fiyatıyla karşılaştırılır."
+          "Panelde canlı ons, [dolar/TL kuru](/rehber/gram-altin-ons-mu-kur-mu) ve bunlardan türeyen gram fiyatı aynı anda güncellenir. Ziynet ürünlerinin fiyatı da aynı zincirden hesaplanır ve piyasadaki satış fiyatıyla karşılaştırılır."
         ]
       },
       {
@@ -217,7 +217,7 @@
         "paragraphs": [
           "Kalan binde 84 (22 ayarda) genellikle bakır ve gümüştür. Bakır oranı arttıkça altın kızıla, gümüş oranı arttıkça sarıya kaçar; beyaz altın için paladyum ya da nikel kullanılır.",
           "Bu metallerin piyasa değeri altının yanında ihmal edilebilir. Bir ürünün değerini hesaplarken alaşımın değerini saymamak, pratikte doğru bir yaklaşımdır.",
-          "Alaşımın işlevi tamamen mekaniktir: sertlik, aşınma direnci ve renk. Bir bileziğin yıllarca formunu korumasının nedeni içindeki bakırdır."
+          "Alaşımın işlevi tamamen mekaniktir: sertlik, aşınma direnci ve renk. Bir [bileziğin](/rehber/22-ayar-bilezik-hesaplama) yıllarca formunu korumasının nedeni içindeki bakırdır."
         ]
       },
       {
@@ -241,8 +241,8 @@
         "heading": "Milyem fiyat hesabına nasıl girer",
         "paragraphs": [
           "Bir ürünün ham altın değeri iki adımda bulunur. Önce bir gram saf altının lira fiyatı hesaplanır: ons × dolar kuru ÷ 31,1035.",
-          "Sonra bu sayı ürünün saf altın gramıyla çarpılır. Saf altın gramı ise toplam ağırlık × milyem katsayısıdır. Çeyrek altın için 1,75 × 0,916 = 1,603 gram.",
-          "Ons 3.600 dolar ve kur 51,00 lira iken gram saf altın 5.903 lira eder; çeyreğin ham değeri 5.903 × 1,603 = 9.463 lira olur. Kuyumcu fiyatı bunun üzerinde olacaktır ve aradaki fark işçilik ile satıcı payıdır."
+          "Sonra bu sayı ürünün saf altın gramıyla çarpılır. Saf altın gramı ise toplam ağırlık × milyem katsayısıdır. [Çeyrek altın](/rehber/ceyrek-altin-kac-gram) için 1,75 × 0,916 = 1,603 gram.",
+          "Ons 3.600 dolar ve kur 51,00 lira iken gram saf altın 5.903 lira eder; çeyreğin ham değeri 5.903 × 1,603 = 9.463 lira olur. Kuyumcu fiyatı bunun üzerinde olacaktır ve aradaki fark [işçilik](/rehber/altin-iscilik-payi) ile satıcı payıdır."
         ]
       },
       {
@@ -250,7 +250,7 @@
         "paragraphs": [
           "\"22 ayar altın 24 ayardan daha mı kalitesiz?\" sorusu yanlış kurulmuş bir sorudur. 22 ayar daha az altın içerir ama takı olarak daha kullanışlıdır; kalite değil amaç farkıdır.",
           "\"Gram altın\" ile \"22 ayar gram\" farklı ürünlerdir. Birincisi 995 milyem yatırım altını, ikincisi 916 milyem takı altınıdır ve gram başına yüzde 8 daha az saf altın içerir. Fiyatlarını doğrudan karşılaştırmak hatalıdır.",
-          "Eski takıları bozdururken kuyumcu ayar testi yapar ve genellikle beyan edilenden düşük bir ayar çıkabilir. Bu, damgasız veya yurt dışı kaynaklı ürünlerde daha sık görülür."
+          "Eski takıları [bozdururken](/rehber/ziynet-bozdurma-kaybi) kuyumcu ayar testi yapar ve genellikle beyan edilenden düşük bir ayar çıkabilir. Bu, damgasız veya yurt dışı kaynaklı ürünlerde daha sık görülür."
         ]
       },
       {
@@ -339,7 +339,7 @@
         "paragraphs": [
           "Altın fiyatının bölündüğü sayı 31,1035'tir çünkü değerli metaller **troy ons** ile tartılır. Günlük hayatta karşılaştığınız ons ise avoirdupois onsudur ve 28,3495 gramdır; gıda ambalajında ya da posta ağırlığında kullanılan birim odur.",
           "Aradaki fark yüzde 9,7. Küçük görünür ama büyük tutarlarda ciddi sapma yaratır: on onsluk bir hesapta yanlış birimi kullanmak yaklaşık 28 gramlık bir hataya karşılık gelir.",
-          "Kurumsal tarafta işlem gören standart külçe, Londra teslim standardına göre yaklaşık 400 troy ons, yani 12,44 kilogramdır. Perakende yatırımcının ulaşabildiği külçeler 1 gramdan 1 kilograma kadar değişir ve külçe büyüdükçe gram başına işçilik payı düşer."
+          "Kurumsal tarafta işlem gören standart külçe, Londra teslim standardına göre yaklaşık 400 troy ons, yani 12,44 kilogramdır. Perakende yatırımcının ulaşabildiği külçeler 1 gramdan 1 kilograma kadar değişir ve külçe büyüdükçe gram başına [işçilik payı](/rehber/altin-iscilik-payi) düşer."
         ],
         "table": {
           "caption": "Ons, gram ve kilogram karşılıkları",
@@ -376,7 +376,7 @@
         "heading": "Adım adım örnek",
         "paragraphs": [
           "Ons 3.600 dolar, dolar/TL 51,00 olsun. İlk adımda bir onsun lira karşılığını buluruz: 3.600 × 51,00 = 183.600 lira.",
-          "İkinci adımda bunu 31,1035'e böleriz: 183.600 ÷ 31,1035 = 5.903 lira. Bu, bir gram has altının teorik değeridir.",
+          "İkinci adımda bunu 31,1035'e böleriz: 183.600 ÷ 31,1035 = 5.903 lira. Bu, bir gram [has altının](/rehber/has-altin-milyem-nedir) teorik değeridir.",
           "22 ayar için 0,916 ile çarparız: 5.903 × 0,916 = 5.407 lira. Çeyrek altın için ise 1,603 ile çarparız: 5.903 × 1,603 = 9.463 lira."
         ]
       },
@@ -459,8 +459,8 @@
       {
         "heading": "Hesabınızla vitrin fiyatı neden tutmuyor",
         "paragraphs": [
-          "Bulduğunuz sayı ham altın değeridir, satış fiyatı değil. Aradaki fark üç kalemden oluşur: alış-satış makası, işçilik ve basım maliyeti, kuyumcu kâr marjı.",
-          "Ölçtüğümüz kadarıyla bu toplam pay gram altında yüzde 0,1 civarında kalırken ziynet ürünlerinde yüzde 1 ile 2 arasına çıkar. Küçük birimlerde birim başına düşen basım maliyeti arttığı için çeyreğin primi tam altınınkinden yüksektir.",
+          "Bulduğunuz sayı ham altın değeridir, satış fiyatı değil. Aradaki fark üç kalemden oluşur: [alış-satış makası](/rehber/altin-makasi-nedir), işçilik ve basım maliyeti, kuyumcu kâr marjı.",
+          "Ölçtüğümüz kadarıyla bu toplam pay gram altında yüzde 0,1 civarında kalırken ziynet ürünlerinde yüzde 1 ile 2 arasına çıkar. Küçük birimlerde birim başına düşen basım maliyeti arttığı için çeyreğin primi [tam altınınkinden](/rehber/ata-yarim-tam-altin-farki) yüksektir.",
           "Doğru kullanım şudur: hesabınızı kuyumcu fiyatının doğruluğunu yargılamak için değil, farklı kuyumcuların ne kadar prim aldığını karşılaştırmak için kullanın."
         ]
       },
@@ -531,7 +531,7 @@
         "heading": "Sembol neyi anlatıyor",
         "paragraphs": [
           "XAU, altının uluslararası para birimi kodudur. Baştaki X, ISO standardında ulusal bir para birimi olmayan varlıkları işaretler; AU ise altının periyodik tablodaki simgesi olan aurum'dan gelir.",
-          "USD ise Amerikan dolarıdır. XAUUSD çifti, tıpkı EURUSD gibi okunur: birinci birimin ikincisi cinsinden fiyatı. Yani bir troy ons altının dolar karşılığı.",
+          "USD ise Amerikan dolarıdır. XAUUSD çifti, tıpkı EURUSD gibi okunur: birinci birimin ikincisi cinsinden fiyatı. Yani bir [troy ons](/rehber/ons-gram-altin-hesaplama) altının dolar karşılığı.",
           "Aynı mantıkla XAGUSD gümüşü, XPTUSD platini anlatır. XAUEUR ise altının euro cinsinden fiyatıdır; aynı altın, farklı fiyatlama birimi."
         ]
       },
@@ -547,7 +547,7 @@
         "heading": "Kotasyonu okumak: alış, satış, makas",
         "paragraphs": [
           "Platformlarda tek sayı değil iki sayı görürsünüz. Alış piyasanın sizden almaya razı olduğu, satış ise size satmaya razı olduğu fiyattır; satış her zaman yüksektir.",
-          "Aradaki farka makas denir ve XAUUSD'de normal koşullarda çok dardır. Makasın genişlemesi likiditenin azaldığını gösterir: hafta sonu geçişleri, önemli veri açıklamaları ve tatil dönemleri tipik örneklerdir.",
+          "Aradaki farka makas denir ve XAUUSD'de normal koşullarda çok dardır. Makasın genişlemesi likiditenin azaldığını gösterir: [hafta sonu](/rehber/hafta-sonu-altin-fiyati) geçişleri, önemli veri açıklamaları ve tatil dönemleri tipik örneklerdir.",
           "Bir fiyatı başka bir kaynakla karşılaştırırken aynı yönü karşılaştırdığınızdan emin olun. Bir yerde alış, başka yerde satış fiyatına bakmak gerçekte olmayan bir fark yaratır."
         ]
       },
@@ -555,7 +555,7 @@
         "heading": "İşlem saatleri",
         "paragraphs": [
           "XAUUSD hafta içi neredeyse kesintisiz işlem görür. Pazar akşamı Asya seansıyla başlar, cuma akşamı New York kapanışıyla durur.",
-          "Gün içinde likidite ve oynaklık eşit dağılmaz. Londra seansı en derin likiditeyi, New York seansı ise en yüksek oynaklığı taşır; ABD enflasyon ve istihdam verileri ile Fed açıklamaları o saatlerde çıkar.",
+          "Gün içinde likidite ve oynaklık eşit dağılmaz. Londra seansı en derin likiditeyi, New York seansı ise en yüksek oynaklığı taşır; ABD enflasyon ve istihdam verileri ile [Fed](/rehber/enflasyon-fed-altin) açıklamaları o saatlerde çıkar.",
           "Hafta sonu piyasa kapalıdır. Bu süre boyunca gördüğünüz sayı cuma kapanışının donmuş hâlidir; pazar akşamı açılışta fiyat farklı bir yerden başlayabilir ve buna açılış boşluğu denir."
         ],
         "table": {
@@ -606,7 +606,7 @@
         "heading": "Fiyatı doğru okumak",
         "paragraphs": [
           "XAUUSD'de bir dolarlık hareket, 3.600 seviyesinde yüzde 0,03'lük bir değişimdir. Ekranda dramatik görünen sıçramaların çoğu günlük gürültü aralığının içindedir.",
-          "Anlamlı okuma için hareketi bir referansa oturtmak gerekir: günün açılışına göre nerede, haftanın aralığında nerede, pivot seviyelerine göre nerede.",
+          "Anlamlı okuma için hareketi bir referansa oturtmak gerekir: günün açılışına göre nerede, haftanın aralığında nerede, [pivot seviyelerine](/panel/altin-pivot-seviyeleri) göre nerede.",
           "Panelde XAUUSD canlı olarak izlenir ve yanında gün içi aralık, dönem pivotları ve modelin vade beklentisi durur. Böylece anlık bir sayı yerine fiyatın konumunu okursunuz."
         ]
       },
@@ -676,7 +676,7 @@
       {
         "heading": "Üç ürünün ölçüleri",
         "paragraphs": [
-          "Cumhuriyet altınları çeyrek üzerinden ölçeklenir: yarım çeyreğin iki katı, tam dört katıdır. Hepsi 916 milyem, yani 22 ayardır.",
+          "Cumhuriyet altınları çeyrek üzerinden ölçeklenir: yarım çeyreğin iki katı, tam dört katıdır. Hepsi 916 [milyem](/rehber/has-altin-milyem-nedir), yani 22 ayardır.",
           "Ata altını ise farklı bir standarda dayanır. Adını Atatürk portresinden alır ve tam altından biraz daha ağırdır: 7,216 gram. Bu fark tarihsel sikke standardından gelir, bir hata ya da tercih değildir.",
           "Fiyatı belirleyen şey ağırlık değil, içindeki saf altındır. Aşağıdaki tabloda her iki sayı da yer alıyor."
         ],
@@ -734,7 +734,7 @@
         "paragraphs": [
           "Fiyat farkının büyük kısmı saf altın miktarından gelir ve hesaplanabilir. Gram saf altın fiyatını yukarıdaki çarpanlarla çarparak her ürünün ham değerini bulabilirsiniz.",
           "Geri kalan fark işçilik, basım maliyeti ve satıcı marjıdır. Bu pay birim küçüldükçe artar: bir sikkeyi basmanın maliyeti ağırlığıyla orantılı olarak azalmaz.",
-          "Ölçtüğümüz kadarıyla ziynet ürünlerinde bu pay yüzde 1 ile 2 arasındadır ve çeyrekte tam altından belirgin biçimde yüksektir. Yani aynı miktarda altını çeyrek olarak almak, tam altın olarak almaktan pahalıya gelir."
+          "Ölçtüğümüz kadarıyla ziynet ürünlerinde bu pay yüzde 1 ile 2 arasındadır ve [çeyrekte](/rehber/ceyrek-altin-kac-gram) tam altından belirgin biçimde yüksektir. Yani aynı miktarda altını çeyrek olarak almak, tam altın olarak almaktan pahalıya gelir."
         ]
       },
       {
@@ -749,7 +749,7 @@
         "heading": "Hangisi hangi durumda uygun",
         "paragraphs": [
           "Saf altın gramı başına maliyeti en düşük olan tam veya Ata altındır; birim büyüdükçe prim düşer.",
-          "Buna karşılık çeyrek altının bölünebilirlik avantajı vardır. Küçük tutarlarda satış yapabilir, ihtiyaç kadarını bozdurabilirsiniz. Bir tam altını bozdurduğunuzda tamamını nakde çevirmiş olursunuz.",
+          "Buna karşılık çeyrek altının bölünebilirlik avantajı vardır. Küçük tutarlarda satış yapabilir, ihtiyaç kadarını [bozdurabilirsiniz](/rehber/ziynet-bozdurma-kaybi). Bir tam altını bozdurduğunuzda tamamını nakde çevirmiş olursunuz.",
           "Hediye geleneği de bir faktördür: düğün ve doğumda dolaşan birim ağırlıklı olarak çeyrektir ve alıcı bulmak en kolay üründür."
         ],
         "list": {
@@ -767,7 +767,7 @@
         "paragraphs": [
           "Her üründe 916 damgası aranmalıdır. Sikkelerde damga genellikle kenar yazısında yer alır.",
           "Ambalajlı ürünlerde ambalajın açılmamış olması, satarken değerini korumasına yardımcı olur. Faturayı almak hem ayarı hem ağırlığı belgeler.",
-          "En önemlisi, satıcının aynı ürünü o an kaça geri alacağını sormaktır. Bu fark makastır ve alım anında üstlendiğiniz görünmez maliyettir; ürünler arasında ancak yüzde cinsinden karşılaştırılabilir."
+          "En önemlisi, satıcının aynı ürünü o an kaça geri alacağını sormaktır. Bu fark [makastır](/rehber/altin-makasi-nedir) ve alım anında üstlendiğiniz görünmez maliyettir; ürünler arasında ancak yüzde cinsinden karşılaştırılabilir."
         ]
       },
       {
@@ -837,14 +837,14 @@
         "heading": "Çeyrek altın kaç gram: iki sayı, iki anlam",
         "paragraphs": [
           "Cumhuriyet çeyrek altını 1,75 gram ağırlığındadır. Bu, sikkeyi teraziye koyduğunuzda okuyacağınız değerdir ve alaşımın tamamını içerir.",
-          "Ancak sikke saf altından yapılmaz. Saf altın çok yumuşaktır; günlük kullanımda çizilir, deforme olur. Bu yüzden 916 milyem, yani binde 916 saflıkta üretilir. Kalan binde 84, dayanıklılık için eklenen bakır ve gümüş gibi metallerdir.",
+          "Ancak sikke saf altından yapılmaz. Saf altın çok yumuşaktır; günlük kullanımda çizilir, deforme olur. Bu yüzden 916 [milyem](/rehber/has-altin-milyem-nedir), yani binde 916 saflıkta üretilir. Kalan binde 84, dayanıklılık için eklenen bakır ve gümüş gibi metallerdir.",
           "İçindeki saf altını bulmak için ağırlığı saflıkla çarpmak yeterlidir: 1,75 × 0,916 = 1,603 gram. Çeyrek altının parasal değerini belirleyen sayı budur. Kalan 0,147 gramlık alaşımın piyasa değeri, altının yanında ihmal edilebilir düzeydedir."
         ]
       },
       {
         "heading": "Ziynet altınlarının gram ve saf altın karşılıkları",
         "paragraphs": [
-          "Tüm ziynet altınları aynı mantıkla ölçeklenir. Yarım altın çeyreğin iki katı, tam altın dört katıdır; hepsi 916 milyem ayarındadır. Ata altını ise sikke standardı gereği tam altından biraz daha ağırdır.",
+          "Tüm ziynet altınları aynı mantıkla ölçeklenir. [Yarım altın](/rehber/ata-yarim-tam-altin-farki) çeyreğin iki katı, tam altın dört katıdır; hepsi 916 milyem ayarındadır. Ata altını ise sikke standardı gereği tam altından biraz daha ağırdır.",
           "Aşağıdaki tablo, her ürünün terazi ağırlığını ve içindeki saf altını bir arada gösterir. Bir ürünün ne kadar etmesi gerektiğini hesaplarken kullanmanız gereken sütun sağdaki sütundur."
         ],
         "table": {
@@ -907,8 +907,8 @@
         "heading": "Çeyrek altın fiyatı nasıl hesaplanır",
         "paragraphs": [
           "Çeyrek altının teorik değeri üç adımda bulunur. Önce ons altının dolar fiyatını Türk lirasına çevirir, sonra grama indirger, sonra ürünün saf altın miktarıyla çarparsınız.",
-          "Gram saf altın fiyatı = ons fiyatı × dolar kuru ÷ 31,1035. Buradaki 31,1035 bir troy onsun gram karşılığıdır. Çıkan sayıyı 1,603 ile çarptığınızda çeyreğin ham altın değerini bulursunuz.",
-          "Örnek: ons 3.600 dolar ve kur 51,00 lira ise gram saf altın 5.903 lira eder. Çeyreğin ham değeri 5.903 × 1,603 = 9.463 lira olur. Kuyumcuda göreceğiniz satış fiyatı bunun üzerinde olacaktır; aradaki fark işçilik ve satıcı payıdır."
+          "Gram saf altın fiyatı = ons fiyatı × dolar kuru ÷ 31,1035. Buradaki 31,1035 bir [troy onsun](/rehber/ons-gram-altin-hesaplama) gram karşılığıdır. Çıkan sayıyı 1,603 ile çarptığınızda çeyreğin ham altın değerini bulursunuz.",
+          "Örnek: ons 3.600 dolar ve kur 51,00 lira ise gram saf altın 5.903 lira eder. Çeyreğin ham değeri 5.903 × 1,603 = 9.463 lira olur. Kuyumcuda göreceğiniz satış fiyatı bunun üzerinde olacaktır; aradaki fark [işçilik](/rehber/altin-iscilik-payi) ve satıcı payıdır."
         ],
         "list": {
           "ordered": true,
@@ -996,14 +996,14 @@
     "keyword": "gram altın mı ons altın mı takip edilmeli",
     "title": "Gram Altın mı Ons Altın mı Takip Edilmeli?",
     "seoTitle": "Gram Altın mı Ons Altın mı",
-    "updated": "2026-08-22",
+    "updated": "2026-12-24",
     "summary": "Ons uluslararası talebi, gram ise kur dahil TL sonucunu gösterir. Hangi kararda hangisine bakılır, ikisini karıştırmak neden hataya yol açar?",
     "intro": "Altını takip etmeye başlayan herkes iki grafikle karşılaşır ve ikisi sık sık farklı şeyler söyler. Ons grafiği yükselirken gram grafiği yatay kalabilir; hatta ters yöne gidebilirler. Bu bir veri hatası değil, iki serinin farklı şeyleri ölçmesinden kaynaklanır. Bu yazıda hangi kararda hangisine bakılacağını ve ikisini karıştırmanın hangi yanlış sonuçlara götürdüğünü anlatıyoruz.",
     "sections": [
       {
         "heading": "İki seri neyi ölçüyor",
         "paragraphs": [
-          "Ons altın, uluslararası piyasada bir troy ons altının dolar fiyatıdır. Altının kendi değerini, dünya genelindeki arz ve talebi yansıtır.",
+          "Ons altın, uluslararası piyasada bir [troy ons](/rehber/ons-gram-altin-hesaplama) altının dolar fiyatıdır. Altının kendi değerini, dünya genelindeki arz ve talebi yansıtır.",
           "Gram altın ise bunun Türk lirasına çevrilmiş hâlidir: ons × dolar/TL ÷ 31,1035. İçinde iki bağımsız değişken vardır.",
           "Yani gram altın bağımsız bir fiyat değildir. Türkiye'de belirlenen bir sayı değil, ons fiyatının kur üzerinden çevrilmesiyle oluşan bir türevdir."
         ]
@@ -1068,8 +1068,8 @@
       {
         "heading": "Model neden ons üzerinden çalışıyor",
         "paragraphs": [
-          "Tahmin modeli yalnızca XAU/USD günlük serisi üzerinde eğitilir. Sebebi basit: modele öğretmek istediğimiz şey altının makro göstergelerle ilişkisidir.",
-          "Gram altın üzerinde eğitilseydi model iki farklı problemi aynı anda çözmeye çalışırdı: altının davranışı ve dolar/TL kurunun davranışı. İkincisi tamamen farklı dinamiklere bağlıdır ve altın göstergeleriyle açıklanmaz.",
+          "[Tahmin modeli](/rehber/yapay-zeka-altin-tahmini) yalnızca XAU/USD günlük serisi üzerinde eğitilir. Sebebi basit: modele öğretmek istediğimiz şey altının makro göstergelerle ilişkisidir.",
+          "Gram altın üzerinde eğitilseydi model iki farklı problemi aynı anda çözmeye çalışırdı: altının davranışı ve [dolar/TL kurunun](/rehber/gram-altin-ons-mu-kur-mu) davranışı. İkincisi tamamen farklı dinamiklere bağlıdır ve altın göstergeleriyle açıklanmaz.",
           "Bu yüzden panelde tahmin ons cinsinden üretilir. TL karşılığını görmek isteyenler için ayrı bir bölüm, tahmini güncel kurla çevirir ve kurun kendisinin de değişebileceğini açıkça belirtir."
         ]
       },
@@ -1157,14 +1157,14 @@
     "keyword": "altın fiyatını etkileyen faktörler",
     "title": "Altın Fiyatını Etkileyen Temel Faktörler",
     "seoTitle": "Altın Fiyatını Etkileyen Faktörler",
-    "updated": "2026-08-22",
+    "updated": "2026-12-24",
     "summary": "Altın fiyatını gerçekten ne belirliyor? Reel faiz, dolar endeksi, enflasyon beklentisi, merkez bankası alımları ve risk iştahı tek tek açıklanıyor.",
     "intro": "Altın fiyatı için her gün onlarca gerekçe okursunuz: jeopolitik gerilim, enflasyon, faiz, dolar, merkez bankaları. Hepsi bir ölçüde doğrudur ama etkileri eşit değildir ve aynı hızda çalışmazlar. Bu yazıda altını gerçekten hareket ettiren faktörleri, hangi mekanizmayla çalıştıklarını ve hangi vadede etki ettiklerini sırayla ele alıyoruz. Modelimizin kullandığı 19 göstergenin çoğu bu yazıda anlatılan zincirlerden birine bağlıdır.",
     "sections": [
       {
         "heading": "Reel faiz: en güçlü tek belirleyici",
         "paragraphs": [
-          "Altın faiz ödemez, temettü dağıtmaz. Elinizde tutmanın maliyeti, o parayı faiz getiren bir varlıkta değerlendirmekten vazgeçmenizdir. Bu maliyeti belirleyen şey nominal faiz değil, enflasyondan arındırılmış reel faizdir.",
+          "Altın faiz ödemez, temettü dağıtmaz. Elinizde tutmanın maliyeti, o parayı faiz getiren bir varlıkta değerlendirmekten vazgeçmenizdir. Bu maliyeti belirleyen şey nominal faiz değil, enflasyondan arındırılmış [reel faizdir](/rehber/reel-faiz-altin-iliskisi).",
           "Reel faiz yükseldiğinde tahvil tutmak cazipleşir, altının fırsat maliyeti artar ve fiyat baskılanır. Reel faiz düştüğünde, hele eksiye geçtiğinde, faiz getiren varlıklar alım gücü kaybettirir ve altın göreli olarak çekici hâle gelir.",
           "Bu ilişki uzun vadeli veride en tutarlı olanıdır. ABD'nin 10 yıllık enflasyona endeksli tahvil getirisi (TIPS) piyasada reel faizin en yaygın göstergesidir ve modelin girdileri arasında yer alır."
         ]
@@ -1173,7 +1173,7 @@
         "heading": "Dolar endeksi: fiyatlama birimi etkisi",
         "paragraphs": [
           "Altın dünya genelinde dolarla fiyatlanır. Dolar diğer para birimleri karşısında güçlendiğinde, dolar dışındaki alıcılar için altın kendi paralarıyla pahalanır; talep kısılır ve ons fiyatı baskılanır.",
-          "Bu bir korelasyondan çok bir muhasebe ilişkisidir; bu yüzden görece hızlı çalışır. Dolar endeksindeki sert bir hareket aynı gün içinde ons fiyatına yansır.",
+          "Bu bir korelasyondan çok bir muhasebe ilişkisidir; bu yüzden görece hızlı çalışır. [Dolar endeksindeki](/rehber/dolar-endeksi-altin) sert bir hareket aynı gün içinde ons fiyatına yansır.",
           "Türkiye'deki yatırımcı için burada bir incelik var: doların güçlenmesi ons altını düşürürken, dolar/TL kurunu yükselterek gram altını yukarı çekebilir. Bu yüzden ons düşerken gram altının artması bir çelişki değil, iki etkinin toplamıdır."
         ]
       },
@@ -1188,7 +1188,7 @@
       {
         "heading": "Merkez bankası alımları",
         "paragraphs": [
-          "Son yıllarda altın talebinin en istikrarlı bileşeni merkez bankalarıdır. Rezerv çeşitlendirmesi ve dolara bağımlılığı azaltma amacıyla yapılan bu alımlar fiyata bir taban etkisi yapar.",
+          "Son yıllarda altın talebinin en istikrarlı bileşeni [merkez bankalarıdır](/rehber/merkez-bankalari-altin-alimi). Rezerv çeşitlendirmesi ve dolara bağımlılığı azaltma amacıyla yapılan bu alımlar fiyata bir taban etkisi yapar.",
           "Bu talep fiyata duyarsızdır; merkez bankaları altın pahalandı diye alımı kesmez, stratejik bir kararla uzun vadede pozisyon kurar. Bu yüzden düşüşlerde piyasadan gelen satışı emen bir alıcı olarak davranır.",
           "Etkisi yavaş ve kümülatiftir. Günlük fiyat hareketini açıklamaz ama uzun vadeli seviyeyi yukarı taşır. Veriler üç aylık raporlarla geldiği için model bu faktörü doğrudan değil, fiyat serisinin kendisi üzerinden dolaylı olarak görür."
         ]
@@ -1204,7 +1204,7 @@
       {
         "heading": "Fiyatın kendi davranışı: momentum ve oynaklık",
         "paragraphs": [
-          "Makro tabloya ek olarak fiyatın kendi geçmişi de bilgi taşır. Kısa vadede altın momentum gösterir: son haftalarda yükselen fiyatın kısa vadede yükselmeye devam etme eğilimi ölçülebilir düzeydedir.",
+          "Makro tabloya ek olarak fiyatın kendi geçmişi de bilgi taşır. Kısa vadede altın [momentum](/panel/altin-momentum-gucu) gösterir: son haftalarda yükselen fiyatın kısa vadede yükselmeye devam etme eğilimi ölçülebilir düzeydedir.",
           "Oynaklık ise ayrı bir bilgi verir. Sakin dönemlerde fiyat hareketleri dar bir aralıkta kalır; oynaklık sıçradığında hem yukarı hem aşağı hareketlerin genliği büyür. Bu, tahminin belirsizlik bandını doğrudan etkiler.",
           "Modelin teknik girdileri bu iki boyutu ölçer: 1, 5 ve 20 günlük getiriler momentumu; ATR, 20 günlük oynaklık ve 60 günlük zirveden düşüş ise piyasanın gerginliğini ve fiyatın kendi zirvesine göre konumunu."
         ],
@@ -1333,7 +1333,7 @@
         "paragraphs": [
           "Altının koruma işlevi en belirgin biçimde karşı taraf riskinin sorgulandığı anlarda ortaya çıkar. Bankacılık krizleri, para birimine güven kaybı ve sistemik borç endişeleri tipik örneklerdir.",
           "Jeopolitik gerilim de talebi artırır, ancak bu etki kısa ömürlüdür. Gerilim yatıştığında yükselişin büyük kısmı geri verilir.",
-          "Uzun vadeli enflasyon dönemlerinde de altın alım gücünü koruma eğilimi gösterir. Ancak burada bir incelik var: koruma otomatik değildir ve reel faize bağlıdır."
+          "Uzun vadeli enflasyon dönemlerinde de altın alım gücünü koruma eğilimi gösterir. Ancak burada bir incelik var: koruma otomatik değildir ve [reel faize](/rehber/reel-faiz-altin-iliskisi) bağlıdır."
         ]
       },
       {
@@ -1396,8 +1396,8 @@
         "heading": "Korumanın bedeli",
         "paragraphs": [
           "Altın faiz ödemez, temettü dağıtmaz. Elde tutmanın taşıma maliyeti, o parayı faiz getiren bir varlıkta değerlendirmekten vazgeçmektir.",
-          "Fiziki altında buna saklama ve sigorta maliyeti eklenir. Ayrıca giriş-çıkış maliyeti vardır: ölçtüğümüz kadarıyla ziynet ürünlerinde makas ve işçilik payı yüzde 1–2 aralığındadır.",
-          "Bir de oynaklık bedeli var. Modelin 30 günlük belirsizlik bandı yaklaşık artı eksi yüzde 7,3'tür; \"güvenli\" sıfatı fiyat istikrarı anlamına gelmez."
+          "Fiziki altında buna saklama ve sigorta maliyeti eklenir. Ayrıca giriş-çıkış maliyeti vardır: ölçtüğümüz kadarıyla ziynet ürünlerinde [makas](/rehber/altin-makasi-nedir) ve işçilik payı yüzde 1–2 aralığındadır.",
+          "Bir de oynaklık bedeli var. Modelin 30 günlük [belirsizlik bandı](/rehber/altin-atr-oynaklik) yaklaşık artı eksi yüzde 7,3'tür; \"güvenli\" sıfatı fiyat istikrarı anlamına gelmez."
         ]
       },
       {
@@ -1475,7 +1475,7 @@
         "heading": "Dolar endeksi nedir",
         "paragraphs": [
           "Dolar endeksi (kısaca DXY), Amerikan dolarının bir grup büyük para birimi karşısındaki değerini tek sayıya indirger. En yaygın versiyonlarında euro en büyük ağırlığı taşır; onu yen, sterlin ve diğerleri izler.",
-          "Endeksin yükselmesi doların bu sepet karşısında güçlendiğini, düşmesi zayıfladığını gösterir. Türkiye'deki dolar/TL kuru bu sepette yer almaz.",
+          "Endeksin yükselmesi doların bu sepet karşısında güçlendiğini, düşmesi zayıfladığını gösterir. Türkiye'deki [dolar/TL kuru](/rehber/gram-altin-ons-mu-kur-mu) bu sepette yer almaz.",
           "Bu ayrım kritiktir: doların dünya genelinde güçlenmesi ile dolar/TL kurunun yükselmesi farklı olaylardır ve birbirinden bağımsız gerçekleşebilir."
         ]
       },
@@ -1491,8 +1491,8 @@
         "heading": "İlişkinin gücü ve istisnaları",
         "paragraphs": [
           "Ters ilişki güçlüdür ama mutlak değildir. Her ikisinin de aynı yönde hareket ettiği dönemler vardır ve bunların çoğunun ortak bir açıklaması bulunur.",
-          "En tipik istisna sistemik kriz dönemleridir. Piyasa aynı anda hem dolara hem altına kaçar; ikisi de güvenli liman olarak talep görür ve birlikte yükselir.",
-          "İkinci istisna, hareketin kaynağının doların kendisi olmadığı durumlardır. Reel faizdeki sert bir değişim ya da güçlü merkez bankası alımı, dolar hareketinin etkisini bastırabilir."
+          "En tipik istisna sistemik kriz dönemleridir. Piyasa aynı anda hem dolara hem altına kaçar; ikisi de [güvenli liman](/rehber/altin-guvenli-liman) olarak talep görür ve birlikte yükselir.",
+          "İkinci istisna, hareketin kaynağının doların kendisi olmadığı durumlardır. [Reel faizdeki](/rehber/reel-faiz-altin-iliskisi) sert bir değişim ya da güçlü merkez bankası alımı, dolar hareketinin etkisini bastırabilir."
         ],
         "table": {
           "caption": "Dolar endeksi ve altın: tipik durumlar",
@@ -1628,7 +1628,7 @@
     "keyword": "fed faiz kararı altını nasıl etkiler",
     "title": "FED Faiz Kararı Altını Nasıl Etkiler?",
     "seoTitle": "FED Faiz Kararı ve Altın",
-    "updated": "2026-09-01",
+    "updated": "2026-12-24",
     "category": "Fiyatı Etkileyen Faktörler",
     "panel": "tahmine-parametre-katkisi",
     "summary": "FED kararı altını kararın kendisiyle değil sürpriziyle etkiler. Toplantı, basın toplantısı ve tutanaklar ayrı olaylardır; hangisi ne zaman fiyatlanır?",
@@ -1719,7 +1719,7 @@
       {
         "heading": "Bu zincir modelin girdilerinde nerede duruyor",
         "paragraphs": [
-          "FED kararının altına etkisi doğrudan değildir; reel faiz, tahvil getirileri ve dolar üzerinden geçer. Bu ara halkalar modelin girdileri arasındadır: 10 ve 2 yıllık tahvil getirileri, enflasyona endeksli tahvilden türeyen reel faiz, enflasyon beklentisi, getiri eğrisi ve dolar endeksi.",
+          "FED kararının altına etkisi doğrudan değildir; reel faiz, tahvil getirileri ve dolar üzerinden geçer. Bu ara halkalar modelin girdileri arasındadır: 10 ve 2 yıllık tahvil getirileri, enflasyona endeksli tahvilden türeyen reel faiz, enflasyon beklentisi, getiri eğrisi ve [dolar endeksi](/rehber/dolar-endeksi-altin).",
           "Panelin parametre katkısı bölümü, o günkü tahmine hangi göstergenin ne kadar katkı verdiğini dolar cinsinden gösterir. Yani \"FED kararı altını nasıl etkiledi\" sorusunun o güne ait sayısal karşılığını okuyabilirsiniz.",
           "Bir ayrıntı önemli: çekirdek enflasyon aylık yayımlandığı için iki yayın arasında sabit kalır. Sabit kalan bir girdinin tahmine katkı vermesi yanıltıcı olur, bu yüzden 15 işlem günü boyunca hiç değişmeyen makro girdiler tahmin anında eğitim ortalamasına çekilir ve yanıtta bildirilir."
         ],
@@ -1763,7 +1763,7 @@
         "heading": "Karar gününde yapılan dört hata",
         "paragraphs": [
           "Karar günleri, oynaklığın en yüksek ve kararların en aceleci olduğu günlerdir. Aşağıdakiler ölçülebilir maliyeti olan yaygın hatalardır.",
-          "Özellikle ilk madde önemli: açıklamadan sonraki ilk dakikalarda alış-satış makası genişler, yani aynı işlem normal bir günden pahalıya gelir."
+          "Özellikle ilk madde önemli: açıklamadan sonraki ilk dakikalarda [alış-satış makası](/rehber/altin-makasi-nedir) genişler, yani aynı işlem normal bir günden pahalıya gelir."
         ],
         "list": {
           "items": [
@@ -1779,7 +1779,7 @@
         "paragraphs": [
           "Birincisi: piyasa ne bekliyordu ve gerçekleşen bundan ne kadar saptı? Sapma yoksa büyük hareket beklemek için sebep yoktur.",
           "İkincisi: metnin ileriye dönük dili sertleşti mi yumuşadı mı? Faizin bugünkü seviyesinden çok, bundan sonrasına dair sinyal fiyatlanır.",
-          "Üçüncüsü: bu değişiklik reel faizi hangi yöne itiyor? Altına etki bu halkadan geçtiği için, zincirin ortasını atlayıp doğrudan sonuç çıkarmak çoğu yanlış yorumun kaynağıdır.",
+          "Üçüncüsü: bu değişiklik [reel faizi](/rehber/reel-faiz-altin-iliskisi) hangi yöne itiyor? Altına etki bu halkadan geçtiği için, zincirin ortasını atlayıp doğrudan sonuç çıkarmak çoğu yanlış yorumun kaynağıdır.",
           "Bu üç soruya cevap verebiliyorsanız, karar günü hareketini yorumlamak için haber başlıklarına ihtiyacınız kalmaz."
         ]
       }
@@ -1849,7 +1849,7 @@
         "paragraphs": [
           "Merkez bankası alımları günlük fiyat hareketini açıklamaz. Bir günde ne kadar alındığı bilinmez ve zaten günlük hacmin yanında küçük kalır.",
           "Etkisi kümülatiftir. Yıllara yayılan sürekli bir alım, arzın önemli bir kısmını piyasadan çeker ve uzun vadeli fiyat tabanını yukarı taşır.",
-          "Pratik sonucu şudur: bu talebin güçlü olduğu dönemlerde altının geri çekilmeleri sığ kalır. Reel faizden gelen baskı normalde daha derin bir düşüş üretirken, alıcı taban bunu sınırlar."
+          "Pratik sonucu şudur: bu talebin güçlü olduğu dönemlerde altının geri çekilmeleri sığ kalır. [Reel faizden](/rehber/reel-faiz-altin-iliskisi) gelen baskı normalde daha derin bir düşüş üretirken, alıcı taban bunu sınırlar."
         ],
         "table": {
           "caption": "Altın talebinin bileşenleri ve davranışları",
@@ -1898,14 +1898,14 @@
         "paragraphs": [
           "Merkez bankası alımları anlık olarak yayımlanmaz. Veriler genellikle aylık ya da üç aylık raporlarla, haftalar sonra açıklanır.",
           "Bazı ülkeler rezerv değişimlerini düzenli bildirir, bazıları gecikmeli ve toplu olarak. Bu, verinin doğası gereği geriye dönük olduğu anlamına gelir.",
-          "Bu yüzden model bu faktörü doğrudan bir girdi olarak taşımaz. Etkisi fiyat serisinin kendisi üzerinden, teknik göstergeler aracılığıyla dolaylı olarak görülür: düşüşlerin sığ kalması ve dip seviyelerin yükselmesi bu talebin izidir."
+          "Bu yüzden model bu faktörü doğrudan bir girdi olarak taşımaz. Etkisi fiyat serisinin kendisi üzerinden, [teknik göstergeler](/panel/altin-teknik-gostergeler) aracılığıyla dolaylı olarak görülür: düşüşlerin sığ kalması ve dip seviyelerin yükselmesi bu talebin izidir."
         ]
       },
       {
         "heading": "Diğer faktörlerle ilişkisi",
         "paragraphs": [
           "Güçlü merkez bankası alımı, reel faiz ile altın arasındaki normal ilişkiyi bastırabilir. Reel faiz yükselirken altının beklenen kadar düşmediği dönemler tipik olarak bu duruma işaret eder.",
-          "Aynı şekilde dolar endeksi güçlenirken altının yatay kalması da bu tabanın çalıştığının göstergesi olabilir.",
+          "Aynı şekilde [dolar endeksi](/rehber/dolar-endeksi-altin) güçlenirken altının yatay kalması da bu tabanın çalıştığının göstergesi olabilir.",
           "Bu \"ilişki bozuldu\" anlamına gelmez; başka bir gücün devreye girdiği anlamına gelir. Tek bir göstergeye bakarak yorum yapmanın neden yetersiz olduğunun iyi bir örneğidir."
         ]
       },
@@ -2008,7 +2008,7 @@
       {
         "heading": "Risk iştahının artması",
         "paragraphs": [
-          "Jeopolitik gerilimin yatışması, kriz endişesinin azalması ya da hisse piyasalarının güçlü seyretmesi, güvenli liman talebini geri çeker.",
+          "Jeopolitik gerilimin yatışması, kriz endişesinin azalması ya da hisse piyasalarının güçlü seyretmesi, [güvenli liman](/rehber/altin-guvenli-liman) talebini geri çeker.",
           "Bu, özellikle önceki dönemde korku kaynaklı bir yükseliş yaşandıysa belirgin olur. Gerilim döneminde alınan pozisyonlar kapanır ve fiyat, kriz öncesi seviyeye doğru geri çekilir.",
           "Bu tip düşüşler bir bozulma değil, bir normalleşmedir. Fiyat kriz primini geri verir; altındaki asıl eğilim değişmemiş olabilir."
         ]
@@ -2016,7 +2016,7 @@
       {
         "heading": "Kâr satışları ve momentumun tersine dönmesi",
         "paragraphs": [
-          "Uzun bir yükselişin ardından gelen düşüşlerin makro bir sebebi olmayabilir. Kazançlı pozisyonların kapatılması, teknik seviyelerin kırılması ve trend takipçisi satışlar zinciri kendi kendini besler.",
+          "Uzun bir yükselişin ardından gelen düşüşlerin makro bir sebebi olmayabilir. Kazançlı pozisyonların kapatılması, [teknik seviyelerin](/rehber/altin-destek-direnc) kırılması ve trend takipçisi satışlar zinciri kendi kendini besler.",
           "Bu hareketler keskin ama kısa ömürlüdür. Dayanağı olmadığı için toparlanma da hızlı olabilir.",
           "Modelin teknik girdileri bu boyutu ölçmeye çalışır: 60 günlük zirveden düşüş göstergesi fiyatın kendi tepesine göre konumunu, 20 günlük oynaklık ise hareketlerin genliğini izler."
         ],
@@ -2067,7 +2067,7 @@
         "paragraphs": [
           "\"Ne kadar düşebilir\" sorusunun kesin bir cevabı yoktur ama ölçülmüş bir çerçevesi vardır. Modelin 30 günlük belirsizlik bandı yaklaşık artı eksi yüzde 7,3'tür.",
           "Bu, bir ay sonrası için makul aralığın mevcut fiyatın yaklaşık yüzde yedi altı ile yüzde yedi üstü arasında olduğunu söyler. Bunun dışına çıkan hareketler olağandışıdır ama imkânsız değildir.",
-          "Pivot seviyeleri de bir çerçeve sunar. Önceki tamamlanmış dönemin verisinden hesaplanan S1, S2 ve S3 seviyeleri, düşüşün hangi basamaklarda tepki üretebileceğini gösterir. Bunlar duvar değildir; güçlü trendlerde arka arkaya kırılırlar."
+          "Pivot seviyeleri de bir çerçeve sunar. Önceki tamamlanmış dönemin verisinden hesaplanan S1, S2 ve S3 seviyeleri, düşüşün hangi basamaklarda tepki üretebileceğini gösterir. Bunlar duvar değildir; güçlü [trendlerde](/panel/altin-trend-grafigi) arka arkaya kırılırlar."
         ]
       },
       {
@@ -2093,7 +2093,7 @@
         "paragraphs": [
           "En yaygın hata, düşüşün ilk gününde panikle satmak veya son gününde kaçırma korkusuyla almaktır. İkisi de aynı davranışın iki yüzüdür ve ortalama maliyeti bozar.",
           "İkinci hata, tek bir haberden yola çıkıp yön değiştirmektir. Haber kaynaklı hareketlerin önemli kısmı günler içinde geri alınır.",
-          "Modelin ölçülmüş karnesi burada gerçekçi bir sınır çizer: 30 günlük vadede ortalama yanılma yüzde 4,53'tür. Yani düşüşün nerede biteceğine dair kesin bir sayı, model açısından bile mevcut değildir."
+          "Modelin [ölçülmüş karnesi](/karne) burada gerçekçi bir sınır çizer: 30 günlük vadede ortalama yanılma yüzde 4,53'tür. Yani düşüşün nerede biteceğine dair kesin bir sayı, model açısından bile mevcut değildir."
         ]
       }
     ],
@@ -2170,7 +2170,7 @@
       {
         "heading": "Merkez bankalarının sessiz alımı",
         "paragraphs": [
-          "Merkez bankaları rezervlerini çeşitlendirmek için altın alır. Bu talep fiyata duyarsızdır: altın pahalandı diye alım kesilmez.",
+          "[Merkez bankaları](/rehber/merkez-bankalari-altin-alimi) rezervlerini çeşitlendirmek için altın alır. Bu talep fiyata duyarsızdır: altın pahalandı diye alım kesilmez.",
           "Etkisi günlük fiyat hareketinde görünmez ama yıllara yayılan bir taban oluşturur. Düşüşlerde piyasadan gelen satışı emen bir alıcı olarak davranır ve dip seviyeleri yukarı taşır.",
           "Bu nedenle merkez bankası alımlarının güçlü olduğu dönemlerde altının geri çekilmeleri sığ kalır. Yükselişi başlatmaz ama düşüşü sınırlar."
         ]
@@ -2227,8 +2227,8 @@
       {
         "heading": "Momentumun kendisi: yükseliş yükselişi besler",
         "paragraphs": [
-          "Bazı yükselişlerin makro bir nedeni yoktur; fiyat yükseldiği için yükselir. Trend takipçisi stratejiler alım yapar, teknik seviyeler kırılır, geride kalma korkusu devreye girer.",
-          "Bu tip hareketler ölçülebilir düzeyde gerçektir ve modelin teknik girdileri bunu yakalamaya çalışır: 1, 5 ve 20 günlük getiriler momentumun gücünü ölçer.",
+          "Bazı yükselişlerin makro bir nedeni yoktur; fiyat yükseldiği için yükselir. Trend takipçisi stratejiler alım yapar, [teknik seviyeler](/rehber/altin-destek-direnc) kırılır, geride kalma korkusu devreye girer.",
+          "Bu tip hareketler ölçülebilir düzeyde gerçektir ve modelin teknik girdileri bunu yakalamaya çalışır: 1, 5 ve 20 günlük getiriler [momentumun](/panel/altin-momentum-gucu) gücünü ölçer.",
           "Ama momentumun bir dayanağı olmadığı için tersine dönmesi de hızlı olur. Fiyat 60 günlük zirvesine çok yaklaşmışken gelen sert düşüşler bu yüzden sıradandır."
         ]
       },
@@ -2254,7 +2254,7 @@
         "heading": "Yükselişte alım yapmak",
         "paragraphs": [
           "Yükselen bir piyasada alım yapmanın sorunu psikolojiktir: hareket ne kadar hızlıysa \"kaçırma\" hissi o kadar güçlüdür ve karar o kadar aceleye gelir.",
-          "Modelin ölçülmüş karnesi burada gerçekçi bir çerçeve sunar. En güçlü vadede bile yön isabeti yüzde 70 civarındadır ve ortalama yanılma yüzde 4,53'tür; yani tahmin doğru yönde olsa bile büyüklüğü sıkça şaşar.",
+          "Modelin [ölçülmüş karnesi](/karne) burada gerçekçi bir çerçeve sunar. En güçlü vadede bile yön isabeti yüzde 70 civarındadır ve ortalama yanılma yüzde 4,53'tür; yani tahmin doğru yönde olsa bile büyüklüğü sıkça şaşar.",
           "Bu belirsizlik karşısında tek bir ana bahis oynamak yerine alımı zamana yaymak, yükseliş dönemlerinde özellikle korunaklıdır. Bu bir yatırım tavsiyesi değil, belirsizliğin yönetilmesine dair bir gözlemdir."
         ]
       }
@@ -2309,7 +2309,7 @@
     "keyword": "reel faiz altın ilişkisi",
     "title": "Reel Faiz ile Altın Arasındaki İlişki",
     "seoTitle": "Reel Faiz ve Altın İlişkisi",
-    "updated": "2026-08-22",
+    "updated": "2026-12-24",
     "summary": "Reel faiz altının fırsat maliyetini ölçer. Neden ters yönlü çalıştığını, hangi seriden takip edileceğini ve istisnalarını açıklıyoruz.",
     "intro": "Altın faiz ödemez. Bu tek cümle, altın fiyatının en güçlü belirleyicisini anlamak için gereken her şeyi içerir. Faiz getirmeyen bir varlığı elde tutmanın bedeli, o parayı faiz getiren bir yerde değerlendirmekten vazgeçmektir — ve bu bedeli belirleyen şey nominal faiz değil, enflasyondan arındırılmış reel faizdir. Bu yazıda ilişkinin mekanizmasını, nasıl ölçüldüğünü, ne zaman kırıldığını ve modelin bunu nasıl kullandığını anlatıyoruz.",
     "sections": [
@@ -2334,7 +2334,7 @@
         "paragraphs": [
           "Uzun vadeli veride altın ile reel faiz arasında istikrarlı bir ters ilişki gözlenir. Bu, altınla ilgili ölçülebilir ilişkiler arasında en tutarlısıdır.",
           "Ancak ilişki mekanik değildir; birebir ve gecikmesiz çalışmaz. Reel faizin haftalarca düştüğü bir dönemde altın yatay kalabilir, sonra toplu bir hareketle açığı kapatabilir.",
-          "İlişkinin çalışma hızı da yavaştır. Dolar endeksi altına saatler içinde yansırken reel faizin etkisi haftalar ölçeğinde ortaya çıkar. Modelin reel faizi 5 ve 20 günlük değişim olarak iki ayrı girdiyle izlemesinin nedeni budur."
+          "İlişkinin çalışma hızı da yavaştır. [Dolar endeksi](/rehber/dolar-endeksi-altin) altına saatler içinde yansırken reel faizin etkisi haftalar ölçeğinde ortaya çıkar. Modelin reel faizi 5 ve 20 günlük değişim olarak iki ayrı girdiyle izlemesinin nedeni budur."
         ],
         "table": {
           "caption": "Reel faiz senaryoları ve altına etkisi",
@@ -2415,8 +2415,8 @@
         "heading": "Pratikte ne anlama geliyor",
         "paragraphs": [
           "Reel faiz düşüş eğilimindeyse altın için zemin destekleyicidir; bu, fiyatın mutlaka yükseleceği anlamına gelmez ama arka planın lehte olduğunu söyler.",
-          "Reel faiz yükseliyorsa altındaki yükselişlerin dayanağı zayıftır ve büyük olasılıkla momentum ya da haber kaynaklıdır; bu tip hareketlerin geri verilme eğilimi yüksektir.",
-          "Bu bir alım-satım kuralı değildir. Modelin ölçülmüş karnesinde en güçlü vade olan 30 günde bile yön isabeti yüzde 70 civarındadır; makro zemin lehte olsa bile tek bir ay için garanti yoktur."
+          "Reel faiz yükseliyorsa altındaki yükselişlerin dayanağı zayıftır ve büyük olasılıkla [momentum](/panel/altin-momentum-gucu) ya da haber kaynaklıdır; bu tip hareketlerin geri verilme eğilimi yüksektir.",
+          "Bu bir alım-satım kuralı değildir. Modelin [ölçülmüş karnesinde](/karne) en güçlü vade olan 30 günde bile yön isabeti yüzde 70 civarındadır; makro zemin lehte olsa bile tek bir ay için garanti yoktur."
         ]
       }
     ],
@@ -2478,14 +2478,14 @@
         "heading": "ATR ne ölçer",
         "paragraphs": [
           "ATR, Ortalama Gerçek Aralık'ın kısaltmasıdır. Bir günün \"gerçek aralığı\", o günün en yüksek ve en düşük fiyatı arasındaki mesafedir; ancak önceki günün kapanışına göre bir boşluk oluştuysa o boşluk da hesaba katılır.",
-          "Bu düzeltme önemlidir. Altın hafta sonu kapalı olduğu için pazartesi açılışında sık sık boşluk oluşur; sadece gün içi aralığa bakmak o günün gerçek hareketini olduğundan küçük gösterir.",
+          "Bu düzeltme önemlidir. Altın [hafta sonu](/rehber/hafta-sonu-altin-fiyati) kapalı olduğu için pazartesi açılışında sık sık boşluk oluşur; sadece gün içi aralığa bakmak o günün gerçek hareketini olduğundan küçük gösterir.",
           "ATR bu gerçek aralıkların belirli bir dönemdeki ortalamasıdır. Yaygın kullanım 14 günlüktür ve sonuç fiyatın kendi birimindedir: ons altında dolar cinsinden."
         ]
       },
       {
         "heading": "ATR yön söylemez",
         "paragraphs": [
-          "Bu, ATR'ı diğer göstergelerin çoğundan ayıran temel özelliktir. RSI momentumun yönünü ve hızını, hareketli ortalama trendi gösterir; ATR yalnızca hareketin büyüklüğünü ölçer.",
+          "Bu, ATR'ı diğer göstergelerin çoğundan ayıran temel özelliktir. [RSI](/rehber/altin-rsi-nedir) momentumun yönünü ve hızını, hareketli ortalama trendi gösterir; ATR yalnızca hareketin büyüklüğünü ölçer.",
           "Yüksek ATR, fiyatın sert hareket ettiğini söyler — yukarı mı aşağı mı olduğunu değil. Düşük ATR ise piyasanın sakinleştiğini gösterir.",
           "Bu yüzden ATR bir alım satım sinyali üretmez. Ürettiği şey bir ölçek: hareketin normal genişliğinin ne olduğunu bilirsiniz ve neyin olağandışı olduğunu ayırt edebilirsiniz."
         ]
@@ -2554,7 +2554,7 @@
         "heading": "Model oynaklığı nasıl kullanıyor",
         "paragraphs": [
           "Modelin on dokuz girdisinden ikisi doğrudan bu boyutu ölçer: ATR ve 20 günlük oynaklık. Ağ bunları kullanarak piyasanın hangi rejimde olduğunu öğrenir.",
-          "Daha önemlisi, oynaklık belirsizlik bandını ölçeklendirir. Band temelde modelin geçmiş katman dışı hatalarının yüzde 80'inin içine düştüğü genişliktir; 30 günlük vadede yaklaşık artı eksi yüzde 7,3.",
+          "Daha önemlisi, oynaklık belirsizlik bandını ölçeklendirir. Band temelde modelin geçmiş katman dışı hatalarının yüzde 80'inin içine düştüğü genişliktir; [30 günlük vadede](/panel/ons-altin-tahmini) yaklaşık artı eksi yüzde 7,3.",
           "Ancak bu sabit bir sayı değildir. Tahmin anında güncel oynaklığın eğitim dönemi oynaklığına oranı hesaplanır ve band bu oranla çarpılır. Piyasa sakinken band daralır, çalkantılıyken genişler. Oran aşırı uçlara gitmesin diye 0,75 ile 2,0 arasında kırpılır."
         ]
       },
@@ -2634,7 +2634,7 @@
         "paragraphs": [
           "Destek, fiyatın altında yer alan ve düşüş sırasında alıcıların devreye girmesi beklenen bölgedir. Direnç ise fiyatın üstünde yer alan ve yükseliş sırasında satıcıların yoğunlaşması beklenen bölgedir.",
           "Bu beklentinin arkasında psikolojik bir mekanizma vardır: piyasa katılımcıları benzer hesaplara bakar, benzer seviyeleri işaretler ve emirlerini oralara yerleştirir. Seviye kendi kendini bir ölçüde gerçekleştirir.",
-          "Ancak buradaki kelime \"beklenen\"dir, \"garanti\" değil. Güçlü bir trend içinde fiyat seviyeleri arka arkaya kırar ve hiçbirinde durmaz. Destek ve direnç bir tahmin aracı değil, bir konum haritasıdır: fiyatın şu an nerede olduğunu ölçmenize yarar."
+          "Ancak buradaki kelime \"beklenen\"dir, \"garanti\" değil. Güçlü bir [trend](/panel/altin-trend-grafigi) içinde fiyat seviyeleri arka arkaya kırar ve hiçbirinde durmaz. Destek ve direnç bir tahmin aracı değil, bir konum haritasıdır: fiyatın şu an nerede olduğunu ölçmenize yarar."
         ]
       },
       {
@@ -2791,7 +2791,7 @@
     "keyword": "altın RSI nedir",
     "title": "Altında RSI Göstergesi Nasıl Okunur?",
     "seoTitle": "Altında RSI Göstergesi",
-    "updated": "2026-08-22",
+    "updated": "2026-12-24",
     "summary": "RSI altında momentumun hızını ölçer. 70 ve 30 eşiklerinin neden mekanik bir alım-satım kuralı olmadığını, güçlü trendlerde nasıl yanılttığını açıklıyoruz.",
     "intro": "RSI, altın grafiğinde en çok kullanılan ve en çok yanlış kullanılan göstergedir. 70 üzerinde \"aşırı alım\", 30 altında \"aşırı satım\" tanımı doğrudur ama bunlardan mekanik bir alım-satım kuralı çıkarmak, güçlü trendlerde sürekli yanlış tarafta kalmanıza yol açar. Bu yazıda RSI'ın ne ölçtüğünü, eşiklerin gerçekte ne anlattığını ve modelin bu göstergeyi nasıl kullandığını anlatıyoruz.",
     "sections": [
@@ -2808,7 +2808,7 @@
         "paragraphs": [
           "RSI 70'in üzerindeyse son dönemde yükselişler düşüşlere baskın çıkmış demektir. Bu, fiyatın \"pahalı\" olduğu ya da düşeceği anlamına gelmez.",
           "Aynı şekilde 30'un altı, satışların baskın olduğunu söyler; alım fırsatı olduğunu değil. Gösterge geçmişi özetler, geleceği söylemez.",
-          "Bu ayrım pratikte kritiktir. Güçlü bir yükseliş trendinde RSI haftalarca 70'in üzerinde kalabilir ve fiyat bu süre boyunca yükselmeye devam edebilir. \"Aşırı alım\" diye satan biri, trendin tamamını kaçırır."
+          "Bu ayrım pratikte kritiktir. Güçlü bir yükseliş [trendinde](/panel/altin-trend-grafigi) RSI haftalarca 70'in üzerinde kalabilir ve fiyat bu süre boyunca yükselmeye devam edebilir. \"Aşırı alım\" diye satan biri, trendin tamamını kaçırır."
         ],
         "table": {
           "caption": "RSI bölgeleri ve doğru okuma",
@@ -2865,7 +2865,7 @@
         "paragraphs": [
           "RSI'ın daha bilgi taşıyan kullanımı uyumsuzluktur. Fiyat yeni bir zirve yaparken RSI önceki zirvesini aşamıyorsa, yükselişin arkasındaki güç zayıflıyor olabilir.",
           "Aynı şekilde fiyat yeni bir dip yaparken RSI daha yüksek bir dip yapıyorsa, satış baskısı azalıyor demektir.",
-          "Uyumsuzluk bir zamanlama aracı değildir. Sinyal verdikten sonra trend haftalarca devam edebilir; söylediği şey \"dönecek\" değil, \"ivme zayıflıyor\"dur."
+          "Uyumsuzluk bir [zamanlama](/rehber/altin-alim-zamani-nasil-belirlenir) aracı değildir. Sinyal verdikten sonra trend haftalarca devam edebilir; söylediği şey \"dönecek\" değil, \"ivme zayıflıyor\"dur."
         ]
       },
       {
@@ -2879,8 +2879,8 @@
       {
         "heading": "Diğer göstergelerle birlikte okumak",
         "paragraphs": [
-          "RSI tek başına bir karar aracı değildir. Momentumun hızını söyler ama hareketin genliğini ve piyasanın gerginliğini söylemez.",
-          "Bunun için ATR ve oynaklık göstergelerine bakmak gerekir. RSI yüksekken oynaklık da yüksekse, hareket sert ve kırılgan demektir.",
+          "RSI tek başına bir karar aracı değildir. [Momentumun](/panel/altin-momentum-gucu) hızını söyler ama hareketin genliğini ve piyasanın gerginliğini söylemez.",
+          "Bunun için [ATR](/rehber/altin-atr-oynaklik) ve oynaklık göstergelerine bakmak gerekir. RSI yüksekken oynaklık da yüksekse, hareket sert ve kırılgan demektir.",
           "Panelin teknik göstergeler bölümü bu okumaları bir arada sunar: RSI, ATR, 20 günlük oynaklık ve 50 günlük ortalamadan sapma aynı ekranda durur ve her biri düz dille açıklanır."
         ],
         "list": {
@@ -2959,8 +2959,8 @@
       {
         "heading": "Bir altın tahmini neye dayanır",
         "paragraphs": [
-          "Altın fiyat tahminleri kabaca üç aileye ayrılır. Teknik yaklaşım yalnızca fiyatın kendi geçmişine bakar: trend, momentum, oynaklık, destek ve direnç seviyeleri. Temel yaklaşım altını çevreleyen makro tabloya bakar: reel faiz, dolar endeksi, enflasyon beklentisi, merkez bankası alımları. Nicel yaklaşım ise ikisini birden bir modele girdi olarak verir ve ilişkiyi veriden öğrenmeye çalışır.",
-          "Kullandığımız yöntem üçüncüsüdür. Modele her gün için 19 gösterge veriyoruz: sekizi teknik (1, 5 ve 20 günlük getiri, 50 günlük ortalamadan sapma, RSI, ATR, 20 günlük oynaklık, 60 günlük zirveden düşüş), on biri makro (reel faiz değişimi, dolar endeksi getirisi, enflasyon beklentisi, getiri eğrisi, VIX, çekirdek enflasyon, petrol).",
+          "Altın fiyat tahminleri kabaca üç aileye ayrılır. Teknik yaklaşım yalnızca fiyatın kendi geçmişine bakar: trend, momentum, oynaklık, [destek ve direnç seviyeleri](/rehber/altin-destek-direnc). Temel yaklaşım altını çevreleyen makro tabloya bakar: reel faiz, dolar endeksi, enflasyon beklentisi, merkez bankası alımları. Nicel yaklaşım ise ikisini birden bir modele girdi olarak verir ve ilişkiyi veriden öğrenmeye çalışır.",
+          "Kullandığımız yöntem üçüncüsüdür. Modele her gün için 19 gösterge veriyoruz: sekizi teknik (1, 5 ve 20 günlük getiri, 50 günlük ortalamadan sapma, [RSI](/rehber/altin-rsi-nedir), ATR, 20 günlük oynaklık, 60 günlük zirveden düşüş), on biri makro (reel faiz değişimi, dolar endeksi getirisi, enflasyon beklentisi, getiri eğrisi, VIX, çekirdek enflasyon, petrol).",
           "Model bu göstergelerden 7, 14 ve 30 gün sonrasının getirisini tahmin etmeye çalışır. Her vade ayrı ayrı eğitilir; birinde iyi olmak diğerinde iyi olmayı gerektirmez."
         ]
       },
@@ -3026,7 +3026,7 @@
         "paragraphs": [
           "Uzun vadeli tahminlerin sorunu matematiksel değil, mantıksaldır. Altı ay sonrasını tahmin etmek için altı ay sonraki reel faizi, dolar kurunu ve enflasyonu bilmeniz gerekir. Bunlar bilinmiyor; onları da tahmin ederseniz hata üstüne hata bindirirsiniz.",
           "Bir de ölçüm sorunu var. Beş yıllık veride birbirinden bağımsız kaç tane altı aylık pencere vardır? Ona yakın. On gözlemle bir modelin işe yarayıp yaramadığına karar veremezsiniz.",
-          "Bu yüzden modeli ölçebildiğimiz vadelerle sınırlı tutuyoruz. Panelde gördüğünüz her sayının arkasında 500'den fazla bağımsız gözlem var. Yıl sonu hedefi vermek yerine, o hedefi belirleyecek göstergelerin bugün nerede olduğunu gösteriyoruz."
+          "Bu yüzden modeli ölçebildiğimiz vadelerle sınırlı tutuyoruz. Panelde gördüğünüz her sayının arkasında 500'den fazla bağımsız gözlem var. [Yıl sonu hedefi](/rehber/ons-altin-yil-sonu-tahmini) vermek yerine, o hedefi belirleyecek göstergelerin bugün nerede olduğunu gösteriyoruz."
         ]
       },
       {
@@ -3041,7 +3041,7 @@
         "heading": "Bir altın tahminini değerlendirirken sorulacak sorular",
         "paragraphs": [
           "Karşınıza çıkan herhangi bir altın tahminini şu sorularla test edebilirsiniz. Cevapları yoksa o tahmin bir ölçüm değil, bir görüştür.",
-          "Bu sorular kendi modelimiz için de geçerlidir ve cevapları panelde açık durur. İsabet Karnesi bölümü her vade için ortalama yanılmayı, yön isabetini ve basit kurala üstünlüğü listeler; her yeniden eğitimde güncellenir."
+          "Bu sorular kendi [modelimiz](/rehber/yapay-zeka-altin-tahmini) için de geçerlidir ve cevapları panelde açık durur. İsabet Karnesi bölümü her vade için ortalama yanılmayı, yön isabetini ve basit kurala üstünlüğü listeler; her yeniden eğitimde güncellenir."
         ],
         "list": {
           "items": [
@@ -3128,7 +3128,7 @@
       {
         "heading": "Neden bu kadar farklı çıkıyorlar",
         "paragraphs": [
-          "Ana neden varsayım zinciridir. Bir yıl sonrasını tahmin etmek için bir yıl sonraki reel faizi, doları ve enflasyonu bilmek gerekir; bunlar bilinmediği için tahmin edilir ve her tahmin kendi hatasını taşır.",
+          "Ana neden varsayım zinciridir. Bir yıl sonrasını tahmin etmek için bir yıl sonraki [reel faizi](/rehber/reel-faiz-altin-iliskisi), doları ve enflasyonu bilmek gerekir; bunlar bilinmediği için tahmin edilir ve her tahmin kendi hatasını taşır.",
           "Hatalar toplanmaz, çarpılır. Üç ayrı makro varsayımın her biri makul ölçüde yanılırsa sonuç, tek tek hataların toplamından daha geniş bir aralığa dağılır.",
           "İkinci neden, kurumların farklı senaryolara farklı olasılık vermesidir. Aynı veriye bakan iki analist, resesyon olasılığına yüzde 30 ve yüzde 60 verdiğinde tamamen farklı hedeflere ulaşır."
         ]
@@ -3138,7 +3138,7 @@
         "paragraphs": [
           "Bir tahmin yönteminin işe yarayıp yaramadığı ancak geçmişte sınanarak anlaşılır. Yıllık tahminlerde bu sınav neredeyse imkânsızdır.",
           "Beş yıllık bir veri setinde birbirinden bağımsız kaç tane bir yıllık pencere vardır? Beş. On yılda on. On gözlemle bir yöntemin işe yarayıp yaramadığına istatistiksel olarak karar veremezsiniz.",
-          "Karşılaştırma için: modelimizin 30 günlük vadesi 529 bağımsız günde ölçülmüştür. Bu, tesadüfle ölçülmüş beceriyi ayırt etmeye yetecek bir örneklem büyüklüğüdür; on gözlem değildir."
+          "Karşılaştırma için: modelimizin [30 günlük vadesi](/panel/ons-altin-tahmini) 529 bağımsız günde ölçülmüştür. Bu, tesadüfle ölçülmüş beceriyi ayırt etmeye yetecek bir örneklem büyüklüğüdür; on gözlem değildir."
         ],
         "table": {
           "caption": "Vade uzadıkça ölçüm imkânı nasıl daralır",
@@ -3293,7 +3293,7 @@
         "heading": "Doğrulamanın tek geçerli yolu",
         "paragraphs": [
           "Bir modelin eğitim verisindeki performansı hiçbir şey ifade etmez. Yeterince büyük bir model geçmişi ezberler ve grafikte kusursuz görünür.",
-          "Anlamlı olan tek ölçüm, modelin daha önce hiç görmediği günlerdeki davranışıdır. Bunun için genişleyen pencereli walk-forward doğrulama kullanılır: model yalnızca o güne kadarki veriyle eğitilir, sonraki dönemde sınanır, pencere ileri kaydırılır.",
+          "Anlamlı olan tek ölçüm, modelin daha önce hiç görmediği günlerdeki davranışıdır. Bunun için genişleyen pencereli [walk-forward](/rehber/ons-altin-tahmini) doğrulama kullanılır: model yalnızca o güne kadarki veriyle eğitilir, sonraki dönemde sınanır, pencere ileri kaydırılır.",
           "Bir incelik daha var: kat sınırlarında hedef örtüşmesi temizlenmelidir. 30 günlük hedef tahmin edilirken eğitim penceresi 30 gün öncesinden kesilmezse, geleceğe ait bilgi eğitime sızar ve sonuç olduğundan iyi görünür."
         ]
       },
@@ -3379,7 +3379,7 @@
       {
         "heading": "Bir yapay zekâ tahminine nasıl yaklaşmalı",
         "paragraphs": [
-          "Tahmini bir hedef fiyat değil, bir girdi olarak görün. Modelin yön beklentisi, belirsizlik bandının genişliği ve o vadedeki ağırlık birlikte okunmalıdır.",
+          "Tahmini bir hedef fiyat değil, bir girdi olarak görün. Modelin yön beklentisi, [belirsizlik bandının](/rehber/altin-atr-oynaklik) genişliği ve o vadedeki ağırlık birlikte okunmalıdır.",
           "Ağırlığı düşük bir vadede modelin sessiz kalması, sessiz kalmaması gereken bir sinyaldir; aracın kendi sınırını kabul ettiği anlamına gelir.",
           "Ve en önemlisi: hiçbir model kişisel yatırım kararınızı veremez. Vade tercihiniz, risk toleransınız ve mali durumunuz modelin göremediği şeylerdir."
         ]
@@ -3450,7 +3450,7 @@
       {
         "heading": "Maliyet tarafı: çoğu zaman daha belirleyici",
         "paragraphs": [
-          "Zamanlamayı tartışırken çoğu kişi maliyeti hesaba katmaz. Oysa alım anında üstlendiğiniz makas ve işçilik payı kesin, tahmininiz ise belirsizdir.",
+          "Zamanlamayı tartışırken çoğu kişi maliyeti hesaba katmaz. Oysa alım anında üstlendiğiniz makas ve [işçilik payı](/rehber/altin-iscilik-payi) kesin, tahmininiz ise belirsizdir.",
           "Ölçtüğümüz kadarıyla ziynet ürünlerinde makas ve işçilik payı toplamı yüzde 1–2 aralığındadır; gram altında yüzde 0,1 civarında kalır.",
           "Bu şu anlama gelir: yanlış ürünü seçmek, birkaç gün yanlış zamanda almaktan daha pahalıya gelebilir. Kontrol edebildiğiniz değişken maliyettir; kontrol edemediğiniz fiyat hareketidir."
         ]
@@ -3519,16 +3519,16 @@
       {
         "heading": "Seviye çerçevesi kullanmak",
         "paragraphs": [
-          "Pivot seviyeleri bir alım anı vermez ama fiyatın dönem içindeki konumunu gösterir. Fiyat pivotun üstünde mi altında, ilk destek ne kadar yakın, ilk direnç ne kadar uzak?",
+          "[Pivot seviyeleri](/panel/altin-pivot-seviyeleri) bir alım anı vermez ama fiyatın dönem içindeki konumunu gösterir. Fiyat pivotun üstünde mi altında, ilk destek ne kadar yakın, ilk direnç ne kadar uzak?",
           "Bu üç cevap, alım kararınızı bir referansa oturtmanızı sağlar. \"Şu an fiyat R2'ye çok yakın\" bilgisi, \"altın yükseliyor\" bilgisinden daha kullanışlıdır.",
-          "Ancak seviyeler duvar değildir. Güçlü trendlerde arka arkaya kırılırlar ve \"burada dönmesi lazımdı\" cümlesi bir yöntem değildir."
+          "Ancak seviyeler duvar değildir. Güçlü [trendlerde](/panel/altin-trend-grafigi) arka arkaya kırılırlar ve \"burada dönmesi lazımdı\" cümlesi bir yöntem değildir."
         ]
       },
       {
         "heading": "Vade sorusu her şeyden önce gelir",
         "paragraphs": [
           "Zamanlamadan önce cevaplanması gereken soru şudur: bu paraya ne zaman ihtiyacınız olacak?",
-          "Bir yıldan kısa vadede oynaklık aleyhinize çalışır. Modelin 30 günlük belirsizlik bandı yaklaşık artı eksi yüzde 7,3'tür; kısa vadede bu genişlik, giriş-çıkış maliyetiyle birleştiğinde kararı anlamsızlaştırabilir.",
+          "Bir yıldan kısa vadede oynaklık aleyhinize çalışır. Modelin 30 günlük [belirsizlik bandı](/rehber/altin-atr-oynaklik) yaklaşık artı eksi yüzde 7,3'tür; kısa vadede bu genişlik, giriş-çıkış maliyetiyle birleştiğinde kararı anlamsızlaştırabilir.",
           "Uzun vadede ise tek bir günün fiyatı önemini yitirir. Bu yüzden zamanlama sorusunun ağırlığı, vade uzadıkça azalır."
         ]
       },
@@ -3591,15 +3591,15 @@
     "keyword": "altın alırken nelere dikkat edilmeli",
     "title": "Altın Alırken Nelere Dikkat Edilmeli?",
     "seoTitle": "Altın Alırken Nelere Dikkat Edilmeli",
-    "updated": "2026-08-22",
+    "updated": "2026-12-24",
     "summary": "Altın alırken makas, ayar, işçilik payı ve saklama maliyeti nasıl kontrol edilir? Ürün karşılaştırması ve alım öncesi kontrol listesi.",
     "intro": "Altın almak basit görünür ama aynı gün, aynı şehirde, aynı miktarda altın için ödediğiniz tutar yüzde birkaç değişebilir. Fark altının kendisinden değil, aldığınız üründen ve satıcıdan gelir. Bu yazıda alım öncesinde kontrol edilmesi gereken kalemleri, ürünler arasındaki maliyet farkını ve en sık düşülen tuzakları sıralıyoruz.",
     "sections": [
       {
         "heading": "Önce ne aldığınıza karar verin",
         "paragraphs": [
-          "Altın tek bir ürün değildir. Gram bar, ziynet sikkesi, bilezik, banka altın hesabı ve altın fonu birbirinden farklı maliyet ve likidite profillerine sahiptir.",
-          "Ayrım noktası şudur: fiziki altın elinizde durur, saklama sorumluluğu sizindir ve nakde çevirmek için alıcıya gitmeniz gerekir. Dijital altın saklama derdi yaratmaz ama karşı taraf riski taşır ve genellikle bir işlem komisyonu vardır.",
+          "Altın tek bir ürün değildir. Gram bar, ziynet sikkesi, [bilezik](/rehber/22-ayar-bilezik-hesaplama), banka altın hesabı ve altın fonu birbirinden farklı maliyet ve likidite profillerine sahiptir.",
+          "Ayrım noktası şudur: fiziki altın elinizde durur, saklama sorumluluğu sizindir ve nakde çevirmek için alıcıya gitmeniz gerekir. [Dijital altın](/rehber/fiziki-altin-mi-dijital-altin-mi) saklama derdi yaratmaz ama karşı taraf riski taşır ve genellikle bir işlem komisyonu vardır.",
           "Amacınız hediye ya da saklama ise fiziki ürün doğaldır. Amacınız yalnızca altının fiyat hareketinden yararlanmak ise dijital seçenekler daha düşük maliyetle aynı işi görebilir."
         ],
         "table": {
@@ -3681,8 +3681,8 @@
         "heading": "Zamanlama tuzağına düşmeyin",
         "paragraphs": [
           "Altın alımında en yaygın hata, fiyat hızla yükselirken \"kaçırmadan\" almak ve düşerken beklemeye geçmektir. Bu davranış ortalama maliyetinizi sistematik olarak yükseltir.",
-          "Kısa vadeli tahminler bu problemi çözmez. Kendi modelimizin ölçümlerinde bile en güçlü vade olan 30 günde yön isabeti yüzde 70 civarındadır; bu, on kararın üçünde yanılmak demektir.",
-          "Düzenli ve eşit tutarlı alım, zamanlama kararını ortadan kaldırdığı için pratikte daha savunulabilir bir yaklaşımdır. Fiyat düştüğünde daha çok gram, yükseldiğinde daha az gram alırsınız ve ortalama maliyet kendiliğinden dengelenir."
+          "Kısa vadeli tahminler bu problemi çözmez. Kendi [modelimizin](/rehber/yapay-zeka-altin-tahmini) ölçümlerinde bile en güçlü vade olan 30 günde yön isabeti yüzde 70 civarındadır; bu, on kararın üçünde yanılmak demektir.",
+          "Düzenli ve eşit tutarlı alım, [zamanlama](/rehber/altin-alim-zamani-nasil-belirlenir) kararını ortadan kaldırdığı için pratikte daha savunulabilir bir yaklaşımdır. Fiyat düştüğünde daha çok gram, yükseldiğinde daha az gram alırsınız ve ortalama maliyet kendiliğinden dengelenir."
         ]
       },
       {
@@ -3762,7 +3762,7 @@
     "keyword": "altın fiyatları neden her yerde farklı",
     "title": "Altın Fiyatları Neden Her Yerde Farklı?",
     "seoTitle": "Altın Fiyatları Neden Farklı",
-    "updated": "2026-08-22",
+    "updated": "2026-12-24",
     "summary": "Farklı kaynaklarda farklı altın fiyatı görmenizin sebepleri: alış-satış yönü, referans kur, kuyumcu marjı ve veri güncelleme gecikmesi tek tek açıklanıyor.",
     "intro": "Aynı anda üç farklı kaynağa bakıp üç farklı altın fiyatı görmek olağandır ve nedeni gizemli değildir. Farkın kaynağı beş başlıkta toplanır: hangi yönün gösterildiği, hangi kurun kullanıldığı, satıcının marjı, verinin ne kadar taze olduğu ve ürünün tam olarak ne olduğu. Bu yazıda her birini tek tek ayırıyoruz ki gördüğünüz farkın normal mi anormal mi olduğunu ayırt edebilesiniz.",
     "sections": [
@@ -3836,13 +3836,13 @@
         "paragraphs": [
           "Bazı kaynaklar gerçek zamanlı, bazıları birkaç saniye ya da dakika gecikmeli yayın yapar. Hızlı hareket eden bir piyasada bu gecikme belirgin fark yaratır.",
           "Gecikmeden kaynaklanan farkın bir özelliği vardır: hareketli piyasada büyür, sakin piyasada kaybolur. Onlarca dolarlık kalıcı bir fark görüyorsanız muhtemelen bayat veri okuyorsunuzdur.",
-          "Hafta sonu bu sorun farklı bir biçim alır. Uluslararası piyasa kapalıyken gördüğünüz sayı oluşmuş bir fiyat değil, cuma kapanışına risk primi eklenmiş bir kotasyondur."
+          "[Hafta sonu](/rehber/hafta-sonu-altin-fiyati) bu sorun farklı bir biçim alır. Uluslararası piyasa kapalıyken gördüğünüz sayı oluşmuş bir fiyat değil, cuma kapanışına risk primi eklenmiş bir kotasyondur."
         ]
       },
       {
         "heading": "Beşinci sebep: aynı ürünü karşılaştırmıyor olabilirsiniz",
         "paragraphs": [
-          "\"Gram altın\" ifadesi Türkiye'de genellikle 995 milyem has altını anlatır. Kuyumcu vitrinindeki bilezik ise 916 milyemdir.",
+          "\"Gram altın\" ifadesi Türkiye'de genellikle 995 milyem has altını anlatır. Kuyumcu vitrinindeki [bilezik](/rehber/22-ayar-bilezik-hesaplama) ise 916 milyemdir.",
           "Aynı ağırlıktaki iki üründen 22 ayar olanı yüzde 8 daha az saf altın içerir ve fiyatının da o oranda düşük olması beklenir. Bu farkı \"ucuz altın\" sanmak yaygın bir hatadır.",
           "Ziynet ürünlerinde de eski/yeni ve ziynet/normal basım ayrımı fiyatı değiştirir. Karşılaştırma yapmadan önce iki tarafın da tam olarak hangi ürün olduğunu netleştirin."
         ]
@@ -3851,7 +3851,7 @@
         "heading": "Farkın normal olup olmadığını ölçmek",
         "paragraphs": [
           "En sağlam yöntem, ürünün ham altın değerini kendiniz hesaplayıp vitrin fiyatıyla karşılaştırmaktır.",
-          "Gram saf altın fiyatı = ons × dolar kuru ÷ 31,1035. Bunu ürünün saf altın gramıyla çarpın; çeyrek altın için çarpan 1,603'tür.",
+          "Gram saf altın fiyatı = ons × dolar kuru ÷ 31,1035. Bunu ürünün saf altın gramıyla çarpın; [çeyrek altın](/rehber/ceyrek-altin-kac-gram) için çarpan 1,603'tür.",
           "Çıkan sayı ile vitrin fiyatı arasındaki farkı yüzde olarak hesaplayın. Bu yüzde, farklı kuyumcuları karşılaştırmanın tek doğru yoludur; lira farkına bakmak ürünler arasında anlamsızdır."
         ],
         "list": {
@@ -3924,7 +3924,7 @@
     "keyword": "altın makası nedir",
     "title": "Altında Alış-Satış Makası Nedir?",
     "seoTitle": "Altında Alış Satış Makası",
-    "updated": "2026-08-22",
+    "updated": "2026-12-24",
     "summary": "Makas, altın alırken üstlendiğiniz ilk ve görünmez maliyettir. Ürüne ve saate göre nasıl değiştiğini, nasıl ölçüleceğini ve nasıl azaltılacağını anlatıyoruz.",
     "intro": "Altın alırken ödediğiniz ilk maliyet, fiyat etiketinde yazmaz. Aynı ürünü aldığınız anda geri satsanız kaybedeceğiniz tutar makastır ve alım anında üstlendiğiniz görünmez bir gider olarak orada durur. Bu yazıda makasın nasıl oluştuğunu, hangi ürünlerde ne kadar genişlediğini, ne zaman arttığını ve nasıl azaltılacağını ele alıyoruz.",
     "sections": [
@@ -3941,7 +3941,7 @@
         "paragraphs": [
           "Makasın genişliği üç şeye bağlıdır: ürünün likiditesi, doğrulanma kolaylığı ve stok riski.",
           "Ons altın gibi kurumsal ve son derece likit bir piyasada makas çok dardır. Ziynet sikkelerinde daha geniştir çünkü fiziki ürünün taşınma, saklanma ve doğrulanma maliyeti vardır.",
-          "Takıda en geniştir. Bir bileziğin ayarı ve ağırlığı ürüne özgüdür, işçilik payı geri alınmaz ve satıcı onu yeniden satana kadar fiyat riski taşır."
+          "Takıda en geniştir. Bir [bileziğin](/rehber/22-ayar-bilezik-hesaplama) ayarı ve ağırlığı ürüne özgüdür, işçilik payı geri alınmaz ve satıcı onu yeniden satana kadar fiyat riski taşır."
         ],
         "table": {
           "caption": "Ürünlere göre tipik makas ve giriş-çıkış maliyeti",
@@ -3997,16 +3997,16 @@
         "heading": "Makası nasıl ölçersiniz",
         "paragraphs": [
           "En doğrudan yol kuyumcuya sormaktır: \"Bu ürünü şu an geri alsanız kaça alırsınız?\" Verilen sayı ile satış fiyatı arasındaki fark makastır.",
-          "Bu farkı mutlaka yüzde olarak hesaplayın: (satış − alış) ÷ satış. Lira olarak bakmak ürünler arasında karşılaştırma yapmanızı engeller; çeyrekteki 300 lira ile tam altındaki 300 lira aynı şey değildir.",
+          "Bu farkı mutlaka yüzde olarak hesaplayın: (satış − alış) ÷ satış. Lira olarak bakmak ürünler arasında karşılaştırma yapmanızı engeller; çeyrekteki 300 lira ile [tam altındaki](/rehber/ata-yarim-tam-altin-farki) 300 lira aynı şey değildir.",
           "Panelin ziynet bölümü bu hesabı canlı yapar. Her ürün için alış, satış, makas tutarı ve makas yüzdesi yan yana durur; ayrıca ham altın değeri ve üzerine binen işçilik payı da gösterilir."
         ]
       },
       {
         "heading": "Makası azaltmanın yolları",
         "paragraphs": [
-          "En etkili yöntem ürün seçimidir. Aynı miktarda altını gram bar olarak almak, çeyrek sikke olarak almaktan belirgin biçimde ucuza gelir.",
+          "En etkili yöntem ürün seçimidir. Aynı miktarda altını gram bar olarak almak, [çeyrek](/rehber/ceyrek-altin-kac-gram) sikke olarak almaktan belirgin biçimde ucuza gelir.",
           "İkinci yöntem işlem sayısını azaltmaktır. Makas her alım satımda yeniden ödenir; sık işlem yapmak bu maliyeti katlar.",
-          "Üçüncüsü zamanlama: sakin piyasa saatlerinde işlem yapmak, veri açıklaması sonrasına göre daha dar makas anlamına gelir. Dördüncüsü karşılaştırma; aynı ürün için birkaç satıcıya sormak, makas farkını doğrudan görmenizi sağlar."
+          "Üçüncüsü [zamanlama](/rehber/altin-alim-zamani-nasil-belirlenir): sakin piyasa saatlerinde işlem yapmak, veri açıklaması sonrasına göre daha dar makas anlamına gelir. Dördüncüsü karşılaştırma; aynı ürün için birkaç satıcıya sormak, makas farkını doğrudan görmenizi sağlar."
         ],
         "list": {
           "items": [
@@ -4092,7 +4092,7 @@
       {
         "heading": "Türkiye'de altın zaten dolar içerir",
         "paragraphs": [
-          "Bu ikilemi anlamanın anahtarı formülde: gram altın (TL) = ons altın (USD) × dolar/TL kuru ÷ 31,1035.",
+          "Bu ikilemi anlamanın anahtarı formülde: gram altın (TL) = ons altın (USD) × [dolar/TL kuru](/rehber/gram-altin-ons-mu-kur-mu) ÷ 31,1035.",
           "Yani gram altın alan biri, aynı zamanda dolara da pozisyon almış olur. Dolar/TL yükselirse ons hiç kıpırdamasa bile gram altın kazandırır.",
           "Bu, altını doların bir alternatifi değil, doların üzerine eklenmiş ikinci bir katman yapar. Altın alarak dolardan vazgeçmiş olmazsınız; dolara ek olarak ons altının kendi hareketini de üstlenirsiniz."
         ]
@@ -4153,13 +4153,13 @@
         "paragraphs": [
           "Altın dolardan belirgin biçimde daha oynaktır. Ons altında yüzde iki-üçlük günlük hareketler olağandır; dolar/TL bu büyüklükte günlük hareketleri çok daha seyrek gösterir.",
           "Bu oynaklık iki yönlüdür. Altının hızlı kazandırdığı dönemler, hızlı kaybettirdiği dönemlerle aynı özelliğin sonucudur.",
-          "Modelin ölçtüğü belirsizlik bandı bu farkı somutlaştırır: 30 günlük vadede ons altın için band yaklaşık ±%7,3'tür. Yani bir ay sonrası için makul aralık, mevcut fiyatın yüzde yedi altı ile yüzde yedi üstü arasındadır."
+          "Modelin ölçtüğü belirsizlik bandı bu farkı somutlaştırır: [30 günlük vadede](/panel/ons-altin-tahmini) ons altın için band yaklaşık ±%7,3'tür. Yani bir ay sonrası için makul aralık, mevcut fiyatın yüzde yedi altı ile yüzde yedi üstü arasındadır."
         ]
       },
       {
         "heading": "Vade sorusu",
         "paragraphs": [
-          "Karar büyük ölçüde vadeye bağlıdır. Birkaç ay içinde ihtiyaç duyacağınız para için altın uygun değildir; makas, işçilik payı ve oynaklık kısa vadede aleyhinize çalışır.",
+          "Karar büyük ölçüde vadeye bağlıdır. Birkaç ay içinde ihtiyaç duyacağınız para için altın uygun değildir; makas, [işçilik payı](/rehber/altin-iscilik-payi) ve oynaklık kısa vadede aleyhinize çalışır.",
           "Bir yılın üzerindeki vadelerde altının oynaklığı ortalamaya yaklaşır ve enflasyona karşı koruma işlevi daha görünür hâle gelir.",
           "Kısa vadeli tahminler bu kararı çözmez. En güçlü ölçülmüş vademiz olan 30 günde bile ortalama yanılma yüzde 4,53'tür; bu, bir ay sonrası için verilen sayının sıkça şaştığı anlamına gelir."
         ]
@@ -4167,7 +4167,7 @@
       {
         "heading": "Maliyet farkı",
         "paragraphs": [
-          "Döviz alırken ödenen makas genellikle çok dardır. Fiziki altında ise makasa ek olarak işçilik ve satıcı payı vardır; ölçtüğümüz kadarıyla ziynet ürünlerinde yüzde 1–2 aralığında.",
+          "Döviz alırken ödenen [makas](/rehber/altin-makasi-nedir) genellikle çok dardır. Fiziki altında ise makasa ek olarak işçilik ve satıcı payı vardır; ölçtüğümüz kadarıyla ziynet ürünlerinde yüzde 1–2 aralığında.",
           "Bu, altına girip kısa sürede çıkmanın maliyetini dolara göre belirgin biçimde yükseltir. Uzun vadede bu tek seferlik maliyet önemini yitirir; kısa vadede kararın kendisini anlamsızlaştırabilir.",
           "Saklama da bir maliyettir. Fiziki altın için kasa ya da sigorta gerekir; dolar mevduatta böyle bir kalem yoktur ve üstelik faiz getirir."
         ]
@@ -4241,7 +4241,7 @@
     "keyword": "fiziki altın mı dijital altın mı",
     "title": "Fiziki Altın mı Dijital Altın mı?",
     "seoTitle": "Fiziki Altın mı Dijital Altın mı",
-    "updated": "2026-08-22",
+    "updated": "2026-12-24",
     "summary": "Fiziki altın mı dijital altın mı? Karşı taraf riski, saklama, giriş-çıkış maliyeti ve likidite açısından iki seçeneği karşılaştırıyoruz.",
     "intro": "Altına yatırım yapmanın iki temel yolu var ve aralarındaki seçim, getiri beklentisiyle değil hangi riski üstlenmek istediğinizle ilgili. Fiziki altın karşı taraf riski taşımaz ama saklama sorumluluğunu size yükler; dijital altın saklama derdini ortadan kaldırır ama sizi bir kuruma bağlar. Bu yazıda ikisini maliyet, likidite, risk ve pratiklik açısından karşılaştırıyoruz.",
     "sections": [
@@ -4256,7 +4256,7 @@
       {
         "heading": "Maliyet karşılaştırması",
         "paragraphs": [
-          "Fiziki altında maliyet üç kalemdedir: alış-satış makası, işçilik ve basım payı, saklama gideri. Ölçtüğümüz kadarıyla ziynet ürünlerinde makas ve işçilik payı toplamı yüzde 1–2 aralığındadır; gram altında yüzde 0,1 civarında kalır.",
+          "Fiziki altında maliyet üç kalemdedir: alış-satış makası, [işçilik](/rehber/altin-iscilik-payi) ve basım payı, saklama gideri. Ölçtüğümüz kadarıyla ziynet ürünlerinde makas ve işçilik payı toplamı yüzde 1–2 aralığındadır; gram altında yüzde 0,1 civarında kalır.",
           "Dijital altında ise işlem komisyonu ve varsa yönetim ücreti öne çıkar. Saklama gideri yoktur ama fon yapılarında yıllık bir kesinti olabilir.",
           "Kritik fark şudur: fiziki altının maliyeti büyük ölçüde tek seferliktir, dijital altının bazı maliyetleri ise süreklidir. Kısa vadede dijital, çok uzun vadede fiziki daha avantajlı olabilir."
         ],
@@ -4415,7 +4415,7 @@
     "keyword": "hafta sonu altın fiyatı neden farklı",
     "title": "Hafta Sonu Altın Fiyatı Neden Farklı?",
     "seoTitle": "Hafta Sonu Altın Fiyatı",
-    "updated": "2026-08-22",
+    "updated": "2026-12-24",
     "summary": "Spot altın piyasası hafta sonu kapalıdır. Sabit kalan ons kotasyonu neden gerçek fiyat değildir, pazartesi açılış boşluğu nasıl oluşur?",
     "intro": "Cumartesi sabahı altın fiyatına baktığınızda gördüğünüz sayı, hafta içi gördüğünüzden farklı bir şeydir. Uluslararası piyasa kapalıdır ve ortada oluşmuş bir fiyat yoktur; kuyumcunun verdiği rakam bir tahmin ve risk primi karışımıdır. Bu yazıda hafta sonu fiyatının nasıl belirlendiğini, pazartesi açılış boşluğunun neden oluştuğunu ve hafta sonu işlem yapmanın maliyetini ele alıyoruz.",
     "sections": [
@@ -4431,7 +4431,7 @@
         "heading": "Hafta sonu fiyatı nasıl belirleniyor",
         "paragraphs": [
           "Kuyumcunun hafta sonu verdiği fiyat üç bileşenden oluşur: cuma kapanışı, kendi risk primi ve stok durumu.",
-          "Risk primi kritik bileşendir. Satıcı pazartesi açılışta fiyatın nerede olacağını bilmez; bu belirsizliği makası genişleterek karşılar. Hafta içi yüzde 1 olan bir makas hafta sonu yüzde 2'ye çıkabilir.",
+          "Risk primi kritik bileşendir. Satıcı pazartesi açılışta fiyatın nerede olacağını bilmez; bu belirsizliği [makası](/rehber/altin-makasi-nedir) genişleterek karşılar. Hafta içi yüzde 1 olan bir makas hafta sonu yüzde 2'ye çıkabilir.",
           "Bu, hafta sonu alım yapan kişinin belirsizliğin bedelini ödediği anlamına gelir. Aynı ürünü pazartesi almak, ortalamada daha dar bir makasla alınır."
         ],
         "table": {
@@ -4494,7 +4494,7 @@
       {
         "heading": "ATR ve boşlukların ölçümü",
         "paragraphs": [
-          "Teknik göstergeler bu boşlukları hesaba katar. ATR hesabında bir günün \"gerçek aralığı\", önceki kapanışa göre oluşan boşluğu da içerir.",
+          "[Teknik göstergeler](/panel/altin-teknik-gostergeler) bu boşlukları hesaba katar. ATR hesabında bir günün \"gerçek aralığı\", önceki kapanışa göre oluşan boşluğu da içerir.",
           "Bu düzeltme olmasaydı pazartesi günlerinin hareketi sistematik olarak küçük görünürdü. Altın hafta sonu kapalı olduğu için bu, teorik değil pratik bir sorundur.",
           "Modelin veri seti de yalnızca işlem günlerini içerir. Hedefler takvim günü cinsinden tanımlanır ama ölçüm o tarihten sonraki ilk işlem gününde yapılır; hafta sonları hesaba dahil edilmez."
         ]
@@ -4593,7 +4593,7 @@
         "heading": "Gram altın tahmini neden iki tahmindir",
         "paragraphs": [
           "Gram altının TL fiyatı, ons altının dolar fiyatı ile dolar/TL kurunun çarpımından ve sabit bir bölenden oluşur. Bu bir yorum değil, tanım gereği böyledir: uluslararası piyasada altın dolar cinsinden ons olarak fiyatlanır, Türkiye'de ise lira cinsinden gram olarak alınır.",
-          "Bunun doğrudan sonucu şudur: gram altının yarın nerede olacağını söylemek için hem ons altının hem de kurun yarın nerede olacağını söylemek gerekir. Bu iki soru birbirinden bağımsızdır ve farklı dinamikleri vardır. Ons altını Fed faizi, reel getiri ve dolar endeksi sürükler; kuru ise yurt içi para politikası ve dış denge belirler.",
+          "Bunun doğrudan sonucu şudur: gram altının yarın nerede olacağını söylemek için hem ons altının hem de kurun yarın nerede olacağını söylemek gerekir. Bu iki soru birbirinden bağımsızdır ve farklı dinamikleri vardır. Ons altını [Fed faizi](/rehber/enflasyon-fed-altin), reel getiri ve dolar endeksi sürükler; kuru ise yurt içi para politikası ve dış denge belirler.",
           "Tek bir gram rakamı veren içerik, bu iki tahmini birleştirmiş ama genellikle hangisinden ne kadar geldiğini söylememiştir. Rakam tutmadığında hangi ayağın yanıldığı da anlaşılamaz."
         ],
         "table": {
@@ -4625,7 +4625,7 @@
       {
         "heading": "Bu sitede hangi yarısı ölçülüyor",
         "paragraphs": [
-          "Buradaki model yalnızca ons altını tahmin eder. Girdilerinin tamamı uluslararası serilerdir: tahvil getirileri, reel faiz, dolar endeksi, enflasyon beklentisi, oynaklık endeksi ve petrol. Kur bu girdilerin arasında yoktur ve modelin çıktısı da kur içermez.",
+          "Buradaki model yalnızca ons altını tahmin eder. Girdilerinin tamamı uluslararası serilerdir: tahvil getirileri, reel faiz, [dolar endeksi](/rehber/dolar-endeksi-altin), enflasyon beklentisi, oynaklık endeksi ve petrol. Kur bu girdilerin arasında yoktur ve modelin çıktısı da kur içermez.",
           "Bunun bilinçli bir tercih olmasının sebebi ölçülebilirlik. Ons tahmininin isabeti, modelin hiç görmediği günler üzerinde ölçülür ve sayı olarak yayımlanır. Kur için böyle bir ölçüm yapılmadığı sürece, kur eklenmiş bir gram tahmininin hata payı hakkında dürüstçe söylenebilecek hiçbir şey yoktur.",
           "Panelin TL getirisi bölümü tam da bu ayrımı korur: ons tahminini alır, kuru bugünkü değeriyle sabit tutar ve sonucu TL cinsinden gösterir. Böylece rakamın hangi kısmının ölçüldüğü bellidir."
         ],
@@ -4640,7 +4640,7 @@
       {
         "heading": "Ons tarafının isabeti ne kadar",
         "paragraphs": [
-          "Tahminin denetlenebilir yarısının karnesi açık. Her vade için modelin hiç görmediği günlerde ortalama yanılma, yönü doğru bilme oranı ve basit bir kurala göre üstünlüğü ölçülür. Bu üçüncü sütun önemlidir: \"hiç tahmin etme, fiyat aynı kalır de\" kuralını yenemeyen bir model pratikte bilgi taşımıyor demektir.",
+          "Tahminin denetlenebilir yarısının [karnesi](/karne) açık. Her vade için modelin hiç görmediği günlerde ortalama yanılma, yönü doğru bilme oranı ve basit bir kurala göre üstünlüğü ölçülür. Bu üçüncü sütun önemlidir: \"hiç tahmin etme, fiyat aynı kalır de\" kuralını yenemeyen bir model pratikte bilgi taşımıyor demektir.",
           "Aşağıdaki sayılar sitenin canlı ölçüm ucundan gelir ve model her yeniden eğitildiğinde güncellenir. Sabit bir pazarlama rakamı değildir."
         ],
         "table": {
@@ -4682,7 +4682,7 @@
         "paragraphs": [
           "İki belirsiz sayıyı çarptığınızda sonucun belirsizliği ikisinden de büyük olur. Ons tahmininin 30 günlük bandı yaklaşık artı eksi yüzde yedidir. Kur için benzer bir bant eklendiğinde gram bandı bu ikisinin bileşimi kadar genişler.",
           "Pratikte bu şu demektir: ons için \"yüzde üç artar, artı eksi yedi\" diyebilen bir model, gram için çok daha geniş bir aralık söylemek zorundadır. Dar bir gram aralığı gören okuyucunun ilk sorusu, kur belirsizliğinin nereye gittiği olmalıdır.",
-          "Bu yüzden gram tarafında tek sayı yerine senaryo tablosu kullanmak daha dürüsttür. Kuru bir varsayım olarak açıkça yazmak, onu sessizce tahmine gömmekten iyidir."
+          "Bu yüzden gram tarafında tek sayı yerine [senaryo tablosu](/rehber/gram-altin-2026-senaryolari) kullanmak daha dürüsttür. Kuru bir varsayım olarak açıkça yazmak, onu sessizce tahmine gömmekten iyidir."
         ]
       },
       {
@@ -4757,7 +4757,7 @@
     "keyword": "gram altın neden yükseldi ons mu kur mu",
     "title": "Gram Altın Yükseldi: Ons mu Kur mu İtti?",
     "seoTitle": "Gram Altını Ons mu Kur mu Yükseltti",
-    "updated": "2026-09-01",
+    "updated": "2026-12-24",
     "category": "Gram Altın ve Kur",
     "panel": "altin-tl-getirisi",
     "summary": "Gram altındaki her hareket ikiye ayrılabilir: altının kendi değeri ve kur. Ayrıştırmanın formülü, örnek hesabı ve kararınızı neden değiştirdiği.",
@@ -4838,7 +4838,7 @@
         "heading": "Ayrıştırma kararınızı nasıl değiştirir",
         "paragraphs": [
           "Amacınız enflasyona ve kur riskine karşı korunmaksa, gram getirisinin kur kaynaklı olması sizin için sorun değildir; koruma zaten çalışmıştır. Ama amacınız altının kendi değer artışından kazanmaksa, kur kaynaklı bir yükseliş beklediğiniz şey değildir.",
-          "Aynı şekilde alım zamanlaması da değişir. Ons yüksek ama kur düşükken alınan altın, ons düşük kur yüksekken alınan altından farklı bir risk taşır. İkisinde de gram fiyatı aynı olabilir."
+          "Aynı şekilde [alım zamanlaması](/rehber/altin-alim-zamani-nasil-belirlenir) da değişir. Ons yüksek ama kur düşükken alınan altın, ons düşük kur yüksekken alınan altından farklı bir risk taşır. İkisinde de gram fiyatı aynı olabilir."
         ],
         "list": {
           "items": [
@@ -4852,7 +4852,7 @@
       {
         "heading": "Ayrıştırmayı kendiniz yapmak",
         "paragraphs": [
-          "İki tarih seçin. Her tarih için ons altın fiyatını ve dolar/TL kurunu not edin. Her biri için yüzde değişimi bulun, sonra gram değişimini bu ikisinin çarpımsal birleşimiyle kontrol edin. Sonuç gramda gördüğünüz değişime çok yakın çıkmalıdır; küçük fark, ürünün milyem ve işçilik payından gelir.",
+          "İki tarih seçin. Her tarih için ons altın fiyatını ve dolar/TL kurunu not edin. Her biri için yüzde değişimi bulun, sonra gram değişimini bu ikisinin çarpımsal birleşimiyle kontrol edin. Sonuç gramda gördüğünüz değişime çok yakın çıkmalıdır; küçük fark, ürünün [milyem](/rehber/has-altin-milyem-nedir) ve işçilik payından gelir.",
           "Hesabın tutmadığı tek durum, farklı kaynaklardan alınmış fiyatlar kullanmaktır. Ons fiyatını bir yerden, kuru başka bir saatteki değerden almak sonucu bozar."
         ],
         "list": {
@@ -4931,7 +4931,7 @@
         "heading": "Neden tek bir 2027 rakamı vermiyoruz",
         "paragraphs": [
           "Bir yıl sonrası için gram altın hedefi vermek, hem altının hem kurun bir yıl sonraki seviyesini bilmeyi gerektirir. Bu iki tahminin de isabetini ölçmek gerekir ve bir yıllık vadede ölçüm neredeyse imkânsızdır: elinizde birbirinden bağımsız yalnızca birkaç yıl vardır.",
-          "Bu sitedeki modelin en uzun vadesi 30 gündür ve o vadenin isabeti 529 bağımsız gün üzerinde ölçülmüştür. Bir yıllık vadede aynı ölçümü yapmak için onlarca yıllık veri gerekirdi ve o veri de bugünkü para politikası rejimini yansıtmazdı.",
+          "[Bu sitedeki modelin](/rehber/yapay-zeka-altin-tahmini) en uzun vadesi 30 gündür ve o vadenin isabeti 529 bağımsız gün üzerinde ölçülmüştür. Bir yıllık vadede aynı ölçümü yapmak için onlarca yıllık veri gerekirdi ve o veri de bugünkü para politikası rejimini yansıtmazdı.",
           "Yayımlanmayan bir isabet oranıyla verilen hedef, denetlenemeyen bir görüştür. Onun yerine varsayımları görünür kılıyoruz."
         ]
       },
@@ -5053,7 +5053,7 @@
         "heading": "Bu sayfanın söylemediği şey",
         "paragraphs": [
           "Bu sayfa 2027 için gram altının nerede olacağını söylemiyor ve söyleyecek bir dayanağı da yok. Söylediği şey, herhangi bir gram hedefinin hangi iki varsayımdan üretildiği ve o varsayımların sonucu ne kadar değiştirdiği.",
-          "Ölçülmüş kısım kısa vadeli ons tahminidir ve karnesi yukarıda açıkça duruyor. Geri kalan her şey senaryodur; kimin senaryosu olduğunu bilerek okumak, rakamın kendisinden daha değerlidir."
+          "Ölçülmüş kısım kısa vadeli ons tahminidir ve [karnesi](/karne) yukarıda açıkça duruyor. Geri kalan her şey senaryodur; kimin senaryosu olduğunu bilerek okumak, rakamın kendisinden daha değerlidir."
         ]
       }
     ],
@@ -5097,7 +5097,7 @@
     "keyword": "dolar yükselince altın ne olur",
     "title": "Dolar Yükselirken Gram Altın Ne Yapar?",
     "seoTitle": "Dolar Yükselince Gram Altın",
-    "updated": "2026-09-01",
+    "updated": "2026-12-24",
     "category": "Gram Altın ve Kur",
     "panel": "altin-tl-getirisi",
     "summary": "Dolar yükselince altın düşer denir ama Türkiye'de tam tersi olur. Dolar endeksi ile dolar/TL kurunun altına zıt etkisini örnekle açıklıyoruz.",
@@ -5114,8 +5114,8 @@
       {
         "heading": "İki farklı dolar, iki farklı etki",
         "paragraphs": [
-          "Uluslararası piyasada altın dolarla fiyatlanır. Dolar diğer büyük para birimleri karşısında güçlendiğinde, aynı miktar altın için daha az dolar gerekir; ons altın fiyatı düşme eğilimine girer. Bu ilişki dolar endeksi üzerinden ölçülür ve modelin girdilerinden biridir.",
-          "Türkiye'de ise gram altın fiyatının içinde dolar/TL kuru vardır. Kur yükseldiğinde, ons altın hiç değişmese bile gram altın yükselir. Burada altınla ilgili bir şey olmamıştır; liranın değeri düşmüştür.",
+          "Uluslararası piyasada altın dolarla fiyatlanır. Dolar diğer büyük para birimleri karşısında güçlendiğinde, aynı miktar altın için daha az dolar gerekir; ons altın fiyatı düşme eğilimine girer. Bu ilişki [dolar endeksi](/rehber/dolar-endeksi-altin) üzerinden ölçülür ve modelin girdilerinden biridir.",
+          "Türkiye'de ise gram altın fiyatının içinde [dolar/TL kuru](/rehber/gram-altin-ons-mu-kur-mu) vardır. Kur yükseldiğinde, ons altın hiç değişmese bile gram altın yükselir. Burada altınla ilgili bir şey olmamıştır; liranın değeri düşmüştür.",
           "Bu iki mekanizmayı karıştırmak, en sık görülen yanlış anlamalardan biridir. \"Dolar arttı ama altın da arttı, bu nasıl oluyor\" sorusunun cevabı burada saklıdır."
         ],
         "table": {
@@ -5243,7 +5243,7 @@
     "keyword": "22 ayar bilezik hesaplama",
     "title": "22 Ayar Bilezik Fiyatı Nasıl Hesaplanır?",
     "seoTitle": "22 Ayar Bilezik Hesaplama",
-    "updated": "2026-09-01",
+    "updated": "2026-12-24",
     "category": "Hesaplama ve İşçilik",
     "panel": "ziynet-altin-fiyatlari",
     "summary": "22 ayar bileziğin fiyatı iki parçadan oluşur: içindeki saf altın ve işçilik. İkisini canlı ons fiyatından ayıran hesap ve karşılaştırma yöntemi.",
@@ -5262,7 +5262,7 @@
         "paragraphs": [
           "22 ayar, 24 birimlik saflık ölçeğinde 22 birim altın demektir. Ondalık karşılığı binde 916'dır. Yani 20 gramlık bir 22 ayar bilezikte yaklaşık 18,3 gram saf altın bulunur; kalan kısım dayanıklılık için eklenen alaşımdır.",
           "Bu ayrım hesabın tamamını belirler. Bileziğin gram ağırlığı üzerinden yapılan hesap fiyatı olduğundan yüksek gösterir; doğru hesap saf altın miktarı üzerinden yapılır.",
-          "Ziynet ürünlerinde de aynı milyem geçerlidir. Çeyrek altın 1,75 gram gelir ama içinde 1,603 gram saf altın vardır."
+          "Ziynet ürünlerinde de aynı [milyem](/rehber/has-altin-milyem-nedir) geçerlidir. Çeyrek altın 1,75 gram gelir ama içinde 1,603 gram saf altın vardır."
         ],
         "table": {
           "caption": "Ürünlerin gram ağırlığı ve saf altın içeriği",
@@ -5316,7 +5316,7 @@
         "heading": "Adım adım hesap",
         "paragraphs": [
           "Hesap üç adımdır ve her adımda kullandığınız sayının nereden geldiğini bilmeniz gerekir. Ons fiyatı ve kur canlı verilerdir; bileziğin gramı ve milyemi ise üründe sabittir.",
-          "Sonuçta elde ettiğiniz rakam, bileziğin içindeki altının o andaki piyasa değeridir. Kuyumcunun istediği fiyat bunun üzerinde olacaktır; aradaki fark işçilik ve satıcı payıdır."
+          "Sonuçta elde ettiğiniz rakam, bileziğin içindeki altının o andaki piyasa değeridir. Kuyumcunun istediği fiyat bunun üzerinde olacaktır; aradaki fark [işçilik](/rehber/altin-iscilik-payi) ve satıcı payıdır."
         ],
         "list": {
           "ordered": true,
@@ -5370,7 +5370,7 @@
         "heading": "Hesabı bozan noktalar",
         "paragraphs": [
           "En sık hata, gram ağırlığını saf altın gibi kullanmaktır; bu, bileziğin altın içeriğini yüzde dokuz kadar fazla gösterir. İkinci hata, alış fiyatıyla satış fiyatını karıştırmaktır: kuyumcunun size sattığı fiyat ile sizden aldığı fiyat farklıdır.",
-          "Üçüncüsü, eski ve yeni ziynet ürünlerinin gramajlarını karıştırmaktır. Eski tarihli çeyrek altınlar daha ağırdır ve saf altın içerikleri de farklıdır."
+          "Üçüncüsü, eski ve yeni ziynet ürünlerinin gramajlarını karıştırmaktır. Eski tarihli [çeyrek altınlar](/rehber/ceyrek-altin-kac-gram) daha ağırdır ve saf altın içerikleri de farklıdır."
         ]
       }
     ],
@@ -5414,7 +5414,7 @@
     "keyword": "altın işçilik payı ne kadar olmalı",
     "title": "Altında İşçilik Payı Ne Kadar Olmalı?",
     "seoTitle": "Altında İşçilik Payı",
-    "updated": "2026-09-01",
+    "updated": "2026-12-24",
     "category": "Hesaplama ve İşçilik",
     "panel": "ziynet-altin-fiyatlari",
     "summary": "İşçilik payı ürüne göre değişir ve canlı veriyle ölçülebilir. Gram altında yüzde 0,1, ziynette yüzde 1-2: sayıların nereden geldiği ve nasıl pazarlık edileceği.",
@@ -5481,7 +5481,7 @@
         "paragraphs": [
           "İşçilik, ürünü aldığınızda ham altın değerinin üstüne ödediğiniz farktır. Makas ise aynı anda geçerli olan alış ve satış fiyatları arasındaki farktır. İkisi ayrı kalemlerdir ve alım satım döngüsünde ikisini de ödersiniz.",
           "Pratikte bu şu demektir: bir ürünü alıp hemen geri satsanız bile, hem işçiliği hem makası kaybedersiniz. Kısa vadeli alım satımı pahalı yapan şey budur.",
-          "Bu iki kalemi ayırmak, nerede tasarruf edebileceğinizi gösterir. Makası ürün seçimiyle ve zamanlamayla, işçiliği ise pazarlıkla ve ürün tipini değiştirerek küçültürsünüz."
+          "Bu iki kalemi ayırmak, nerede tasarruf edebileceğinizi gösterir. Makası ürün seçimiyle ve [zamanlamayla](/rehber/altin-alim-zamani-nasil-belirlenir), işçiliği ise pazarlıkla ve ürün tipini değiştirerek küçültürsünüz."
         ]
       },
       {
@@ -5496,7 +5496,7 @@
         "heading": "Pazarlıkta ne söylemeli",
         "paragraphs": [
           "Toplam fiyat üzerinden pazarlık etmek zayıf bir konumdur çünkü satıcı fiyatın altın kısmını gerekçe gösterebilir. Doğru yaklaşım, hesabı ayırıp doğrudan işçilik payını konuşmaktır.",
-          "\"Bu bileziğin içinde şu kadar saf altın var, bugünkü değeri şu; siz şu kadar istiyorsunuz, aradaki fark şu oranda\" cümlesi konuşmayı ölçülebilir bir zemine taşır. Pazarlığın yapılabileceği tek kalem zaten odur."
+          "\"Bu [bileziğin](/rehber/22-ayar-bilezik-hesaplama) içinde şu kadar saf altın var, bugünkü değeri şu; siz şu kadar istiyorsunuz, aradaki fark şu oranda\" cümlesi konuşmayı ölçülebilir bir zemine taşır. Pazarlığın yapılabileceği tek kalem zaten odur."
         ],
         "list": {
           "items": [
@@ -5574,7 +5574,7 @@
         "paragraphs": [
           "Bir ziynet altınını satın alırken içindeki saf altının piyasa değerinin üzerine işçilik ve satıcı payı ödersiniz. Sattığınızda ise size çoğunlukla içindeki altının karşılığı ödenir; işçiliğin büyük kısmı geri gelmez. Bu birinci kalemdir.",
           "İkinci kalem alış-satış makasıdır. Aynı anda bile alış fiyatı satış fiyatından düşüktür ve bu fark her iki yönde işlem yaparken karşınıza çıkar.",
-          "Toplam kayıp bu ikisinin toplamıdır. İkisini ayırmak önemlidir çünkü birini ürün seçimiyle, diğerini zamanlama ve pazarlıkla azaltırsınız."
+          "Toplam kayıp bu ikisinin toplamıdır. İkisini ayırmak önemlidir çünkü birini ürün seçimiyle, diğerini [zamanlama](/rehber/altin-alim-zamani-nasil-belirlenir) ve pazarlıkla azaltırsınız."
         ],
         "table": {
           "caption": "Bozdurma kaybını oluşturan kalemler",
@@ -5618,7 +5618,7 @@
         "heading": "Kaybı gün cinsinden düşünmek",
         "paragraphs": [
           "Yüzde olarak ifade edilen bir kayıp soyut kalabilir. Onu somutlaştırmanın iyi bir yolu, altının tipik günlük hareketiyle karşılaştırmaktır.",
-          "Modelin ölçtüğü belirsizlik bandı 7 günlük vadede yaklaşık artı eksi yüzde 3,6'dır. Yüzde iki civarındaki bir bozdurma kaybı, bu ölçekte birkaç günlük tipik dalgalanmaya denk gelir. Yani altını bir hafta tutup satmak, kaybı kapatmak için piyasanın lehinize hareket etmesini gerektirir.",
+          "Modelin ölçtüğü [belirsizlik bandı](/rehber/altin-atr-oynaklik) 7 günlük vadede yaklaşık artı eksi yüzde 3,6'dır. Yüzde iki civarındaki bir bozdurma kaybı, bu ölçekte birkaç günlük tipik dalgalanmaya denk gelir. Yani altını bir hafta tutup satmak, kaybı kapatmak için piyasanın lehinize hareket etmesini gerektirir.",
           "Uzun vadede aynı kayıp önemsizleşir; otuz günlük bantla karşılaştırıldığında oran belirgin biçimde küçülür. Bozdurma kaybı, kısa vadeli işlemi cezalandıran ama uzun vadeli birikimi az etkileyen bir maliyettir."
         ]
       },
@@ -5658,7 +5658,7 @@
         "heading": "Bozdurmayı ertelemenin ölçülebilir değeri",
         "paragraphs": [
           "Bozdurma kaybı sabit bir tutardır ve elde tutma süresiyle değişmez. Buna karşılık altının fiyat hareketi süreyle birlikte büyür. Bu asimetri, kaybın göreli ağırlığının zamanla azalması demektir.",
-          "Modelin ölçtüğü belirsizlik bandı 7 günlük vadede yaklaşık artı eksi yüzde 3,6 iken 30 günlük vadede yüzde 7,3'e çıkar. Yüzde iki civarındaki bir bozdurma kaybı, kısa vadede bandın önemli bir kısmını yerken uzun vadede oransal olarak küçülür.",
+          "Modelin ölçtüğü belirsizlik bandı 7 günlük vadede yaklaşık artı eksi yüzde 3,6 iken [30 günlük vadede](/panel/ons-altin-tahmini) yüzde 7,3'e çıkar. Yüzde iki civarındaki bir bozdurma kaybı, kısa vadede bandın önemli bir kısmını yerken uzun vadede oransal olarak küçülür.",
           "Bu, satışı ertelemenin her zaman doğru olduğu anlamına gelmez; nakde ihtiyacınız varsa hesap zaten farklıdır. Söylediği şey daha dar: kısa aralıklarla alıp satmak, bu maliyet yapısında en pahalı davranıştır."
         ],
         "list": {
@@ -5735,7 +5735,7 @@
       {
         "heading": "Aynı para, farklı saf altın",
         "paragraphs": [
-          "İki ürün arasındaki ilk fark saflıktır. Gram altın binde 995 saflıktadır; 22 ayar bilezik binde 916. Yani her gram bilezikte, gram altına göre yaklaşık yüzde sekiz daha az saf altın bulunur.",
+          "İki ürün arasındaki ilk fark saflıktır. Gram altın binde 995 saflıktadır; [22 ayar bilezik](/rehber/22-ayar-bilezik-hesaplama) binde 916. Yani her gram bilezikte, gram altına göre yaklaşık yüzde sekiz daha az saf altın bulunur.",
           "İkinci fark işçiliktir. Panelde ölçülen değerlere göre gram altında işçilik ve satıcı payı yüzde 0,1 civarında kalırken ziynet ürünlerinde yüzde 1 ile 2 arasına çıkar; işlenmiş bileziklerde daha da yükselir.",
           "Bu iki fark üst üste bindiğinde, aynı bütçeyle alınan saf altın miktarındaki ayrım küçümsenecek gibi değildir."
         ],
@@ -5794,7 +5794,7 @@
       {
         "heading": "Likidite ve bölünebilirlik",
         "paragraphs": [
-          "Ziynet ürünlerinin bir avantajı bölünebilirliktir. İhtiyaç doğduğunda tek bir çeyrek satmak, büyük bir bileziği bozdurmaktan kolaydır. Bu, acil nakit ihtiyacı ihtimali olan biri için gerçek bir fayda sağlar.",
+          "Ziynet ürünlerinin bir avantajı bölünebilirliktir. İhtiyaç doğduğunda tek bir çeyrek satmak, büyük bir bileziği [bozdurmaktan](/rehber/ziynet-bozdurma-kaybi) kolaydır. Bu, acil nakit ihtiyacı ihtimali olan biri için gerçek bir fayda sağlar.",
           "Gram altın da bölünebilir ama farklı gramajlarda alım yapmak gerekir. Tek bir büyük parça almak yerine küçük parçalara yaymak, ileride kısmi satış imkânı verir.",
           "İşlenmiş bilezikte bölünebilirlik yoktur; ürün bir bütündür ve kısmi satış mümkün değildir."
         ],
@@ -5846,7 +5846,7 @@
       {
         "heading": "İki ürünü doğru karşılaştırmak",
         "paragraphs": [
-          "Karşılaştırmayı gram ağırlığı üzerinden yapmak yanıltıcıdır çünkü milyemler farklıdır. Doğru karşılaştırma, aynı bütçeyle alınan saf altın miktarı üzerinden yapılır.",
+          "Karşılaştırmayı gram ağırlığı üzerinden yapmak yanıltıcıdır çünkü [milyemler](/rehber/has-altin-milyem-nedir) farklıdır. Doğru karşılaştırma, aynı bütçeyle alınan saf altın miktarı üzerinden yapılır.",
           "Bunun için her iki ürün için de ham altın değerini hesaplayıp bütçenizi bu değere bölün. Ortaya çıkan saf gram miktarları doğrudan karşılaştırılabilir; aradaki fark ödediğiniz ek maliyetin karşılığıdır."
         ]
       },
@@ -5966,7 +5966,7 @@
       {
         "heading": "Bu sitedeki görüş neye dayanıyor",
         "paragraphs": [
-          "Buradaki yorum bir kişinin kanaati değil, bir modelin çıktısıdır. Model ons altının 7, 14 ve 30 günlük getirisini tahmin eder; girdileri tahvil getirileri, reel faiz, dolar endeksi, enflasyon beklentisi, oynaklık ve petrol gibi uluslararası serilerdir.",
+          "Buradaki yorum bir kişinin kanaati değil, bir modelin çıktısıdır. Model ons altının 7, 14 ve 30 günlük getirisini tahmin eder; girdileri tahvil getirileri, reel faiz, [dolar endeksi](/rehber/dolar-endeksi-altin), enflasyon beklentisi, oynaklık ve petrol gibi uluslararası serilerdir.",
           "Önemli olan kısım şu: modelin isabeti, hiç görmediği günler üzerinde ölçülür ve sonuç yayımlanır. Yani buradaki görüşün geçmişte ne kadar tuttuğunu okuyabilirsiniz. Aşağıdaki sayılar sitenin canlı ölçüm ucundan gelir ve model her yeniden eğitildiğinde güncellenir."
         ],
         "table": {
@@ -6014,9 +6014,9 @@
       {
         "heading": "Gün içi yorum ayrı bir sorudur",
         "paragraphs": [
-          "\"Bugün ne olur\" ile \"otuz günde ne olur\" farklı sorulardır ve farklı araçlar ister. Gün içi tarafta panel, 5 dakikalık mumlardan hız, ivme, RSI, MACD ve hacim gücünü hesaplayıp tek bir momentum skoruna indirir.",
+          "\"Bugün ne olur\" ile \"otuz günde ne olur\" farklı sorulardır ve farklı araçlar ister. Gün içi tarafta panel, 5 dakikalık mumlardan hız, ivme, [RSI](/rehber/altin-rsi-nedir), MACD ve hacim gücünü hesaplayıp tek bir momentum skoruna indirir.",
           "Buradaki kritik nokta sabit eşik kullanılmamasıdır: aynı on dolarlık hareket sakin bir seansta güçlü, çalkantılı bir seansta zayıf okunur. Yön ancak hareket seansın kendi dalgalanmasından ayırt edilebildiğinde bildirilir; ayırt edilemiyorsa bölüm \"yönsüz\" der.",
-          "Bu ikisini karıştırmamak gerekir. Gün içi momentumun aşağı olması, otuz günlük görüşün de aşağı olduğu anlamına gelmez."
+          "Bu ikisini karıştırmamak gerekir. Gün içi [momentumun](/panel/altin-momentum-gucu) aşağı olması, otuz günlük görüşün de aşağı olduğu anlamına gelmez."
         ]
       },
       {
@@ -6041,7 +6041,7 @@
           "Bu sayfa yöntemi anlatır, günün rakamını değil. Bir yorumun tazeliği önemlidir ve sabit bir makale bunu sağlayamaz; yayımlandığı gün doğru olan sayı bir hafta sonra yanıltıcı olur. Günün yorumu bu yüzden ayrı bir sayfada durur ve fiyat hareket ettikçe yeniden yazılır.",
           "O metni beş rolden oluşan bir yapay zekâ masası yazar: teknik analist, takvim ve haber gözcüsü, makro analist, baş analist ve metni kaleme alan anlatıcı. Metindeki her sayı o an ölçülmüş veri paketinden gelir ve yayımlanmadan önce paketle karşılaştırılır; pakette olmayan bir sayı metne giremez. Yorumun yazıldığı andaki fiyat metnin üstünde açıkça yazar.",
           "Masa fiyatı beş dakikada bir kontrol eder. Fiyat yarım yüzdeden fazla oynadıysa ve en az bir saat geçtiyse, ya da dört saat dolduysa metni yeniden yazar. Yani okuduğunuz yorum en fazla birkaç saat önce yazılmıştır; bu makalenin sağlayamadığı tazelik oradadır.",
-          "Modelin görüşü ise panelde durur: seçtiğiniz vadedeki beklenen getiri, belirsizlik bandı ve tahmine hangi göstergenin ne kadar katkı verdiği fiyat aktıkça yeniden hesaplanır. Yorum bugünü okur, model önümüzdeki haftaları; ikisini birlikte okumak gerekir."
+          "Modelin görüşü ise panelde durur: seçtiğiniz vadedeki beklenen getiri, [belirsizlik bandı](/rehber/altin-atr-oynaklik) ve tahmine hangi göstergenin ne kadar katkı verdiği fiyat aktıkça yeniden hesaplanır. Yorum bugünü okur, model önümüzdeki haftaları; ikisini birlikte okumak gerekir."
         ]
       }
     ],
