@@ -21,6 +21,8 @@ from pathlib import Path
 
 import httpx
 
+from .redact import redact
+
 log = logging.getLogger(__name__)
 
 NARRATION_FILE = "commentary.mp3"
@@ -74,7 +76,7 @@ def synthesize_pcm(text: str, *, api_key: str, model: str, voice: str, timeout: 
     quota_hit = False
     for attempt in range(attempts):
         try:
-            response = httpx.post(url, params={"key": api_key}, json=body, timeout=timeout)
+            response = httpx.post(url, headers={"x-goog-api-key": api_key}, json=body, timeout=timeout)  # anahtar adreste değil: hata metinleri adresi taşır
             quota_hit = response.status_code == 429
             if response.status_code in (429, 503) and attempt < attempts - 1:
                 wait = float(response.headers.get("retry-after") or 15 * (attempt + 1))
@@ -91,8 +93,8 @@ def synthesize_pcm(text: str, *, api_key: str, model: str, voice: str, timeout: 
             if attempt < attempts - 1:
                 time.sleep(5)
     if quota_hit:
-        raise QuotaExhausted(f"TTS kotası (429): {last}")
-    raise RuntimeError(f"TTS üretilemedi: {last}")
+        raise QuotaExhausted(redact(f"TTS kotası (429): {last}"))
+    raise RuntimeError(redact(f"TTS üretilemedi: {last}"))
 
 
 def encode_mp3(pcm: bytes, rate: int, *, bitrate_kbps: int = 48) -> bytes:
@@ -134,7 +136,7 @@ def append_ledger(ledger_dir: Path, version: str, ok: bool, seconds: float, size
         writer = csv.writer(handle)
         if new:
             writer.writerow(["attempted_at", "version", "ok", "seconds", "bytes", "error"])
-        writer.writerow([time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()), version, int(ok), round(seconds, 1), size, error[:200]])
+        writer.writerow([time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()), version, int(ok), round(seconds, 1), size, redact(error)[:200]])
 
 
 def read_ledger(ledger_dir: Path) -> list[dict]:

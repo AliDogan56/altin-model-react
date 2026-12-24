@@ -1246,6 +1246,15 @@ Ayrıntı: `backend/commentary-service/README.md`.
   **yumuşak** bağlıdır: uç yanıt vermezse eski zincir çalışır. Dağıtımdan sonraki ilk kontrolde kayıtlı fiyat eski
   çerçevede olduğu için ~%0,6 "hareket" görülür ve 60 dk dolmuşsa bir tur yazılır. Testler `test_price_refresh.py` (11)
 
+- **Gizli değerler hata metninden ayıklanır (2026-12-24):** ses isteği anahtarı sorgu dizesinde (`?key=`) gönderiyordu; 429'da
+  httpx hata metni adresi taşıdığı için anahtar herkese açık `/v1/commentary/job` → `last_narration_error` alanında ve
+  `ledger/narration_runs.csv`'de göründü (defterde ilk kayıt 28 Eylül, 234 satır). Artık anahtar `x-goog-api-key` başlığında;
+  `app/services/redact.py` (`redact`, `redact_optional`) sorgu anahtarlarını, `Bearer` değerlerini, anahtar başlıklarını ve
+  ortamdaki `*KEY*/*TOKEN*/*SECRET*` değerlerinin kendisini `***` yapar; hata atanırken, deftere yazılırken, günlüğe basılırken
+  ve `status()` çıktısında uygulanır. **Yeni bir sağlayıcı eklerken anahtarı adrese koyma; dışarı giden her hata metni `redact`'ten
+  geçmeli.** Metin sağlayıcıları anahtarı zaten `Authorization` başlığında gönderiyordu. Sunucudaki eski defter satırları
+  temizlenmedi; anahtarın yenilenmesi kullanıcıda. Testler `test_redact.py` (4)
+
 ## Dağıtım
 
 - `docker-compose.yml`: api-gateway, market-service, model-service, commentary-service, web. Yalnız `web`
@@ -1304,7 +1313,7 @@ Ayrıntı: `backend/commentary-service/README.md`.
 
 ```
 frontend: 32 dosya, 227 test (24 Aralık) (vitest: domain + lib + app/routes + services + content + features)
-backend : model-service 106 · market-service 58 · api-gateway 5 · commentary-service 73 (pytest)
+backend : model-service 106 · market-service 58 · api-gateway 5 · commentary-service 77 (pytest)
 tsc --noEmit temiz; build: giriş 301 KB ham / 96 KB gzip, panel parçası 179 / 56, CSS 138 / 24 (14 Eylül)
 ```
 

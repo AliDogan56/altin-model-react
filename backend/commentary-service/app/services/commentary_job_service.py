@@ -18,6 +18,7 @@ from .budget import count_since, day_start, narration_allowed, parse_version, te
 from ..market_constants import LEDGER_DIR
 from .live_price_service import current_price
 from .llm_config import load_llm_settings
+from .redact import redact, redact_optional
 from .regeneration_policy import should_regenerate
 from . import commentator_service
 from .snapshot_service import build_snapshot
@@ -161,12 +162,12 @@ class CommentaryJobService:
         except QuotaExhausted as error:
             self.narration_cooldown_until = now + dt.timedelta(minutes=settings.narrate_cooldown_minutes)
             append_ledger(LEDGER_DIR, item["version"], False, time.time() - started, 0, str(error))
-            self.last_narration_error = f"kota: {error}"
+            self.last_narration_error = redact(f"kota: {error}")
             log.warning("TTS kotası; %s dk soğuma", settings.narrate_cooldown_minutes)
         except Exception as error:  # noqa: BLE001
             append_ledger(LEDGER_DIR, item["version"], False, time.time() - started, 0, f"{type(error).__name__}: {error}")
-            self.last_narration_error = f"{type(error).__name__}: {error}"
-            log.warning("Sesli anlatım üretilemedi: %s", error)
+            self.last_narration_error = redact(f"{type(error).__name__}: {error}")
+            log.warning("Sesli anlatım üretilemedi: %s", redact(error))
         return None
 
     def retry_narration_if_missing(self) -> None:
@@ -192,7 +193,7 @@ class CommentaryJobService:
         except Exception as error:  # noqa: BLE001
             self.last_commentator_error = f"{type(error).__name__}: {error}"
             self.last_commentator_refresh = now - dt.timedelta(minutes=max(interval - 15, 0))
-            log.warning("yorumcu gözcüsü başarısız: %s", error)
+            log.warning("yorumcu gözcüsü başarısız: %s", redact(error))
 
     def run_cycle(self) -> dict:
         now = dt.datetime.now(dt.UTC).replace(microsecond=0)
@@ -210,7 +211,7 @@ class CommentaryJobService:
             self.last_result = self._generate(reason)
             self.last_generation, self.last_generation_price, self.last_error, self._force = now.isoformat(), price, None, False
         except Exception as error:  # noqa: BLE001
-            self.last_error = f"{type(error).__name__}: {error}"
+            self.last_error = redact(f"{type(error).__name__}: {error}")
             self.last_error_trace = traceback.format_exc()[-800:]
         finally:
             self.generating = False
@@ -222,7 +223,7 @@ class CommentaryJobService:
             try:
                 await asyncio.to_thread(self.run_cycle)
             except Exception as error:  # noqa: BLE001
-                self.last_error = f"{type(error).__name__}: {error}"
+                self.last_error = redact(f"{type(error).__name__}: {error}")
             await asyncio.sleep(settings.check_interval_seconds)
 
     def start(self):
@@ -243,13 +244,13 @@ class CommentaryJobService:
                 "trigger": {"move_pct": settings.trigger_move_pct, "min_interval_minutes": settings.min_interval_minutes, "max_age_minutes": settings.max_age_minutes},
                 "last_check": self.last_check, "last_check_price": self.last_check_price, "last_decision": self.last_decision,
                 "last_generation": self.last_generation, "last_generation_price": self.last_generation_price, "generating": self.generating,
-                "last_result": self.last_result, "last_error": self.last_error, "last_narration_error": self.last_narration_error,
+                "last_result": self.last_result, "last_error": redact_optional(self.last_error), "last_narration_error": redact_optional(self.last_narration_error),
                 "last_narration_skip": self.last_narration_skip, "budget": self.budget(), "force_pending": self._force,
                 "last_run_plan": self.last_run_plan, "last_full_at": self.last_full_at.isoformat() if self.last_full_at else None,
                 "full_run_max_age_minutes": settings.full_run_max_age_minutes,
                 "commentators": {"refresh_minutes": settings.commentator_refresh_minutes,
                                  "last_refresh": self.last_commentator_refresh.isoformat() if self.last_commentator_refresh else None,
-                                 "last_error": self.last_commentator_error, "summary": self.last_commentator_summary},
+                                 "last_error": redact_optional(self.last_commentator_error), "summary": self.last_commentator_summary},
                 "published_version": latest["version"] if latest else None, "published_age_seconds": latest["age_seconds"] if latest else None,
                 "llm": load_llm_settings().describe()}
 
