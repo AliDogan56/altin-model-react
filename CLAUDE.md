@@ -469,6 +469,36 @@ arayüzde ayrı bir not olarak yazılır.
 - Yanıt `services/api/momentum.ts` → `parseMomentum` ile doğrulanır; bozuk şema `null`
   döner ve bölüm hiç görünmez. Kullanılmayan seviye alanları bozuk gelse bölüm yine ayakta
 
+## Altı aylık trend görünümü (2026-12-25, commit edilmedi)
+
+Bu bölüm aşağıdaki "Trend grafiği kartı" bölümünü geçersiz kılar: beş periyotlu regresyon kartı kalktı
+(`features/trend/ranges.ts`, `domain/chart/aggregate.ts` silindi). Kart artık son altı takvim ayının günlük
+mumlarını, bir analistin videoda sırayla baktığı beş işaretle okur (kullanıcı isteği). Çapa `feature-trend` ve
+panel sayfası `altin-trend-grafigi` aynı; panel metni yeni karta göre yeniden yazıldı.
+
+- **Neden değişti (aynı gün ölçüldü):** eski kart R²'yi "trendi yakından izliyor" diye anlatıyordu (aylıkta R² %88,
+  fiyat trendin %21 altında); haftalık seri zirveden %35 düşmüşken başlık "Yükseliş eğilimi" idi; devam eden dönem
+  tam gözlem sayılıyordu (3 aylıkta konum −1,57σ, son nokta çıkınca −0,29σ)
+- **Hesap `domain/chart/outlook.ts` (saf, 10 test), beş işaret, her biri −1 / 0 / +1 oy:** tepe ve dip dizisi,
+  fiyat ↔ 50 günlük ortalama, fiyat ↔ 200 günlük ortalama, 50 ↔ 200 sırası, altı aylık regresyon doğrusunun yönü.
+  Toplam ≥ 4 güçlü yükseliş, 2–3 yükseliş, −1…1 kararsız, simetriği düşüş (`verdictOf`)
+- **Tepe ve dipler zikzakla** (`findSwings`): fiyat son uçtan eşik kadar ters yöne gidince uç teyit edilir. Eşik
+  dönemin ortalama günlük gerçek aralığının üç katı, en az %3 (bugün %7,1). Son uç teyitsizdir (`pending`, grafikte
+  içi boş) ve yalnız diziyi **uzatıyorsa** sayılır: önceki dibin üstündeki teyitsiz dip "yükselen dip" değildir
+- **Kapalı piyasa mumu atılır** (`cleanCandles`): kaynak tatilde önceki kapanışı tekrar eden aralıksız satır veriyor
+  (25 Aralık: aralık 1,11 $). Yalnız bu kartta; diğer tüketiciler ham seriyi kullanmaya devam ediyor
+- **Geri alım (Fibonacci):** pencerenin en uç tepesi ile dibi arasındaki ana hareket; %23,6 / 38,2 / 50 / 61,8.
+  **İzlenen iki seviye** son tepe ve son dip (pivot kartının seviyeleriyle aynı değildir, kart ve panel metni
+  farkı yazar). Kanal eski `trendLine`'dan gelir; kart σ yerine doğruya **yüzde uzaklığı** yazar, R² gösterilmez
+- **Bu kuralların isabeti ölçülmedi**; kart ve panel metni bunu yazar. Kanal sinyali yeniden ölçüldü (250 günlük
+  regresyon, 30 işlem günü): koşulsuz +%2,29, 1σ altında +%1,36, 32 bağımsız pencere; panel metnindeki sayılar bu
+- Canlı veriyle (24 Aralık kapanışı, 130 gün): güçlü düşüş, beş işaretin beşi aşağı; tepe 4.755 $ (25 Ağu), dip
+  3.430 $ (25 Kas), geri alım %16; bozacak seviye 3.846 $, sürdürecek 3.570 $. Geçmiş tarihlerde sınandı:
+  Mart 2026 ve Ekim 2025 güçlü yükseliş, Haziran 2026 kararsız
+- Ölçüldü (1024 ve 375 px): taşma 0, kırpılan öge 0, konsolda yeni hata yok. **Açık:** dar ekranda geri alım
+  etiketi tepe işaretiyle çakışabiliyor (bugün %38,2 ↔ son T); koyu tema ve ön render'ın JavaScript'siz hâli
+  gözle kontrol edilmedi; `ons-altin-yil-sonu-tahmini` rehberi bu kartı hâlâ "uzun vadenin ne yaptığı" diye bağlıyor
+
 ## Trend grafiği kartı
 
 `frontend/src/features/trend/` — tahmin grafiğinin yanına ikinci bir kart. Sorusu farklı:
@@ -1312,7 +1342,7 @@ Ayrıntı: `backend/commentary-service/README.md`.
 ## Test
 
 ```
-frontend: 35 dosya, 255 test (25 Aralık) (vitest: domain + lib + app/routes + services + content + features)
+frontend: 35 dosya, 257 test (25 Aralık) (vitest: domain + lib + app/routes + services + content + features)
 backend : model-service 106 · market-service 58 · api-gateway 5 · commentary-service 77 (pytest)
 tsc --noEmit temiz; build: giriş 301 KB ham / 96 KB gzip, panel parçası 179 / 56, CSS 138 / 24 (14 Eylül)
 ```

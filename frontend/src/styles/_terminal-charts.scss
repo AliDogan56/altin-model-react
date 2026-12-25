@@ -159,10 +159,6 @@
 
 .terminal-trend {
   .chart-head { display:block; }
-  .chart-head .chart-tools { margin-top:var(--space-3); }
-  .chart-tools .tool-group { align-items:flex-start; flex-direction:column; }
-  .chart-tools .tool-group > span { flex:0 0 auto; }
-  .chart-tools .segmented { width:100%; overflow:visible; }
   .trend-context { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:var(--space-1-5) var(--space-4); margin:var(--space-4) 0 0; }
   .trend-context strong { font-size:var(--fs-md); font-weight:var(--fw-semibold); }
   .trend-context strong.up { color:var(--teal); }
@@ -170,13 +166,22 @@
   .trend-context strong.flat { color:var(--text-soft); }
   .trend-context > span { color:var(--muted); font-size:var(--fs-2xs); }
   .trend-wrap { height:280px; margin-top:var(--space-3); }
-  .trend-metrics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0; margin:var(--space-3) 0; border-block:1px solid var(--line); }
-  .trend-metrics > div { min-width:0; padding:var(--space-3) var(--space-2); border-bottom:1px solid var(--line-soft); }
-  .trend-metrics > div:nth-child(odd) { padding-left:0; }
-  .trend-metrics > div:last-child { grid-column:1 / -1; border-bottom:0; }
+  .trend-summary { margin:var(--space-2) 0 0; color:var(--text-soft); font-size:var(--fs-sm); line-height:var(--leading-note); }
+  .trend-summary p { margin:0 0 var(--space-1); }
+  .trend-signals { display:grid; gap:0; margin:var(--space-4) 0 0; padding:0; list-style:none; border-top:1px solid var(--line); }
+  .trend-signals li { display:grid; grid-template-columns:20px minmax(0,1fr); gap:0 var(--space-2); padding:var(--space-2-5) 0; border-bottom:1px solid var(--line-soft); }
+  .trend-signals b { grid-row:1 / span 2; font-size:var(--fs-md); font-weight:var(--fw-bold); color:var(--text-soft); }
+  .trend-signals li.up b { color:var(--teal); }
+  .trend-signals li.down b { color:var(--red); }
+  .trend-signals span { color:var(--text-strong); font-size:var(--fs-sm); font-weight:var(--fw-semibold); }
+  .trend-signals em { color:var(--text-soft); font-size:var(--fs-xs); font-style:normal; font-variant-numeric:tabular-nums; line-height:var(--leading-snug); }
+  .trend-metrics { display:grid; grid-template-columns:minmax(0,1fr); gap:0; margin:0 0 var(--space-3); border-bottom:1px solid var(--line); }
+  .trend-metrics > div { min-width:0; padding:var(--space-3) 0; border-bottom:1px solid var(--line-soft); }
+  .trend-metrics > div:last-child { border-bottom:0; }
   .trend-metrics dt { color:var(--muted); font-size:var(--fs-2xs); }
   .trend-metrics dd { margin:var(--space-1) 0; color:var(--text-strong); font-size:var(--fs-xl); font-weight:var(--fw-semibold); font-variant-numeric:tabular-nums; }
   .trend-metrics small { display:block; margin-top:var(--space-1); color:var(--muted); font-size:var(--fs-2xs); font-weight:var(--fw-regular); line-height:var(--leading-snug); }
+  .chart-legend { gap:var(--space-1-5) var(--space-3); margin-top:var(--space-2); }
   .ui-state.trend-placeholder { min-height:280px; border:0; }
 }
 
@@ -198,13 +203,13 @@
 
   .terminal-trend {
     .chart-head { display:flex; align-items:center; }
-    .chart-head .chart-tools { width:auto; margin:0; }
-    .chart-tools .tool-group { gap:var(--space-1); }
     .trend-wrap { height:330px; }
+    .trend-signals li { grid-template-columns:20px minmax(0,220px) minmax(0,1fr); align-items:baseline; }
+    .trend-signals b { grid-row:auto; }
     .trend-metrics { grid-template-columns:repeat(3,minmax(0,1fr)); }
-    .trend-metrics > div,
-    .trend-metrics > div:nth-child(odd) { padding:var(--space-3); }
-    .trend-metrics > div:last-child { grid-column:auto; }
+    .trend-metrics > div { padding:var(--space-3); border-bottom:0; border-right:1px solid var(--line); }
+    .trend-metrics > div:first-child { padding-left:0; }
+    .trend-metrics > div:last-child { padding-right:0; border-right:0; }
   }
 }
 
@@ -212,9 +217,5 @@
   .terminal-chart .chart-canvas { height:460px; }
   .terminal-trend {
     .trend-wrap { height:360px; }
-    .trend-metrics { grid-template-columns:repeat(5,minmax(0,1fr)); }
-    .trend-metrics > div { border-bottom:0; border-right:1px solid var(--line); }
-    .trend-metrics > div:first-child { padding-left:0; }
-    .trend-metrics > div:last-child { padding-right:0; border-right:0; }
   }
 }

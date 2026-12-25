@@ -7,12 +7,11 @@
 
 /* Genel yön çizgisi: seriden ayrışsın diye kesikli ve kalın. Renk yönü kodlar;
    yatayda iddia edilmez, nötr çizgi kullanılır. */
-.trend-line { stroke-width:2.4; stroke-dasharray:9 6; stroke-linecap:round; fill:none; }
+.trend-line { stroke-width:1.6; stroke-dasharray:9 6; opacity:.7; stroke-linecap:round; fill:none; }
 .trend-line.up { stroke:var(--teal); }
 .trend-line.down { stroke:var(--red); }
 .trend-line.flat { stroke:var(--muted); }
 
-.trend-endpoint { font-size:var(--fs-2xs); font-weight:var(--fw-bold); fill:var(--text-soft); }
 
 .trend-key { background:var(--muted); }
 .trend-key.up { background:var(--teal); }
@@ -21,9 +20,6 @@
 
 @media (max-width:650px) {
   .trend-wrap { height:290px; }
-  /* Aralık düğmeleri beş tane; dar ekranda tek satıra sığmaz, kaydırılır. */
-  .trend-block .segmented { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; }
-  .trend-block .segmented::-webkit-scrollbar { display:none; }
 }
 
 /* Regresyon kanalı: dışta 2σ, içte 1σ. Yönle renklendirilmez — kanal bir iddia
@@ -33,3 +29,21 @@
 .trend-band.k1 { fill:rgb(var(--zone-future-rgb) / .10); }
 
 .trend-key.band { background:rgb(var(--zone-future-rgb) / .35); }
+
+/* Hareketli ortalamalar: 50 günlük altın, 200 günlük mavi; mumların üstünde düz çizgi. */
+.ma-line { fill:none; stroke-width:1.8; stroke-linejoin:round; }
+.ma-line.m50 { stroke:var(--gold-fill); }
+.ma-line.m200 { stroke:var(--blue-fill); }
+.ma-key.m50 { background:var(--gold-fill); }
+.ma-key.m200 { background:var(--blue-fill); }
+
+/* Geri alım (Fibonacci) seviyeleri: ince, kesikli, nötr; etiket sağda. */
+.fib-line { stroke:var(--muted); stroke-width:1; stroke-dasharray:2 4; }
+.fib-label { fill:var(--text-soft); font-size:var(--fs-2xs); font-variant-numeric:tabular-nums; }
+.chart-legend i.fib-key { height:0; border-top:1px dashed var(--muted); border-radius:0; background:none; }
+
+/* Tepe ve dip işaretleri; teyitsiz son uç içi boş. */
+.swing-mark circle { fill:var(--text-strong); stroke:var(--surface); stroke-width:1.5; }
+.swing-mark.pending circle { fill:var(--surface); stroke:var(--text-strong); }
+.swing-mark text { fill:var(--text-strong); font-size:var(--fs-2xs); font-weight:var(--fw-bold); }
+.swing-key { color:var(--text-strong); font-size:var(--fs-2xs); font-weight:var(--fw-bold); }

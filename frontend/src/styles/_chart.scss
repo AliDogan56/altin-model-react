@@ -26,7 +26,7 @@
 .said-dot { fill:var(--blue-fill); stroke:var(--line-soft); stroke-width:1.5; }
 /* Çizim alanının içindeki yazılar zemin renginde hale taşır; altından geçen çizgi ya da mum yazıyı bölmez.
    Opaklık yerine renk: yarı saydam yazıda hale de saydamlaşıp çizgiyi gösteriyordu. */
-.axis.inside, .now-line-label, .trend-endpoint { paint-order:stroke; stroke:var(--surface); stroke-width:4px; stroke-linejoin:round; }
+.axis.inside, .now-line-label, .fib-label, .swing-mark text { paint-order:stroke; stroke:var(--surface); stroke-width:4px; stroke-linejoin:round; }
 .axis.inside { text-anchor:start; }
 .axis.time { font-size:var(--fs-xs); }
 .axis.time.anchor { fill:var(--text); font-weight:var(--fw-bold); }

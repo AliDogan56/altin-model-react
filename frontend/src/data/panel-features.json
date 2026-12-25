@@ -90,94 +90,96 @@
   },
   {
     "slug": "altin-trend-grafigi",
-    "updated": "2026-09-07",
+    "updated": "2026-12-25",
     "anchor": "feature-trend",
     "collapsible": false,
     "title": "Ons Altın Trend Grafiği",
-    "seoTitle": "Ons Altın Trend Grafiği ve Regresyon Kanalı",
-    "summary": "Günlük, haftalık, aylık, 3 ve 6 aylık ons altın seyri; her aralığın genel yönü regresyonla hesaplanır ve trend etrafındaki kanal gösterilir.",
-    "intro": "Bu bölüm fiyatın seçilen zaman aralığındaki seyrini ve o aralığın genel yönünü gösterir. Trend çizgisi noktaları birleştirmez; logaritmik fiyat üzerinde en küçük kareler regresyonuyla hesaplanır, böylece eğim \"dönem başına yüzde kaç\" olarak okunur. Çizginin etrafındaki kanal, fiyatın trendden tipik sapmasıdır ve uyum oranını görünür kılar.",
+    "seoTitle": "Ons Altın Trend Grafiği ve 6 Aylık Teknik Görünüm",
+    "summary": "Ons altının son altı ayı tek kartta: tepe ve dip dizisi, 50 ve 200 günlük ortalamalar, trend kanalı ve Fibonacci geri alım seviyeleriyle günlük okuma.",
+    "intro": "Bu bölüm son altı ayın günlük grafiğini, bir analistin ekran başında sırayla baktığı beş işaretle okur: tepeler ve dipler hangi yöne diziliyor, fiyat 50 ve 200 günlük ortalamaların neresinde, iki ortalama birbirine göre nerede ve altı aylık kanal hangi yöne eğimli. Her işaret yukarı, aşağı ya da kararsız oy verir; kartın başındaki yön bu beş oyun toplamıdır.",
     "sections": [
       {
-        "heading": "Beş zaman aralığı, tek veri kaynağı",
+        "heading": "Altı ay, günlük mumlar ve beş işaret",
         "paragraphs": [
-          "Aralık seçimi yeni bir veri çekmez. Panelin zaten kullandığı günlük OHLC serisi seçilen döneme toplanır: haftalık kova pazartesiden başlar, çeyrek ve yarıyıl takvim sınırlarından bölünür. Her kovanın yükseği o dönemin en yükseği, düşüğü en düşüğü, kapanışı ise dönemin son işlem gününün kapanışıdır.",
-          "Günlük görünüm mum olarak çizilir; diğerleri çizgidir. Bunun sebebi okunabilirlik: altmış aylık bir seride mum gövdeleri birkaç piksele düşer ve fitiller anlamını yitirir.",
-          "Üst aralıklarda nokta sayısı doğal olarak azdır. Beş yıllık veriyle 6 aylık kovada on bir nokta oluşur; kart kaç nokta kullanıldığını her zaman yazar."
+          "Kart yeni bir veri çekmez; panelin zaten kullandığı günlük seriyi alır ve son kapanıştan geriye altı takvim ayını gösterir. Bu pencere yaklaşık yüz otuz işlem günü eder: orta vadeli yönü görmeye yetecek kadar uzun, bugünkü fiyatla ilgisini kaybetmeyecek kadar kısadır.",
+          "Piyasanın kapalı olduğu günlerde kaynak önceki kapanışı tekrar eden, aralıksız bir satır verebiliyor. Böyle bir satır son gözlem olarak sayılmaz; kart hangi günün kapanışını okuduğunu ve kaç işlem günü kullandığını başlığın yanında yazar.",
+          "Beş işaretin her biri tek başına basit bir sorudur. Kartın değeri bunları yan yana koymasında: beşi aynı yönü gösteriyorsa görünüm güçlüdür, ikiye bölünmüşse kart kararsız der ve bir yön uydurmaz."
         ],
         "table": {
-          "caption": "Aralıklar ve gösterilen nokta sayısı",
+          "caption": "Beş işaret ve her birinin nasıl oy verdiği",
           "columns": [
-            "Aralık",
-            "Görünüm",
-            "Nokta",
-            "Eğimin birimi"
+            "İşaret",
+            "Yukarı sayılır",
+            "Aşağı sayılır"
           ],
           "rows": [
             [
-              "Günlük",
-              "Mum",
-              "90",
-              "gün başına"
+              "Tepe ve dip dizisi",
+              "Son tepe ve son dip öncekilerden yüksek",
+              "Son tepe ve son dip öncekilerden düşük"
             ],
             [
-              "Haftalık",
-              "Çizgi",
-              "104",
-              "hafta başına"
+              "50 günlük ortalama",
+              "Fiyat ortalamanın üstünde",
+              "Fiyat ortalamanın altında"
             ],
             [
-              "Aylık",
-              "Çizgi",
-              "60",
-              "ay başına"
+              "200 günlük ortalama",
+              "Fiyat ortalamanın üstünde",
+              "Fiyat ortalamanın altında"
             ],
             [
-              "3 Aylık",
-              "Çizgi",
-              "21",
-              "çeyrek başına"
+              "Ortalamaların sırası",
+              "50 günlük, 200 günlüğün üstünde",
+              "50 günlük, 200 günlüğün altında"
             ],
             [
-              "6 Aylık",
-              "Çizgi",
-              "11",
-              "yarıyıl başına"
+              "Altı aylık kanal",
+              "Regresyon doğrusu yukarı eğimli",
+              "Regresyon doğrusu aşağı eğimli"
             ]
           ]
         }
       },
       {
-        "heading": "Trend neden logaritmik hesaplanıyor",
+        "heading": "Tepe ve dipler elle değil kuralla işaretlenir",
         "paragraphs": [
-          "Fiyatın kendisi üzerinde regresyon yapmak uzun serilerde yanıltır: sabit yüzde büyüme fiyat ekseninde eğri bir yol çizer, düz bir doğru ona uymaz ve serinin sonu başından fazla ağırlık kazanır.",
-          "Logaritmik fiyat üzerinde ise sabit yüzde büyüme düz bir doğrudur. Bunun iki pratik sonucu var: eğim doğrudan \"dönem başına yüzde kaç\" olarak okunur ve serinin başı ile sonu eşit ağırlık taşır.",
-          "Aynı sebeple kanal da oransaldır. Yüzde sekizlik bir sapma yüksek fiyatta daha çok dolar ettiği için bant fiyat ekseninde yukarı doğru genişler; bu bir çizim tercihi değil, ölçünün doğal sonucudur."
+          "Teknik analizin en eski tanımı şudur: yükselen piyasada her tepe öncekinden yüksek, her dip öncekinden yüksektir; düşen piyasada ikisi de alçalır. Zorluk, hangi kıpırtının tepe sayılacağına karar vermektir. Elle çizimde bu karar kişiye göre değişir.",
+          "Kart bunun yerine tek bir kural kullanır: fiyat son uçtan belirli bir oranda ters yöne gitmeden o uç tepe ya da dip sayılmaz. Oran sabit değildir; dönemin ortalama günlük hareketinin üç katıdır ve yüzde üçün altına inmez. Sakin dönemde küçük dalgalar da görünür, çalkantılı dönemde yalnız büyük dönüşler kalır.",
+          "Grafikte teyit edilmiş tepeler T, dipler D ile gösterilir. İçi boş işaret henüz teyit edilmemiş son uçtur. Teyitsiz bir dip yalnız önceki dibin altına indiyse hesaba katılır: daha düşük bir dip oluşmuştur, ama önceki dibin üstünde duran bir dip için yükselen dip demek erken olur."
         ]
       },
       {
-        "heading": "Kanal ne söyler, ne söylemez",
+        "heading": "50 ve 200 günlük ortalama, altın kesişim ve ölüm kesişimi",
         "paragraphs": [
-          "Kanal, artıkların standart sapmasından çizilir: iç bant trendin bir sigma, dış bant iki sigma uzağıdır. Dar bir kanal seyrin trendi yakından izlediğini, geniş bir kanal dağınık olduğunu gösterir. Kartın \"uyum\" sayısı da aynı şeyi rakamla söyler.",
-          "Kanalın söylemediği şey daha önemli: dışına çıkmak bir dönüş sinyali değildir. Bu sitede denendi ve ölçüldü — 250 günlük regresyona göre fiyat trendin bir sigma altındayken sonraki otuz günün ortalama getirisi yüzde 1,81, koşulsuz ortalama ise yüzde 3,12 çıktı. Yani sapma lehte değil aleyhte göründü.",
-          "Üstelik elde üst üste binmeyen yalnız otuz üç adet otuz günlük pencere var; bu farklar o örneklemde gürültüdür. Kanal bu yüzden betimleyici bir araç olarak sunulur, sinyal olarak değil."
+          "Hareketli ortalama, son elli ya da iki yüz işlem gününün kapanış ortalamasıdır. Elli günlük ortalama orta vadeli, iki yüz günlük ortalama uzun vadeli yönün ölçüsü olarak okunur. Fiyatın ortalamanın üstünde kalması alıcıların, altında kalması satıcıların baskın olduğu şeklinde yorumlanır.",
+          "Kart yalnız üstünde ya da altında demez, uzaklığı da yüzde olarak yazar. Ortalamanın yüzde bir altında olmak ile yüzde on beş altında olmak aynı şey değildir.",
+          "Elli günlük ortalamanın iki yüz günlüğü yukarı kesmesine altın kesişim, aşağı kesmesine ölüm kesişimi denir. Son altı ayda böyle bir kesişim olduysa kart tarihini verir. Bu işaret gecikmelidir: ortalamalar geçmişe baktığı için kesişim, hareketin önemli bir kısmı yaşandıktan sonra gelir."
+        ]
+      },
+      {
+        "heading": "Trend kanalı ve Fibonacci geri alım seviyeleri",
+        "paragraphs": [
+          "Kanal, elle çizilen trend kanalının kuralla çizilen karşılığıdır. Altı ayın kapanışlarına logaritmik fiyat üzerinde bir doğru uydurulur; iç bant bu doğrunun bir, dış bant iki standart sapma uzağıdır. Kart doğrunun eğimini yön olarak, fiyatın doğruya uzaklığını yüzde olarak verir.",
+          "Kanalın dışına çıkmak dönüş işareti sayılmaz. Bu sitede ölçüldü (25 Aralık 2026, 250 günlük regresyon): fiyat doğrunun bir sapma altındayken sonraki otuz işlem gününün ortalama getirisi yüzde 1,36, koşulsuz ortalama ise yüzde 2,29 çıktı. Elde üst üste binmeyen yalnız otuz iki pencere var; bu fark o örneklemde gürültüdür.",
+          "Geri alım, dönemin en uç tepesi ile dibi arasındaki ana hareketin ne kadarının geri alındığıdır. Yüzde 23,6, 38,2, 50 ve 61,8 analistlerin en çok izlediği oranlardır. Düşüşten sonraki toparlanmada bu seviyeler direnç, yükselişten sonraki geri çekilmede destek gibi okunur; hareketin yarısından fazlası geri alındıysa ana hareket zayıflamış kabul edilir."
+        ]
+      },
+      {
+        "heading": "İzlenen iki seviye ve bu kartın sınırı",
+        "paragraphs": [
+          "Kart iki seviye verir: son tepe ve son dip. Düşen bir görünümde son tepenin üstünde günlük kapanış alçalan tepe dizisini bozar; son dibin altında kapanış düşüşün sürdüğünü gösterir. Yükselen görünümde roller yer değiştirir. Bunlar hedef değil, görünümün hangi fiyatta değişmiş sayılacağının tanımıdır.",
+          "Bu seviyeler pivot kartındaki seviyelerle aynı olmak zorunda değildir. Pivot seviyeleri son tamamlanan haftanın ya da ayın yüksek, düşük ve kapanışından formülle çıkar; buradaki seviyeler altı ayın fiilen oluşmuş tepe ve dipleridir. Biri kısa vadeli, diğeri orta vadeli bir haritadır.",
+          "Kart klasik teknik analiz kurallarının özetidir, tahmin değildir. Bu kuralların isabeti bu sitede ölçülmedi; ölçülen ve karnesi yayımlanan tek şey modelin tahminidir. Trendin aşağı olması modelin aşağı dediği anlamına gelmez, tersi de doğrudur."
         ],
         "list": {
           "items": [
-            "Dar kanal: seyir trendi yakından izliyor.",
-            "Geniş kanal: dağınık seyir, genel yön zayıf.",
-            "Kanal dışına çıkmak: ölçülmüş bir dönüş sinyali değil.",
-            "Uyum oranı düşükse yönü tek başına kullanmayın."
+            "Beş işaret aynı yöndeyse görünüm güçlü, bölünmüşse kararsızdır.",
+            "Teyitsiz son tepe ya da dip grafikte içi boş gösterilir.",
+            "Kanal dışına çıkmak ölçülmüş bir dönüş işareti değildir.",
+            "İzlenen seviyeler hedef fiyat değil, görünümün değişeceği eşiklerdir."
           ]
         }
-      },
-      {
-        "heading": "Trend grafiği ile tahmin grafiğinin farkı",
-        "paragraphs": [
-          "Panelde iki grafik kartı var ve farklı sorulara cevap veriyorlar. Tahmin grafiği modelin ileriye dönük beklentisini ve belirsizlik bandını gösterir; isabeti ölçülür ve yayımlanır.",
-          "Trend grafiği ise tamamen geçmişe bakar. Hiçbir ileriye dönük iddiası yoktur, o yüzden bir isabet karnesi de yoktur. İkisini karıştırmamak gerekir: trendin yukarı olması modelin yukarı dediği anlamına gelmez, tersi de doğrudur.",
-          "Bugün örneğin doksan günlük trend aşağı, aylık trend yukarı olabilir. Bu bir çelişki değil, farklı zaman ölçeklerinin farklı şeyler söylemesidir."
-        ]
       }
     ]
   },
