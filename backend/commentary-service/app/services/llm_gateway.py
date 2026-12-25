@@ -95,6 +95,9 @@ class OpenAICompatibleProvider(Provider):
         if self.config.api_key:
             headers["Authorization"] = f"Bearer {self.config.api_key}"
         url = self.config.base_url.rstrip("/") + "/chat/completions"
+        key = (self.config.name, model)
+        if _QUOTA_UNTIL.get(key, 0) > time.time():
+            raise RuntimeError(f"{self.config.name}/{model}: günlük kota dolu, {int((_QUOTA_UNTIL[key] - time.time()) // 60)} dk daha atlanıyor")
         bodies = self._bodies(system, user, schema, max_tokens, model, extra)
         with httpx.Client(timeout=180) as client:
             response = None
@@ -105,6 +108,9 @@ class OpenAICompatibleProvider(Provider):
                     bodies = bodies[1:]; body, mode = bodies[0]   # bu uç bu biçimi desteklemiyor: bir gevşek biçime in
                     _SCHEMA_MODE[self.config.name] = mode
                     response = client.post(url, json=body, headers=headers)
+                if response.status_code == 429 and (long_wait := quota_wait_seconds(response.text, response.headers.get("retry-after"))):
+                    _QUOTA_UNTIL[key] = time.time() + long_wait
+                    raise RuntimeError(f"{self.config.name}/{model} 429: günlük kota dolu, {int(long_wait // 60)} dk sonra açılır")
                 if response.status_code in (429, 503) and attempt < 3:
                     try:
                         wait = min(float(response.headers.get("retry-after", "0") or 0), 90)
@@ -119,6 +125,39 @@ class OpenAICompatibleProvider(Provider):
         choice = payload["choices"][0]
         usage = payload.get("usage") or {}
         return (choice["message"].get("content") or ""), TokenUsage(int(usage.get("prompt_tokens", 0)), int(usage.get("completion_tokens", 0)), 0, choice.get("finish_reason"))
+
+
+# Günlük kotası dolan (sağlayıcı, model) çiftleri: süreç içinde hatırlanır, süresi dolana kadar hiç istek atılmaz.
+# Ölçüldü (25 Aralık 2026, canlı): ana modelin ücretsiz katmanı günde 20 istek; dolunca her çağrı dört kez deneyip
+# 8+16+24 sn bekliyor, sonra yedeğe geçiyordu. Bir derin turda bu dört rol için yinelendi: model süresi 200–300 sn.
+_QUOTA_UNTIL: dict[tuple[str, str], float] = {}
+_RETRY_IN_RX = re.compile(r"retry in\s+(?:(\d+)h)?(?:(\d+)m)?(?:([\d.]+)s)?", re.IGNORECASE)
+LONG_WAIT_SECONDS = 300      # bundan uzun bekleme isteyen 429 dakikalık değil günlük sınırdır: beklenmez, yedeğe geçilir
+DEFAULT_QUOTA_COOLDOWN = 3600
+
+
+def quota_wait_seconds(body: str, retry_after: str | None = None) -> float | None:
+    """429 gövdesinden bekleme süresi: "Please retry in 16h2m16.5s" ya da `retry-after` başlığı. Günlük sınır deniyor ama
+    süre verilmemişse bir saat. Kısa süreli (dakikalık) sınırda None: çağıran bekleyip yeniden dener."""
+    seconds = 0.0
+    match = _RETRY_IN_RX.search(body or "")
+    if match and any(match.groups()):
+        seconds = int(match.group(1) or 0) * 3600 + int(match.group(2) or 0) * 60 + float(match.group(3) or 0)
+    try:
+        seconds = max(seconds, float(retry_after or 0))
+    except ValueError:
+        pass
+    if seconds > LONG_WAIT_SECONDS:
+        return seconds
+    if re.search(r"per day|daily|günlük", body or "", re.IGNORECASE):
+        return max(seconds, DEFAULT_QUOTA_COOLDOWN)
+    return None
+
+
+def quota_status(now: float | None = None) -> dict[str, int]:
+    """Günlük kotası dolu görünen modeller ve kalan dakika (`/v1/commentary/job`)."""
+    now = now or time.time()
+    return {f"{provider}/{model}": int((until - now) // 60) for (provider, model), until in _QUOTA_UNTIL.items() if until > now}
 
 
 class MockProvider(Provider):

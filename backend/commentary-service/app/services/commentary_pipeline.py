@@ -403,6 +403,9 @@ def _flat(output: dict) -> str:
     return " ".join([str(output.get("baslik", "")), str(output.get("manset", "")), str(output.get("ozet", ""))] + [str(b.get("metin", "")) for b in (output.get("bolumler") or []) if isinstance(b, dict)])
 
 
+EDITOR_MIN_KEEP = 0.85   # editör bir alanı bundan fazla kısaltırsa o alan geri alınır
+
+
 def repair_dates(out: dict, log=print) -> dict:
     """Manşet, özet ve bölümlerde tarihin yanındaki yanlış gün adını takvimden düzeltir (bkz. `repair_weekdays`)."""
     fixed = 0
@@ -437,11 +440,15 @@ def edit_text(llm: LlmSettings, output: dict, edition: str, checks, log=print) -
     # kalır. Ölçüldü (25 Aralık 2026, canlı): tek alandaki sayı değişikliği bütün düzeltmeyi attırıyor, editör çağrısı boşa gidiyordu.
     edited = repair_dates(edited, log)
     reverted = 0
+    def spoiled(before: str, after: str) -> bool:
+        # Sayı değişmiş ya da metin belirgin biçimde kısalmış (editör özetleyici değil; zaten kısa bölümü daha da kısaltıyordu).
+        return _numbers(before) != _numbers(after) or len(after.split()) < len(before.split()) * EDITOR_MIN_KEEP
+
     for key in ("manset", "ozet"):
-        if _numbers(output[key]) != _numbers(edited[key]):
+        if spoiled(output[key], edited[key]):
             edited[key], reverted = output[key], reverted + 1
     for a, b in zip(output["bolumler"], edited["bolumler"]):
-        if _numbers(a["metin"]) != _numbers(b["metin"]):
+        if spoiled(a["metin"], b["metin"]):
             b["metin"], reverted = a["metin"], reverted + 1
     # Editör yalnız kendi getirdiği sorundan sorumludur: anlatıcının metninde zaten olan (ve yayına engel olmayan) bir
     # eksik, örneğin kısa bölüm, editörün düzeltmesini çöpe attırmaz.
@@ -456,9 +463,9 @@ def edit_text(llm: LlmSettings, output: dict, edition: str, checks, log=print) -
     edited["baslik"] = output["baslik"]
     log(f"editor ok {model}")
     if reverted and _flat(edited) == _flat(output):
-        return output, usage, "editör çıktısı atıldı: sayılar değişmiş"
+        return output, usage, "editör çıktısı atıldı: sayılar değişmiş ya da metin kısalmış"
     note = "düzeltildi" if _flat(edited) != _flat(output) else "değişiklik yok"
-    return edited, usage, note + (f" ({reverted} alan sayı değiştiği için geri alındı)" if reverted else "")
+    return edited, usage, note + (f" ({reverted} alan sayı değiştiği ya da kısaldığı için geri alındı)" if reverted else "")
 
 
 def write_anchor_text(llm: LlmSettings, package: dict, brief: dict, headlines: list, usage: dict, log=print, commentators: list | None = None,
@@ -536,7 +543,7 @@ def write_anchor_text(llm: LlmSettings, package: dict, brief: dict, headlines: l
             raise RuntimeError(f"anchor metni denetimi geçemedi: {problems}")
     usage["anchor"] = {**total.as_dict(), "model": model}; log(f"anchor ok {model}")
 
-    output, editor_usage, editor_note = edit_text(llm, output, edition, lambda out: hard_checks(out) + budget_problems(out["bolumler"], edition), log)
+    output, editor_usage, editor_note = edit_text(llm, output, edition, hard_checks, log)
     if editor_usage:
         usage["editor"] = editor_usage
     log(f"editör: {editor_note}")

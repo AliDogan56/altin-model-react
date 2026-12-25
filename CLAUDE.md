@@ -1384,6 +1384,20 @@ günlük üretim azalsın, kalite artsın.
   - **Dokunulmayanlar:** metin uzunluğu (model kısa yazıyor, sınırlar zaten indirildi), tekrar oranı (karşılaştırılan sürümler
     eski düzenin metinleri; yeni türler biriktikçe yeniden bakılmalı), ses (o günün sınırı dolmuştu). Yerel gerçek turlar
     üretim kotasını tüketir: canlı bülteni yedek modele düşüren buydu
+- **`c35555a` canlıda (25 Aralık 18:57); bülten yeniden üretildi:** gün adı doğru çıktı ("8 Ocak Cuma"). Metni yine yedek
+  model yazdı: 212 kelime, ilk taslakta bölümler 13–23 kelime, tekrar 0,213 (yirmi dakika önceki bültenle aynı girdi), 241 sn
+- **Ana modelin kotası ölçüldü: `gemini-3.6-flash` ücretsiz katmanda günde 20 istek** (429 gövdesi: "requests per day limit
+  exceeded on Free Tier, limit: 20", sıfırlanma Pasifik gece yarısı ≈ 11:00 TR). 16 Eylül'deki "günlük sabit kota değil" notu
+  yanlıştı. Eski düzen günde ~12 tam tur × 4 istek ≈ 48 istek istiyordu: kota her gün öğlene kalmadan bitiyor, günün geri
+  kalanını yedek model yazıyordu. Yeni düzenle (ana model yalnız baş analist ve anlatıcıda) günlük ihtiyaç en çok
+  2 derin × 3 + 4 sığ × 2 = 14 istek. Yerel gerçek tur ve elle zorlanan üretim aynı 20'den harcar
+- **Günlük kota dolunca beklenmez (commit edilmedi, dağıtılmadı; testler 92):** `llm_gateway.quota_wait_seconds` 429
+  gövdesindeki "retry in 16h2m…" süresini okur; 5 dakikadan uzunsa (ya da gövde günlük sınır diyorsa) model süreç içinde
+  `_QUOTA_UNTIL`'a yazılır, sonraki çağrılar o modele hiç istek atmadan yedeğe geçer. Önceden her rol dört kez deneyip
+  8+16+24 sn bekliyordu (derin turda model süresi 200–300 sn'nin çoğu buydu). `/job` → `llm_quota_cooldown_minutes`.
+  Dakikalık sınırda eski davranış sürer (bekle, yeniden dene)
+- **Editör bir alanı %15'ten fazla kısaltamaz** (`EDITOR_MIN_KEEP`): kısalan alan da sayı değişen alan gibi geri alınır.
+  Editörün denetiminden kelime bütçesi çıkarıldı; canlıda iki kez "bütçenin altında" diye bütün çıktısı atılmıştı
 
 ## Dağıtım
 
@@ -1443,7 +1457,7 @@ günlük üretim azalsın, kalite artsın.
 
 ```
 frontend: 35 dosya, 258 test (25 Aralık) (vitest: domain + lib + app/routes + services + content + features)
-backend : model-service 106 · market-service 58 · api-gateway 5 · commentary-service 90 (pytest)
+backend : model-service 106 · market-service 58 · api-gateway 5 · commentary-service 92 (pytest)
 tsc --noEmit temiz; build: giriş 301 KB ham / 96 KB gzip, panel parçası 179 / 56, CSS 138 / 24 (14 Eylül)
 ```
 

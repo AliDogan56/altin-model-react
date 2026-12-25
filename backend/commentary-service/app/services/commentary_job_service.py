@@ -19,6 +19,7 @@ from ..market_constants import LEDGER_DIR
 from .live_price_service import current_price
 from .llm_config import load_llm_settings
 from .redact import redact, redact_optional
+from .llm_gateway import quota_status
 from .edition_policy import BULTEN, GUNCELLEME, EditionRules, decide, edition_state, market_open
 from . import commentator_service, market_inputs_service
 from .snapshot_service import build_snapshot
@@ -291,6 +292,7 @@ class CommentaryJobService:
                             "morning_hour_tr": settings.morning_edition_hour, "evening_hour_tr": settings.evening_edition_hour, "max_updates_per_day": settings.max_updates_per_day},
                 "market_open": self.market_is_open, "last_edition": self.last_edition, "failures": self.failures,
                 "retry_after": self.retry_after.isoformat() if self.retry_after else None,
+                "llm_quota_cooldown_minutes": quota_status(),
                 "repeat": {"max_ratio": settings.repeat_max_ratio, "window": settings.repeat_window},
                 "last_check": self.last_check, "last_check_price": self.last_check_price, "last_decision": self.last_decision,
                 "last_generation": self.last_generation, "last_generation_price": self.last_generation_price, "generating": self.generating,

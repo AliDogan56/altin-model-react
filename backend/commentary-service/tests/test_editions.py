@@ -179,7 +179,7 @@ def test_editor_cannot_touch_numbers(monkeypatch):
     mixed = _output(); mixed["bolumler"][0]["metin"] = "degisim metni temiz 3.637 dolar"; mixed["bolumler"][1]["metin"] = "seviyeler metni 3.700 dolar"
     answers.append(mixed)                                              # bir alanda sayı değişmiş: o alan geri alınır, diğer düzeltme kalır
     out, _, note = cp.edit_text(llm, _output(), "guncelleme", lambda out: [])
-    assert note == "düzeltildi (1 alan sayı değiştiği için geri alındı)" and out["bolumler"][0]["metin"].startswith("degisim metni temiz") and out["bolumler"][1]["metin"] == "seviyeler metni 3.637 dolar"
+    assert note == "düzeltildi (1 alan sayı değiştiği ya da kısaldığı için geri alındı)" and out["bolumler"][0]["metin"].startswith("degisim metni temiz") and out["bolumler"][1]["metin"] == "seviyeler metni 3.637 dolar"
     answers.append(better)
     assert "yasak terim" in cp.edit_text(llm, _output(), "guncelleme", lambda out: ["yasak terim"] if "temiz" in out["bolumler"][0]["metin"] else [])[2]   # editörün getirdiği sorun
     assert cp.edit_text(llm, _output(), "guncelleme", lambda out: [f"degisim {len(out['bolumler'][0]['metin'].split())} kelime (en az 50)"])[2] == "düzeltildi"      # anlatıcıdan kalan sorun editörü düşürmez
@@ -251,3 +251,42 @@ def test_wrong_weekday_is_repaired_from_the_calendar():
     logs = []
     fixed = cp.repair_dates(out, logs.append)
     assert fixed["ozet"] == "8 Ocak 2027 Cuma" and fixed["bolumler"][0]["metin"] == "1 Ocak 2027 Cuma tatil." and "2 yer" in logs[0]
+
+
+def test_daily_quota_is_remembered_instead_of_retried(monkeypatch):
+    from app.services import llm_gateway as gw
+    body = "Quota exceeded ... Generate content requests per day limit exceeded on Free Tier. Please retry in 16h2m16.5s."
+    assert gw.quota_wait_seconds(body) == 16 * 3600 + 2 * 60 + 16.5
+    assert gw.quota_wait_seconds("Rate limit reached. Please retry in 7.5s.") is None and gw.quota_wait_seconds("limit", "20") is None   # dakikalık sınır: bekle, yeniden dene
+    assert gw.quota_wait_seconds("requests per day limit exceeded") == 3600 and gw.quota_wait_seconds("x", "900") == 900
+    calls = []
+
+    class Response:
+        status_code, text, headers = 429, body, {}
+
+    class Client:
+        def __init__(self, *a, **k): pass
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def post(self, *a, **k): calls.append(1); return Response()
+    monkeypatch.setattr(gw.httpx, "Client", Client)
+    monkeypatch.setattr(gw.time, "sleep", lambda s: pytest.fail("günlük kotada beklenmemeli"))
+    monkeypatch.setattr(gw, "_QUOTA_UNTIL", {})
+    provider = gw.PROVIDER_CLASSES["openai_compatible"](ProviderConfig("g", "openai_compatible", base_url="https://x/v1"))
+    with pytest.raises(RuntimeError, match="günlük kota dolu"):
+        provider.complete("s", "u", None, 10, "ana-model")
+    with pytest.raises(RuntimeError, match="atlanıyor"):
+        provider.complete("s", "u", None, 10, "ana-model")
+    assert len(calls) == 1 and gw.quota_status()["g/ana-model"] >= 961       # ikinci çağrı hiç istek atmadı
+    llm = LlmSettings(providers={"g": ProviderConfig("g", "openai_compatible", base_url="https://x/v1"), "m": ProviderConfig("m", "mock")},
+                      roles={"anchor": RoleConfig("anchor", "g", "ana-model", fallbacks=[{"provider": "m", "model": "mock-1"}])})
+    assert gw.ask(llm, "anchor", "s", "u", cp.SUNUM_SCHEMA)[2] == "m/mock-1" and len(calls) == 1
+
+
+def test_editor_may_not_shrink_a_section(monkeypatch):
+    llm = LlmSettings(providers={"m": ProviderConfig("m", "mock")}, roles={"editor": RoleConfig("editor", "m", "mock-1")})
+    original = _output(); original["bolumler"][1]["metin"] = "seviyeler bölümü yirmi kelimeye yakın bir metin taşıyor ve editör bunu yarıya indirmeye kalkıyor 3.637 dolar"
+    shorter = json.loads(json.dumps(original)); shorter["bolumler"][1]["metin"] = "seviyeler kısa 3.637 dolar"; shorter["bolumler"][0]["metin"] = "degisim metni düzgün 3.637 dolar"
+    monkeypatch.setattr(cp, "ask", lambda *a, **k: (json.dumps(shorter, ensure_ascii=False), TokenUsage(10, 5), "m/mock-1"))
+    out, _, note = cp.edit_text(llm, original, "guncelleme", lambda out: [])
+    assert out["bolumler"][1]["metin"] == original["bolumler"][1]["metin"] and out["bolumler"][0]["metin"] == "degisim metni düzgün 3.637 dolar" and "1 alan" in note
