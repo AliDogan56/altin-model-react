@@ -949,6 +949,26 @@ sitede bu soruya ayrılmış sayfa yoktu. 38. rehber, kategori "Temel Kavramlar"
 - **Açık:** tatil takvimi genel anlatıldı (25 Aralık, 1 Ocak, Paskalya öncesi cuma kapalı; diğer ABD tatillerinde kısa seans);
   yıla özgü saatler yazılmadı
 
+### `ons-altin-yil-sonu-tahmini` 2027 banka tahminleri sayfası oldu (2026-12-25, commit edilmedi)
+
+Ölçüm: "ons altın tahmini", "ons altın yıl sonu tahmini", "2027 altın tahmini" sorgularında ilk sayfanın tamamı bankaların 2027
+hedeflerini veren haberler; sitede hedeflerin kendisi yoktu. Rehber **yerinde** yeniden yazıldı (URL, kimlik, panel hedefi aynı;
+adreste yıl olmadığı için her aralıkta güncellenebilir). Başlık "2027 Altın Tahminleri: Bankalar Ne Diyor, Ne Kadar Tuttu?",
+anahtar kelime "2027 altın tahmini"; 8 bölüm, 8 SSS, dört tablo, ~1.320 kelime. Plan ve gerekçe: `docs/seo/2027-tahmin-sayfasi-taslak.md`.
+
+- **Sayfanın ayırt edici bölümü geçen yılın karnesi:** 2026 için yıl ortalaması veren kurumlar tuttu (%0–1), yıl sonu / son çeyrek
+  verenler %22–35 yukarıda kaldı; "fiyat değişmez" kuralı %19 saptı. "Gerçekleşen" sütunu **kendi günlük serimizden**
+  (25 Aralık: 2026 ortalaması 4.397 $, son çeyrek ortalaması 3.889 $, kapanış 3.637 $, yıl başı 4.330 $, 29 Ocak gün içi zirve
+  5.586 $ / kapanış 5.318 $). Bir yıllık değişim: 1.007 başlangıç günü, ortanca %23,7, beşte bir %42,7 üstü (pencereler üst üste biner)
+- **Tabloya giriş kuralı:** hedef en az iki ayrı haberde aynı sayıyla geçmeli. Kasım sonu derlemesindeki 14 kurumdan UOB, Helaba,
+  LBBW, Standard Chartered (tek kaynak), OCBC ve State Street (iki haber iki sayı) alınmadı; Bank of America, ING, J.P. Morgan ve
+  Morgan Stanley Aralık'ta indirmişti, eski sayılar kullanılmadı. Kurumların kendi raporlarına erişilmedi; sayfa bunu yazar
+- **Bakım (statik metin, bayatlar):** üç ayda bir tablolar yenilenir. **31 Aralık kapanışından sonra** 2026 gerçekleşen sayıları
+  (kapanış, yıl ve son çeyrek ortalaması, sapmalar) kesinleştirilmeli. Her Aralık yıl değişir, eski hedefler "geçen yıl" tablosuna iner
+- Sayfa kendi hedefimizi vermez; gram/çeyrek sorusunu `gram-altin-2026-senaryolari`'na, isabeti `/karne`'ye bağlar. Model sayıları
+  (%4,53, %70,1, +%17,0, 529 gün) burada da statik
+- Ölçüldü (yerel, 375 px): taşma 0, beş sütunlu tablo kendi kutusunda kayar (415/327 px), ham bağlantı işaretlemesi yok
+
 ### Kısa açıklamalar uzatıldı (2026-12-24)
 
 Dizine açık 13 sayfanın (rehberler hariç) dokuzunda açıklama 84–124 karakterdi; hepsi 136–160 aralığına çekildi: üç panel
