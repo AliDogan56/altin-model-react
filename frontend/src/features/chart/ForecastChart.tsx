@@ -12,6 +12,7 @@ import { longDate, money, num, shortDate, signedPct2 } from '../../lib/format';
 const INSIDE_AXIS_WIDTH = 50;
 import { useChartGestures } from './useChartGestures';
 import { useElementSize } from './useElementSize';
+import Button from '../../components/ui/Button';
 
 /** Dar yerleşim eşiği; CSS'teki kırılma noktasıyla aynı olmalı (`_chart-extras.scss`). */
 const COMPACT_WIDTH = 650;
@@ -213,18 +214,18 @@ function ForecastChart({
         ['model', 'Model', 'forecast-key', !available],
         ['band', bandLabel, 'band-key', !available],
         ['levels', 'Destek / direnç', 'sr-key', levels.length === 0],
-      ] as const).map(([key, label, icon, disabled]) => <button type="button" key={key}
+      ] as const).map(([key, label, icon, disabled]) => <Button variant="bare" key={key}
         className={layers[key] && !disabled ? 'on' : 'off'} aria-pressed={layers[key] && !disabled} disabled={disabled}
         title={disabled ? 'Bu katman için veri bekleniyor' : undefined}
         onClick={() => toggleLayer(key)}>
         <i className={icon} aria-hidden="true"/><span>{label}</span>
         <span className="layer-state" aria-hidden="true">{layers[key] && !disabled ? '✓' : '+'}</span>
-      </button>)}
-      {originProjection && <button type="button" className={showOrigin ? 'on' : 'off'}
+      </Button>)}
+      {originProjection && <Button variant="bare" className={showOrigin ? 'on' : 'off'}
         aria-pressed={showOrigin} onClick={onToggleOrigin}>
         <i className="origin-key" aria-hidden="true"/><span>{originLabel} modeli</span>
         <span className="layer-state" aria-hidden="true">{showOrigin ? '✓' : '+'}</span>
-      </button>}
+      </Button>}
     </div>
     <div className="chart-canvas" ref={boxRef}>
       <svg ref={svgRef} className={`chart ${compact ? 'compact' : ''}`} viewBox={`0 0 ${W} ${H}`}
@@ -398,11 +399,11 @@ function ForecastChart({
     {/* Gün gün gezinme: parmakla sürüklemek kabaca yaklaştırır, bu düğmeler
         tam güne oturtur. Klavye okları da aynı `step`'i kullanır. */}
     {pinned && hover && <div className="day-stepper">
-      <button type="button" onClick={() => step(-1)} aria-label="Önceki gün">‹</button>
+      <Button variant="icon" onClick={() => step(-1)} aria-label="Önceki gün">‹</Button>
       <b>{longDate(hover.date)}</b>
-      <button type="button" onClick={() => step(1)} aria-label="Sonraki gün">›</button>
-      <button type="button" className="day-stepper-close"
-        onClick={() => { setHover(null); setPinned(false); }}>Kapat</button>
+      <Button variant="icon" onClick={() => step(1)} aria-label="Sonraki gün">›</Button>
+      <Button variant="quiet" className="day-stepper-close"
+        onClick={() => { setHover(null); setPinned(false); }}>Kapat</Button>
     </div>}
 
     <p className="sr-live" role="status" aria-live="polite">{spoken}</p>

@@ -9,8 +9,8 @@
 
 export type HoldState = { held: boolean; startedAt: number };
 
-/** Sikkenin bir kez dolduğu an: `spinner-fill` 2,1 sn döngüsünün %55'i. */
-export const MIN_SPINNER_MS = 1150;
+/** Çizginin bir kez çizilip noktanın belirdiği an: `spinner-draw` 1,8 sn döngüsünün %60'ı. */
+export const MIN_SPINNER_MS = 1100;
 
 export type HoldStep = {
   state: HoldState;

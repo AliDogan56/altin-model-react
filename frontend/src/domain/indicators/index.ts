@@ -1,4 +1,4 @@
-import { num } from '../../lib/format';
+import { num, pctValue } from '../../lib/format';
 import { emaSeries, sma, wilder } from './math';
 
 export type Candle = { date: string; h: number; l: number; c: number };
@@ -77,10 +77,10 @@ export function indicators(candles: Candle[]): Indicators | null {
       {name:'ADX (14)',value:adx!=null?num(adx, 1):'—',
        ...(adx==null?state('—','flat'):adx>=25?state('Güçlü trend','up'):adx>=20?state('Trend güçleniyor','flat'):state('Yönsüz / yatay','flat')),
        note:`+DI ${num(pdiNow, 0)} · −DI ${num(mdiNow, 0)}`},
-      {name:'ATR (14)',value:`%${num(atrPct, 2)}`,
+      {name:'ATR (14)',value:pctValue(atrPct),
        ...(atrPct>=atrMed*1.3?state('Yüksek oynaklık','warn'):atrPct<=atrMed*0.7?state('Düşük oynaklık','flat'):state('Normal oynaklık','flat')),
-       note:`Medyan %${num(atrMed, 2)}`},
-      {name:'ROC (12)',value:`%${num(roc, 2)}`,
+       note:`Medyan ${pctValue(atrMed)}`},
+      {name:'ROC (12)',value:pctValue(roc),
        ...(roc>=0?state('12 gün önceye göre yukarıda','up'):state('12 gün önceye göre aşağıda','down')),note:''},
     ],
     averages:[5,10,20,50,100,200].map(n=>({n,

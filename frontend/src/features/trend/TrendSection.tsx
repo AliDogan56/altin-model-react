@@ -1,16 +1,14 @@
 import { useMemo, useState } from 'react';
+import DataState from '../../components/ui/DataState';
 import { useMinVisible } from '../../app/useMinVisible';
 import SegmentedControl from '../../components/ui/SegmentedControl';
 import { aggregate } from '../../domain/chart/aggregate';
 import { trendLine } from '../../domain/chart/trend';
-import { pct2 } from '../../lib/format';
+import { pct0, pct2, signedNum } from '../../lib/format';
 import { useDashboard } from '../dashboard/DashboardContext';
 import TrendChart from './TrendChart';
 import { DEFAULT_RANGE, RANGES, rangeById, type RangeId } from './ranges';
-
-/* Site genelinde ondalık ayracı virgül; `toFixed` nokta veriyordu. */
-const sigma2 = (v: number) =>
-  new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v);
+import Disclosure from '../../components/ui/Disclosure';
 
 const YON: Record<string, { label: string; tone: string }> = {
   up: { label: '↑ Yükseliş eğilimi', tone: 'up' },
@@ -40,10 +38,10 @@ const uyumMetni = (r2: number) =>
  * trend yeniden hesaplanır.
  */
 function TrendSection() {
-  const { candles } = useDashboard();
+  const { candles, status } = useDashboard();
   const [rangeId, setRangeId] = useState<RangeId>(DEFAULT_RANGE);
   const spec = rangeById(rangeId);
-  const busy = useMinVisible(candles.length === 0);
+  const busy = useMinVisible(candles.length === 0 && !!status.busy);
 
   const rows = useMemo(
     () => aggregate(candles, spec.bucket).slice(-spec.bars),
@@ -76,10 +74,7 @@ function TrendSection() {
       </div>
 
       {busy || rows.length < 2
-        ? <div className="trend-placeholder" role="status">
-            {busy ? <><div className="trend-skeleton" aria-hidden="true"/><span>Fiyat serisi yükleniyor…</span></>
-              : <span>Bu aralık için yeterli veri yok.</span>}
-          </div>
+        ? <DataState variant="block" className="trend-placeholder" loading={busy} label="Fiyat serisi bekleniyor">{candles.length === 0 ? 'Fiyat serisine şu anda ulaşılamıyor.' : 'Bu aralık için yeterli veri yok.'}</DataState>
         : <>
             <div className="trend-context">
               <strong className={yon?.tone ?? 'flat'}>{yon?.label ?? 'Yön hesaplanamadı'}</strong>
@@ -94,9 +89,9 @@ function TrendSection() {
               <div><dt>Trend eğimi</dt><dd>{trend ? pct2(trend.slopePct) : '—'}
                 <small>{spec.unit} başına regresyon eğimi</small></dd></div>
               <div><dt>Kanalda konum</dt><dd>{trend
-                ? `${trend.lastZ >= 0 ? '+' : ''}${sigma2(trend.lastZ)}σ` : '—'}
+                ? `${signedNum(trend.lastZ, 2)}σ` : '—'}
                 <small>{trend ? kanalMetni(trend.lastZ) : '—'}</small></dd></div>
-              <div><dt>Trend uyumu · R²</dt><dd>{trend ? `%${Math.round(trend.r2 * 100)}` : '—'}
+              <div><dt>Trend uyumu · R²</dt><dd>{trend ? pct0(trend.r2) : '—'}
                 <small>{trend ? uyumMetni(trend.r2) : '—'}</small></dd></div>
               <div><dt>Kanaldaki sapma · σ</dt><dd>{trend ? pct2(trend.sigma) : '—'}
                 <small>log fiyat artıklarının sapması</small></dd></div>
@@ -109,8 +104,7 @@ function TrendSection() {
                 <span><i className="trend-key band"/>Kanal: trend ±1σ ve ±2σ</span>}
             </div>
 
-            <details className="chart-help">
-              <summary>Periyot ve trend hesabı hakkında</summary>
+            <Disclosure className="chart-help" summary="Periyot ve trend hesabı hakkında">
               <div className="chart-help-content">
                 <p>1G / 1H / 1A / 3A / 6A, her veri noktasının toplama periyodudur;
                   grafiğin toplam süresi değildir. Seçili {spec.label.toLowerCase()} seride
@@ -126,7 +120,7 @@ function TrendSection() {
                   tahmini model görünümünde yer alır.
                 </p>
               </div>
-            </details>
+            </Disclosure>
           </>}
     </section>
   );

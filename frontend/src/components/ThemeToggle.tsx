@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { applyTheme, isTheme, readStoredTheme, storeTheme, type Theme } from '../lib/theme';
+import Button from './ui/Button';
 
 /**
  * Aydınlık/koyu tema anahtarı. Damga zaten index.html'deki satır içi betik
@@ -32,7 +33,7 @@ function ThemeToggle({ compact = false }: { compact?: boolean }) {
   const label = dark ? 'Aydınlık temaya geç' : 'Koyu temaya geç';
 
   return (
-    <button type="button" className={`theme-toggle${compact ? ' compact' : ''}`}
+    <Button variant="bare" className={`theme-toggle${compact ? ' compact' : ''}`}
       onClick={toggle} title={label} aria-label={label} aria-pressed={dark}>
       <span className="theme-icon" aria-hidden="true">
         {dark
@@ -47,7 +48,7 @@ function ThemeToggle({ compact = false }: { compact?: boolean }) {
             </svg>}
       </span>
       <span className="theme-text">{dark ? 'Aydınlık' : 'Koyu'}</span>
-    </button>
+    </Button>
   );
 }
 

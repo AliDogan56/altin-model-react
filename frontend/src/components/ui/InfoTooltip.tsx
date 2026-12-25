@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import Button from './Button';
 
 /** Native disclosure works with touch, keyboard and screen readers. */
 export default function InfoTooltip({ label, children }: { label: string; children: ReactNode }) {
@@ -16,6 +17,6 @@ export default function InfoTooltip({ label, children }: { label: string; childr
   }, [open]);
   return <details className="info-tooltip" ref={ref} onToggle={event => setOpen(event.currentTarget.open)}>
     <summary aria-label={`${label} hakkında bilgi`} aria-controls={id}>i</summary>
-    <div id={id} role="note"><b>{label}</b><button type="button" className="info-close" aria-label="Bilgiyi kapat" onClick={() => { close(); ref.current?.querySelector('summary')?.focus(); }}>×</button><p>{children}</p></div>
+    <div id={id} role="note"><b>{label}</b><Button variant="icon" className="info-close" aria-label="Bilgiyi kapat" onClick={() => { close(); ref.current?.querySelector('summary')?.focus(); }}>×</Button><p>{children}</p></div>
   </details>;
 }

@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
+import DataState from '../components/ui/DataState';
 import { Route, Routes, useLocation, useParams } from 'react-router-dom';
 import ErrorBoundary from '../components/ErrorBoundary';
 import LegalModal from '../components/LegalModal';
@@ -7,7 +8,6 @@ import { prerenderConsumed, prerenderFor } from './prerender';
 import { articleFromPage, loadArticle } from '../content/articles';
 import { featureBySlug } from '../content/panel';
 import { SITE_PAGES } from '../content/pages';
-import Spinner from '../components/Spinner';
 import SiteNav from '../components/SiteNav';
 import type { SeoArticle } from '../content/types';
 
@@ -26,7 +26,7 @@ const CommentaryPage = lazy(() => import('../pages/CommentaryPage'));
 const ScorecardPage = lazy(() => import('../pages/ScorecardPage'));
 
 const LoadingPage = ({ label }: { label: string }) =>
-  <main className="app article-page"><div className="article-loading"><Spinner size="lg" label={label}/></div></main>;
+  <main className="app article-page"><DataState variant="block" className="page-loading" loading label={label}/></main>;
 
 /** Parça gelene kadar: organik inişte ön render edilmiş metnin kendisi, aksi hâlde spinner. */
 const RouteFallback = () => {

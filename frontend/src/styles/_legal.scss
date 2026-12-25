@@ -1,36 +1,30 @@
 /* Yasal uyarı ve modal. */
 /* Ön render edilen sayfalardaki uyarı bloğu (JS yüklenmeden görünen sürüm) */
-.legal-note { margin-top:22px; padding-top:16px; border-top:1px solid var(--line); }
-.legal-note h2 { margin:0 0 9px; font-size:var(--fs-xs); letter-spacing:var(--tracking-caps); text-transform:uppercase; color:var(--gold); }
-.legal-note p { margin:0 0 8px; color:var(--muted); font-size:var(--fs-xs); line-height:1.7; }
+.legal-note { margin-top:var(--space-6); padding-top:var(--space-4); border-top:1px solid var(--line); }
+.legal-note h2 { margin:0 0 var(--space-2); text-transform:uppercase; color:var(--gold); font-size:var(--label-size); font-family:var(--font-label); font-weight:var(--label-weight); letter-spacing:var(--label-tracking); }
+.legal-note p { margin:0 0 var(--space-2); color:var(--muted); font-size:var(--fs-xs); line-height:var(--leading-note); }
 
 /* ---- Yasal uyarı modalı ---- */
 /* Metin içinde akan bir düğme; dokunma hedefi 18 px kalıyordu. Dikey dolgu
    satır akışını bozmasın diye yükseklik `min-height` ile verilir. */
-.link-btn { display:inline-flex; align-items:center; min-height:24px;
-  padding:0; border:0; background:none; color:var(--gold); font:inherit;
-  font-size:inherit; text-decoration:underline; cursor:pointer; }
-.legal-modal { position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center; padding:16px; }
+.legal-modal { position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center; padding:var(--space-4); }
 .legal-backdrop { position:absolute; inset:0; background:rgb(var(--bg-rgb) / .8); backdrop-filter:blur(3px); }
 .legal-sheet { position:relative; display:flex; flex-direction:column; width:min(720px,100%); max-height:min(86vh,760px);
-  border:1px solid var(--gold-line-soft); border-radius:var(--radius-lg); background:linear-gradient(145deg,var(--surface-2),var(--surface));
+  border:1px solid var(--gold-line-soft); border-radius:var(--radius-card); background:linear-gradient(145deg,var(--surface-2),var(--surface));
   box-shadow:var(--shadow-overlay); overflow:hidden; }
-.legal-sheet header { display:flex; align-items:center; justify-content:space-between; gap:12px;
-  padding:16px 18px; border-bottom:1px solid var(--line); }
-.legal-sheet header h2 { margin:0; font-size:var(--fs-base); color:var(--gold); }
-.legal-sheet header button { width:38px; height:38px; border:1px solid var(--line); border-radius:var(--radius-lg);
-  background:var(--surface-3); color:var(--text); font-size:var(--fs-base); cursor:pointer; }
-.legal-body { flex:1; overflow-y:auto; padding:16px 18px; overscroll-behavior:contain; }
-.legal-body section + section { margin-top:16px; padding-top:15px; border-top:1px solid var(--line); }
-.legal-body h3 { margin:0 0 6px; font-size:var(--fs-sm); color:var(--text); }
-.legal-body p { margin:0; color:var(--muted); font-size:var(--fs-xs); line-height:1.75; }
-.legal-sheet footer { padding:13px 18px; border-top:1px solid var(--line); }
-.legal-sheet footer .primary { width:100%; margin:0; }
+.legal-sheet header { display:flex; align-items:center; justify-content:space-between; gap:var(--space-3);
+  padding:var(--space-4) var(--space-4); border-bottom:1px solid var(--line); }
+.legal-sheet header h2 { margin:0; color:var(--gold); font-size:var(--title-card); }
+.legal-body { flex:1; overflow-y:auto; padding:var(--space-4) var(--space-4); overscroll-behavior:contain; }
+.legal-body section + section { margin-top:var(--space-4); padding-top:var(--space-4); border-top:1px solid var(--line); }
+.legal-body h3 { margin:0 0 var(--space-1-5); color:var(--text); font-size:var(--title-sub); }
+.legal-body p { margin:0; color:var(--muted); font-size:var(--fs-xs); line-height:var(--leading-prose); }
+.legal-sheet footer { padding:var(--space-3) var(--space-4); border-top:1px solid var(--line); }
 @media (max-width:650px) {
   .legal-modal { padding:0; align-items:flex-end; }
-  .legal-sheet { max-height:88vh; border-radius:var(--radius-lg) var(--radius-lg) 0 0; border-bottom:0; }
-  .mobile-sections button { min-height:46px; display:flex; align-items:center; padding:6px 9px;
-    border:0; border-radius:var(--radius-lg); background:none; color:var(--text-strong); font:inherit; font-size:var(--fs-md); font-weight:var(--fw-bold); text-align:left; cursor:pointer; }
+  .legal-sheet { max-height:88vh; border-radius:var(--radius-card) var(--radius-card) 0 0; border-bottom:0; }
+  .mobile-sections button { min-height:46px; display:flex; align-items:center; padding:var(--space-1-5) var(--space-2);
+    border:0; border-radius:var(--radius-control); background:none; color:var(--text-strong); font:inherit; font-size:var(--fs-md); font-weight:var(--fw-bold); text-align:left; cursor:pointer; }
 }
 
 /* ---- Ana / yan özellik gruplaması ---- */

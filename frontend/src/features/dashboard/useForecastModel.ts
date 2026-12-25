@@ -36,7 +36,7 @@ export type ForecastModel = {
 
 /** Parametre formu + tahmin. Sunucu modeli ulaşılamazsa tarayıcıdaki
  *  artefaktla hesaplanan tahmine düşer, panel boş kalmaz. */
-export const useForecastModel = (live: FeatureMap, lastClose: number | null, spotPrice: number, sourceDate?: string | null): ForecastModel => {
+export const useForecastModel = (live: FeatureMap, lastClose: number | null, spotPrice: number, sourceDate?: string | null, sourcePending = true): ForecastModel => {
   const [values, setValues] = useState<ParameterValues>(fieldDefaults);
   const [apiForecast, setApiForecast] = useState<ApiForecast | null>(null);
   const [apiFeatures, setApiFeatures] = useState<FeatureMap | null>(null);
@@ -68,10 +68,12 @@ export const useForecastModel = (live: FeatureMap, lastClose: number | null, spo
 
   useEffect(() => {
     const id = ++requestId.current;
-    setModelStatus('loading');
     // Never present the bundled fallback feature vector as current input while
     // the canonical endpoint has not yet supplied its timestamp.
-    if (!sourceDate) return;
+    // Girdi çekimi bittiği hâlde tarih yoksa servis yanıt vermemiştir: "bekleniyor"da kalmak
+    // göstergeyi sonsuza kadar döndürüyordu (servis kapalıyken ölçüldü), yedeğe düşülür.
+    if (!sourceDate) { setModelStatus(sourcePending ? 'loading' : 'fallback'); return; }
+    setModelStatus('loading');
     const timer = setTimeout(() => {
       const input = latest.current;
       requestForecast(input.price, input.features, sourceDate)
@@ -79,7 +81,7 @@ export const useForecastModel = (live: FeatureMap, lastClose: number | null, spo
         .catch(() => { if (id === requestId.current) { setApiForecast(null); setModelStatus('fallback'); } });
     }, PREDICT_DEBOUNCE_MS);
     return () => clearTimeout(timer);
-  }, [signature, refreshKey, sourceDate]);
+  }, [signature, refreshKey, sourceDate, sourcePending]);
 
   const forecast = useMemo<Forecast>(
     () => (apiForecast ? { ...apiForecast, features: apiFeatures ?? features, price: apiForecast.basePrice ?? +values.price } : fallback),

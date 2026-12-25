@@ -1,10 +1,13 @@
 import { useState } from 'react';
+import DataState from '../../components/ui/DataState';
 import Collapsible from '../../components/Collapsible';
 import { PANEL_FEATURES, featureBy } from '../../content/panel';
 import { IMPACT_LABELS } from '../../content/parameters';
 import type { Impact } from '../../domain/model/impacts';
-import { money, pct } from '../../lib/format';
+import { money, pct, signedMoney as usd } from '../../lib/format';
 import { useDashboard } from '../dashboard/DashboardContext';
+import Button from '../../components/ui/Button';
+import Disclosure from '../../components/ui/Disclosure';
 
 const TOP = 5;
 
@@ -14,7 +17,6 @@ const UNUSUAL_TEXT = {
   extreme: 'olağandışı bir seviyede',
 } as const;
 
-const usd = (value: number) => `${value >= 0 ? '+' : '−'}${money(Math.abs(value))}`;
 
 function Row({ item }: { item: Impact }) {
   return (
@@ -29,11 +31,10 @@ function Row({ item }: { item: Impact }) {
         <span className="contribution-half positive">{item.value >= 0 &&
           <i style={{ width: `${item.share * 100}%` }}/>}</span>
       </div>
-      <details className="contribution-description">
-        <summary>Göstergeyi yorumla</summary>
+      <Disclosure className="contribution-description" tone="note" summary="Göstergeyi yorumla">
         <p>{item.hint}{' '}
           <span className={item.unusualness}>Şu an {UNUSUAL_TEXT[item.unusualness]}.</span></p>
-      </details>
+      </Disclosure>
     </li>
   );
 }
@@ -64,11 +65,11 @@ function ImpactSection({ focus }: { focus?: string }) {
         {modelStatus === 'loading' && impacts.live && <p className="model-update" role="status">Önceki model sonucu ve girdileri gösteriliyor · güncelleniyor…</p>}
 
         {!impacts.live
-          ? <p className="analysis-empty">Model servisine ulaşılamıyor; hangi göstergenin
-              tahmini nasıl etkilediği gösterilemiyor.</p>
+          ? <DataState variant="block">Model servisine ulaşılamıyor; hangi göstergenin
+              tahmini nasıl etkilediği gösterilemiyor.</DataState>
           : !hasView
-            ? <p className="analysis-empty">Model {horizonDays} günlük vadede yön bildirmiyor,
-                bu yüzden ayrıştıracak bir tahmin de yok. Yön bildirdiği bir vadeyi seçin.</p>
+            ? <DataState variant="block">Model {horizonDays} günlük vadede yön bildirmiyor,
+                bu yüzden ayrıştıracak bir tahmin de yok. Yön bildirdiği bir vadeyi seçin.</DataState>
             : <>
               <p className="analysis-intro">
                 Her çubuk, bir girdinin bugünkü değerinin model çıktısındaki dolar etkisini gösterir.
@@ -95,12 +96,12 @@ function ImpactSection({ focus }: { focus?: string }) {
               <ul className="contribution-list" aria-label="Model girdilerinin tahmine etkisi">
                 {rows.map(item => <Row key={item.key} item={item}/>)}
               </ul>
-              {!rows.length && <p className="analysis-empty">Görünür eşik olan 1 doların üzerinde bir girdi etkisi bulunmuyor.</p>}
+              {!rows.length && <DataState variant="block">Görünür eşik olan 1 doların üzerinde bir girdi etkisi bulunmuyor.</DataState>}
 
-              {hidden > 0 && <button type="button" className="analysis-more" onClick={() => setAll(true)}>
-                Etkisi daha küçük {hidden} göstergeyi de göster</button>}
-              {all && <button type="button" className="analysis-more" onClick={() => setAll(false)}>
-                Yalnız en güçlüleri göster</button>}
+              {hidden > 0 && <Button variant="secondary" className="analysis-more" onClick={() => setAll(true)}>
+                Etkisi daha küçük {hidden} göstergeyi de göster</Button>}
+              {all && <Button variant="secondary" className="analysis-more" onClick={() => setAll(false)}>
+                Yalnız en güçlüleri göster</Button>}
 
               <p className="analysis-note">
                 Pozitif katkılar <b className="positive">{usd(impacts.upUsd)}</b>, negatif katkılar{' '}
@@ -108,8 +109,7 @@ function ImpactSection({ focus }: { focus?: string }) {
                 Model doğrusal olmadığından bu toplam, modelin <b>{usd(impacts.hereUsd)}</b> beklentisiyle birebir eşleşmeyebilir.
               </p>
 
-              <details className="analysis-method">
-                <summary>Bu sayılar nasıl bulunuyor?</summary>
+              <Disclosure className="analysis-method" summary="Bu sayılar nasıl bulunuyor?">
                 <p>Her gösterge için şu soru sorulur: “Bu gösterge bugünkü değerinde değil de
                   kendi uzun dönem ortalamasında olsaydı, model kaç dolar farklı bir sayı
                   söylerdi?” Aradaki fark o göstergenin etkisi olarak yazılır.</p>
@@ -117,7 +117,7 @@ function ImpactSection({ focus }: { focus?: string }) {
                   için altın çıkacak” demez; “model, enflasyon bu seviyede olduğu için daha
                   yüksek bir sayı söylüyor” der. Model doğrusal olmadığından tek tek etkiler
                   tam olarak toplanmak zorunda da değildir.</p>
-              </details>
+              </Disclosure>
             </>}
       </section>
     </Collapsible>

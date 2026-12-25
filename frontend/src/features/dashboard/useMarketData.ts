@@ -7,6 +7,7 @@ import { fetchMomentum, type Momentum } from '../../services/api/momentum';
 import { fetchLatestFeatures } from '../../services/api/model';
 import { fetchScorecard, type Scorecard } from '../../services/api/metrics';
 import { subscribeHarem } from '../../services/realtime/harem';
+import { clock } from '../../lib/format';
 import type { Quote, RateState, SpotState, Tick } from '../../services/realtime/types';
 
 /** `busy`: bir çekim sürüyor — panel başlığında spinner bunu gösterir. */
@@ -97,7 +98,7 @@ export const useMarketData = (): MarketData => {
     setLive(v => ({ ...v, ...next }));
     const ok = settled.filter(x => x.status === 'fulfilled').length;
     setStatus(ok === SOURCES
-      ? { type: 'ok', text: `Canlı · ${new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })}` }
+      ? { type: 'ok', text: `Canlı · ${clock(Date.now())}` }
       : { type: 'warn', text: `Kısmi canlı · ${ok}/${SOURCES} kaynak` });
     lastFetchedAt.current = Date.now();
     running.current = false;
@@ -152,7 +153,7 @@ export const useMarketData = (): MarketData => {
       if (rate) setUsdTry({ alis: rate.alis, satis: rate.satis, time: rate.asOf, live: !rate.stale });
       const codes = Object.keys(quotes.ziynet);
       if (codes.length) {
-        const time = quotes.ziynetAsOf ? quotes.ziynetAsOf.toLocaleTimeString('tr-TR') : '';
+        const time = clock(quotes.ziynetAsOf);
         /* Kaynak gün aralığı ve önceki kapanış vermiyor; sıfır "doğrulanamadı" demektir
            (`domain/quotes.readQuote`), kart o satırları göstermez. Yön son yoklamaya göre. */
         setZiynet(prev => Object.fromEntries(codes.map(code => {

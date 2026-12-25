@@ -46,7 +46,7 @@
 .resistance { stroke:var(--red); stroke-width:1.2; stroke-dasharray:4 4; opacity:.7; }
 
 /* Katman kontrolleri tek grupta */
-.chart-legend { gap:13px; }
+.chart-legend { gap:var(--space-3); }
 
 /* Günlük mumlar. Gövde önceki kapanış → kapanış (kaynakta açılış yok),
    fitil gerçek gün içi yüksek/düşük. */

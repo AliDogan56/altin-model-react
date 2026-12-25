@@ -6,6 +6,7 @@ import SiteNav from '../components/SiteNav';
 import { KARNE_PAGE as P, KARNE_PATH, KARNE_SNAPSHOT, hasView, karneCells, karneFromScorecard, type KarneData } from '../features/scorecard/page';
 import { longDate } from '../lib/format';
 import { fetchScorecard } from '../services/api/metrics';
+import DataTable from '../components/ui/DataTable';
 
 /**
  * /karne — modelin ölçülmüş isabeti, kendi adresinde. Aynı veri panelin Model
@@ -28,7 +29,7 @@ function ScorecardPage() {
     <div className="standalone-body">
       <p>{P.intro}</p>
       <div className="article-table-wrap">
-        <table className="article-table karne-table">
+        <DataTable className="article-table karne-table">
           <caption>{P.tableCaption}</caption>
           <thead><tr>{P.columns.map(column => <th scope="col" key={column}>{column}</th>)}</tr></thead>
           <tbody>{data.rows.map(row => {
@@ -36,7 +37,7 @@ function ScorecardPage() {
             return <tr key={row.horizon} className={hasView(row) ? undefined : 'karne-muted'}>
               <th scope="row">{horizon}</th>{cells.map((cell, i) => <td key={P.columns[i + 1]}>{cell}</td>)}</tr>;
           })}</tbody>
-        </table>
+        </DataTable>
       </div>
       <p className="karne-meta"><small>{data.measuredAt ? `Ölçüm tarihi: ${longDate(data.measuredAt)}` : 'Canlı ölçüm'}
         {data.model && <> · Model <code>{data.model}</code></>}</small></p>

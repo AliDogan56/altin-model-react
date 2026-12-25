@@ -1,9 +1,10 @@
 import { Fragment } from 'react';
+import DataState from '../../components/ui/DataState';
 import type { Ladder } from '../../domain/pivots';
 import { money, pct } from '../../lib/format';
 
-export default function PriceLadder({ ladder }: { ladder: Ladder | null }) {
-  if (!ladder) return <div className="data-empty">Seviyeler için günlük fiyat verisi bekleniyor.</div>;
+export default function PriceLadder({ ladder, loading = false }: { ladder: Ladder | null; loading?: boolean }) {
+  if (!ladder) return <DataState variant="block" loading={loading} label="Seviyeler hesaplanıyor">Seviyeler için günlük fiyat verisine ulaşılamıyor.</DataState>;
   const current = <div className="price-ladder-current"><span>● Şu an</span><strong>{money(ladder.price)}</strong><span>USD</span></div>;
   return <div className="price-ladder" aria-label="Fiyata göre sıralı destek ve direnç seviyeleri">
     <div className="price-ladder-columns"><span>Seviye</span><span>Fiyat</span><span>Uzaklık</span></div>

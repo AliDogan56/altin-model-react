@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import type React from 'react';
+import Button from './ui/Button';
 
 export const AnalysisPresentation = createContext<'collapsible' | 'section'>('collapsible');
 
@@ -15,12 +16,12 @@ function Collapsible({title,hint,summary,children,id,anchor,openByDefault}:{titl
     <div className="analysis-section-body">{children}</div>
   </section>;
   return <section id={anchor} className={`panel block collapsible ${open?'is-open':''}`}>
-    <button type="button" className="collapsible-head" aria-expanded={open} aria-controls={`${id}-body`}
+    <Button variant="bare" className="collapsible-head" aria-expanded={open} aria-controls={`${id}-body`}
             onClick={()=>setOpen(value=>!value)}>
       <span className="collapsible-title"><b>{title}</b>{hint&&<small>{hint}</small>}</span>
       {summary!=null&&<span className="collapsible-summary">{summary}</span>}
       <span className="collapsible-chevron" aria-hidden="true">⌄</span>
-    </button>
+    </Button>
     {open&&<div className="collapsible-body reveal" id={`${id}-body`}>{children}</div>}
   </section>;
 }

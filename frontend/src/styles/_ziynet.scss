@@ -1,6 +1,6 @@
 /* Ziynet kartları: kaynağın bozuk `dusuk`/`kapanis` alanları yerine her üründe
    her zaman güvenilir olan alış/satış ve ürünün saf altın içeriği üzerine kurulu. */
-.gram-block { padding:14px; }
+.gram-block { padding:var(--space-3-5); }
 /* Burada `transition:color` YOK: özel değişkene bağlı renk geçişi tema
    değişiminde bir tema geriden geliyor (ölçüldü). Tik parlaması zaten
    _quotes.scss'teki @keyframes ile yapılıyor. */

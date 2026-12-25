@@ -39,3 +39,5 @@
 @use '_terminal-editorial';
 @use '_commentary';
 @use '_karne';
+/* Ortak bileşenler: en sonda, bölüm dosyalarındaki görünüş kalıntılarını ezer. */
+@use '_ui';

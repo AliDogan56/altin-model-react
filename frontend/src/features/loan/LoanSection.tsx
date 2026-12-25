@@ -1,10 +1,14 @@
 import { useMinVisible } from '../../app/useMinVisible';
-import Spinner from '../../components/Spinner';
+import DataState from '../../components/ui/DataState';
+import { useGrace } from '../../app/useGrace';
 import Collapsible from '../../components/Collapsible';
+import SegmentedControl from '../../components/ui/SegmentedControl';
 import { PANEL_FEATURES, featureBy } from '../../content/panel';
 import { HORIZON_LABELS } from '../../content/site';
-import { pct, pct2, tryAmount, tryMoney, tryRate } from '../../lib/format';
+import { pct, pct2, tryAmount, tryMoney, tryPrice } from '../../lib/format';
 import { useDashboard } from '../dashboard/DashboardContext';
+import Disclosure from '../../components/ui/Disclosure';
+import Field from '../../components/ui/Field';
 
 function LoanSection({ focus }: { focus?: string }) {
   const {
@@ -15,6 +19,7 @@ function LoanSection({ focus }: { focus?: string }) {
   const index = Math.max(0, forecast.horizons.indexOf(loan.days));
   const hasView = confident[index] !== false;
   const busy = useMinVisible(modelStatus === 'loading');
+  const grace = useGrace();
   const ready = hasForecast && modelStatus !== 'fallback' && hasView;
 
   return (
@@ -32,34 +37,27 @@ function LoanSection({ focus }: { focus?: string }) {
           </div>
           {/* Vade modelin ufkuyla aynı: 3/6/9 ay sunuluyordu ve 30 günlük tahmin
               9 katına kadar üstel olarak uzatılıyordu. */}
-          <div className="segmented">{forecast.horizons.map(n =>
-            <button type="button" key={n} className={horizonDays === n ? 'active' : ''}
-              aria-pressed={horizonDays === n} onClick={() => setHorizonDays(n)}>
-              {HORIZON_LABELS[n] ?? `${n} Gün`}</button>)}</div>
+          <SegmentedControl label="Senaryo vadesi" value={horizonDays} onChange={setHorizonDays}
+            options={forecast.horizons.map(n => ({ value: n, label: HORIZON_LABELS[n] ?? `${n} Gün` }))}/>
         </div>
 
         <div className="loan-inputs">
-          <label>Karşılaştırma tutarı (TL)
-            <input type="text" inputMode="numeric" autoComplete="off" value={tryAmount(loanAmount)}
-              onChange={e => setLoanAmount(Number(e.target.value.replace(/\D/g, '')) || 0)}/></label>
-          <label>Aylık finansman maliyeti (%)
-            <input type="number" min="0" step="0.01" value={loanRate}
-              onChange={e => setLoanRate(+e.target.value)}/></label>
+          <Field label="Karşılaştırma tutarı (TL)" type="text" inputMode="numeric" autoComplete="off" value={tryAmount(loanAmount)}
+            onChange={e => setLoanAmount(Number(e.target.value.replace(/\D/g, '')) || 0)}/>
+          <Field label="Aylık finansman maliyeti (%)" type="number" min="0" step="0.01" value={loanRate}
+            onChange={e => setLoanRate(+e.target.value)}/>
           <div><span>Canlı USD/TL</span>
-            <b>{costs.currentFx ? `₺${tryRate(costs.currentFx)}` : 'Bekleniyor'}</b></div>
-          <label>Vade sonu USD/TL varsayımı
-            <input type="number" min="0" step="0.01" placeholder={costs.currentFx ? String(costs.currentFx) : ''}
-              value={futureUsdTry || ''} onChange={e => setFutureUsdTry(+e.target.value)}/></label>
+            <b>{costs.currentFx ? tryPrice(costs.currentFx) : <DataState variant="value" loading={grace} label="Canlı kur bekleniyor"/>}</b></div>
+          <Field label="Vade sonu USD/TL varsayımı" type="number" min="0" step="0.01" placeholder={costs.currentFx ? String(costs.currentFx) : ''}
+            value={futureUsdTry || ''} onChange={e => setFutureUsdTry(+e.target.value)}/>
           <div><span>{loan.days} günlük finansman maliyeti</span>
             <b>{tryMoney(costs.total)}<em> · {pct(costs.costRate)}</em></b></div>
         </div>
 
-        {!ready && busy
-          ? <div className="loading-row"><Spinner size="md" label="Model sonucu bekleniyor…"/></div>
-          : !ready
-          ? <p className="loan-note">{modelStatus !== 'live'
-              ? 'Aktif model sonucu gelmeden altın getirisi ve finansman karşılaştırması gösterilmez.'
-              : `Model ${loan.days} günlük vadede yön bildirmiyor; bu vade için karşılaştırma üretilmez.`}</p>
+        {!ready
+          ? <DataState variant="block" loading={busy} label="Model sonucu bekleniyor">{modelStatus !== 'live'
+              ? 'Model servisine ulaşılamıyor; altın getirisi ve finansman karşılaştırması gösterilmiyor.'
+              : `Model ${loan.days} günlük vadede yön bildirmiyor; bu vade için karşılaştırma üretilmez.`}</DataState>
           : <>
             {modelStatus === 'loading' && <p className="model-update" role="status">Önceki model sonucuyla hesaplanan karşılaştırma gösteriliyor · güncelleniyor…</p>}
             <div className="loan-results">{costs.results.map(s =>
@@ -71,8 +69,7 @@ function LoanSection({ focus }: { focus?: string }) {
               </article>)}
             </div>
 
-            <details className="break-even-details">
-              <summary>Teorik başa baş oranlarını göster</summary>
+            <Disclosure className="break-even-details" summary="Teorik başa baş oranlarını göster">
               <div className="loan-scenarios">{costs.results.map(s =>
                 <article className={`loan-scenario ${s.tone} ${s.monthly == null ? 'none' : ''}`} key={s.label}>
                   <span>{s.label}</span>
@@ -83,7 +80,7 @@ function LoanSection({ focus }: { focus?: string }) {
                     : 'Bu senaryoyu karşılayan azami aylık maliyet'}</small>
                 </article>)}
               </div>
-            </details>
+            </Disclosure>
 
             <div className="loan-note">Başlangıçta canlı USD/TL satış kuru kullanılır. Vade sonu kur alanı
               boşsa kurun değişmediği varsayılır; bu durumda TL getirisi ons getirisine eşit çıkar.

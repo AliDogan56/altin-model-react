@@ -1,9 +1,9 @@
 import { useEffect, useMemo } from 'react';
+import DataState from '../components/ui/DataState';
 import { Link } from 'react-router-dom';
 import { useDocumentMeta } from '../app/useDocumentMeta';
 import SiteFooter from '../components/SiteFooter';
 import SiteNav from '../components/SiteNav';
-import Spinner from '../components/Spinner';
 import DataTimestamp from '../components/ui/DataTimestamp';
 import { COMMENTARY_STALE_MS, COMMENTARY_TEXT as T, liveSourceLabel } from '../content/commentary';
 import { openLegal } from '../content/site';
@@ -15,6 +15,8 @@ import { useNarration } from '../features/commentary/useNarration';
 import type { SpeechState } from '../features/commentary/useSpeech';
 import { useSpeech } from '../features/commentary/useSpeech';
 import { money2, pct, textDate } from '../lib/format';
+import Button from '../components/ui/Button';
+import TextLink from '../components/ui/TextLink';
 
 /**
  * /yorum — günün AI yorumunun dizine açık sayfası. Pencere (`CommentaryDock`) aynı
@@ -47,7 +49,7 @@ function CommentaryPage() {
   const stamp = data ? turkishDateTime(data.generatedAt) : '';
   return <main className="app article-page"><SiteNav current="yorum"/><article className="standalone-article ai-page">
     <nav className="breadcrumbs" aria-label="İçerik yolu"><Link to="/">Ana Sayfa</Link><span>/</span><b>{COMMENTARY_PAGE_TITLE}</b></nav>
-    {status === 'loading' && <header id="icerik"><span className="eyebrow">{T.pageEyebrow}</span><h1>{COMMENTARY_PAGE_TITLE}</h1><p className="ai-state"><Spinner size="sm"/> {T.loading}</p></header>}
+    {status === 'loading' && <header id="icerik"><span className="eyebrow">{T.pageEyebrow}</span><h1>{COMMENTARY_PAGE_TITLE}</h1><DataState variant="row" loading label={T.loading}/></header>}
     {status === 'pending' && <header id="icerik"><span className="eyebrow">{T.pageEyebrow}</span><h1>{T.pendingTitle}</h1><p>{T.pending}</p></header>}
     {status === 'error' && !data && <header id="icerik"><span className="eyebrow">{T.pageEyebrow}</span><h1>{COMMENTARY_PAGE_TITLE}</h1><p>{T.error}</p></header>}
     {data && <>
@@ -56,11 +58,11 @@ function CommentaryPage() {
       <div className="standalone-body ai-page-body">
         {speech.supported && <div className="ai-page-tools">
           {speech.state === 'loading'
-            ? <button type="button" className="ai-listen" disabled aria-label={T.narrationLoading}><span aria-hidden="true">…</span> {T.narrationLoading}</button>
+            ? <Button variant="bare" className="ai-listen" disabled aria-label={T.narrationLoading}><span aria-hidden="true">…</span> {T.narrationLoading}</Button>
             : speech.state === 'speaking'
-            ? <button type="button" className="ai-listen" onClick={speech.pause} aria-label={T.pause}><span aria-hidden="true">❚❚</span> {T.pause}</button>
-            : <button type="button" className="ai-listen" onClick={speech.play} aria-label={speech.state === 'paused' ? T.resume : T.listen}><span aria-hidden="true">▶</span> {speech.state === 'paused' ? T.resume : T.listen}</button>}
-          {speech.state !== 'idle' && <button type="button" className="ai-listen ai-listen-stop" onClick={speech.stop} aria-label={T.stop}><span aria-hidden="true">■</span></button>}
+            ? <Button variant="bare" className="ai-listen" onClick={speech.pause} aria-label={T.pause}><span aria-hidden="true">❚❚</span> {T.pause}</Button>
+            : <Button variant="bare" className="ai-listen" onClick={speech.play} aria-label={speech.state === 'paused' ? T.resume : T.listen}><span aria-hidden="true">▶</span> {speech.state === 'paused' ? T.resume : T.listen}</Button>}
+          {speech.state !== 'idle' && <Button variant="bare" className="ai-listen ai-listen-stop" onClick={speech.stop} aria-label={T.stop}><span aria-hidden="true">■</span></Button>}
           {speech.state !== 'idle' && <span className="ai-speech-status" role="status">{speech.state === 'paused' ? T.pausedStatus : useNarrator ? T.narratingStatus : T.speakingStatus}</span>}
         </div>}
         <dl className="ai-facts">
@@ -68,11 +70,11 @@ function CommentaryPage() {
           {data.officialFix && <div><dt>{T.fix}</dt><dd>{money2(data.officialFix.price)}</dd><small>{textDate(data.officialFix.date, true)}</small></div>}
           <div><dt>{T.generatedAt}</dt><dd><DataTimestamp time={data.generatedAt} label="Üretildi" staleAfterMs={COMMENTARY_STALE_MS}/></dd><small>{textDate(data.asOf, true)}</small></div>
         </dl>
-        <p className="ai-disclosure">{T.disclosure} <Link to="/">{T.liveOnPanel}</Link></p>
+        <p className="ai-disclosure">{T.disclosure} <TextLink to="/">{T.liveOnPanel}</TextLink></p>
         {data.sections.map(section => <section key={section.id} className={speech.current === section.id ? 'is-speaking' : undefined} aria-current={speech.current === section.id ? 'true' : undefined}>
           <h2>{section.title}</h2><p>{section.text}</p>
         </section>)}
-        <p className="ai-disclaimer">{data.disclaimer} <button type="button" className="link-btn" onClick={openLegal}>{T.legal}</button></p>
+        <p className="ai-disclaimer">{data.disclaimer} <Button variant="link" onClick={openLegal}>{T.legal}</Button></p>
         <aside className="article-cta">
           <span className="article-cta-eyebrow">{T.guideEyebrow}</span>
           <b>{T.guideTitle}</b>

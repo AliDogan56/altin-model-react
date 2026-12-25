@@ -1,9 +1,10 @@
 import { useMinVisible } from '../../app/useMinVisible';
-import Spinner from '../../components/Spinner';
+import DataState from '../../components/ui/DataState';
 import Collapsible from '../../components/Collapsible';
 import { PANEL_FEATURES, featureBy } from '../../content/panel';
 import { money, num } from '../../lib/format';
 import { useDashboard } from '../dashboard/DashboardContext';
+import Field from '../../components/ui/Field';
 
 function ZoneSection({ focus }: { focus?: string }) {
   const { capital, setCapital, riskPct, setRiskPct, zones, modelStatus, hasForecast, forecast, confident } = useDashboard();
@@ -18,8 +19,7 @@ function ZoneSection({ focus }: { focus?: string }) {
       <span className="analysis-kicker">Pozisyon hesabı</span>
       <h2 id="zone-title">Model senaryosu ve risk</h2>
     </div><span className="analysis-tag">{horizon} gün</span></div>
-    {!ready && busy ? <div className="loading-row"><Spinner size="md" label="Aktif model sonucu bekleniyor…"/></div>
-     : !ready ? <p className="analysis-empty">{hasForecast && !hasView ? 'Model bu vadede görüş bildirmiyor; senaryo seviyeleri gösterilmiyor.' : 'Aktif model sonucu bekleniyor. Nötr yedek veriden senaryo bölgesi üretilmez.'}</p> : <>
+    {!ready ? <DataState variant="block" loading={busy} label="Model sonucu bekleniyor">{hasForecast && !hasView ? 'Model bu vadede görüş bildirmiyor; senaryo seviyeleri gösterilmiyor.' : 'Model servisine ulaşılamıyor. Nötr yedek veriden senaryo bölgesi üretilmez.'}</DataState> : <>
     {modelStatus === 'loading' && <p className="model-update" role="status">Son senaryo gösteriliyor · model güncelleniyor…</p>}
     <p className="analysis-intro">{horizon} günlük model beklentisi <b>{money(near)}</b> · bant genişliği <b>{money(band)}</b> · ATR <b>{money(atr)}</b></p>
     <div className="scenario-layout">
@@ -31,8 +31,8 @@ function ZoneSection({ focus }: { focus?: string }) {
       <div className="scenario-calculator">
         <h3>Örnek büyüklük hesabı</h3>
         <div className="scenario-inputs">
-          <label>Portföy (USD)<input value={capital} onChange={e=>setCapital(+e.target.value)} type="number" inputMode="decimal"/></label>
-          <label>Risk (%)<input value={riskPct} onChange={e=>setRiskPct(+e.target.value)} type="number" step=".1" inputMode="decimal"/></label>
+          <Field label="Portföy (USD)" value={capital} onChange={e=>setCapital(+e.target.value)} type="number" inputMode="decimal"/>
+          <Field label="Risk (%)" value={riskPct} onChange={e=>setRiskPct(+e.target.value)} type="number" step=".1" inputMode="decimal"/>
         </div>
         <div className="scenario-result"><span>Risk bütçesine göre örnek azami pozisyon</span><b>{num(units, 3)} ons <small>· {money(units*entry)}</small></b>
           <small>Ons başına planlanan risk: {money(entry-stop)}</small></div>

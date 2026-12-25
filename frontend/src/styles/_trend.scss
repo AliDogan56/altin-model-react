@@ -18,10 +18,6 @@
 .trend-key.up { background:var(--teal); }
 .trend-key.down { background:var(--red); }
 
-.trend-placeholder {
-  display:flex; align-items:center; justify-content:center; gap:10px;
-  min-height:220px; color:var(--muted); font-size:var(--fs-md);
-}
 
 @media (max-width:650px) {
   .trend-wrap { height:290px; }

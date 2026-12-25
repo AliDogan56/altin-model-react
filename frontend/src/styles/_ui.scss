@@ -1,0 +1,92 @@
+/* Ortak bileşenlerin görünüşü (components/ui). Her değer `_tokens.scss` rol tokenlarından gelir.
+   Bu dosya `index.scss`'in sonunda yüklenir: bölüm dosyaları bu ögelerin YERLEŞİMİNİ (kenar boşluğu, hizalama,
+   genişlik) yazabilir, görünüşünü (punto, ağırlık, renk, çerçeve, köşe) yazmaz. */
+
+/* ---------- Odak ve devre dışı: tek kural ---------- */
+:where(button, a, summary, input, select, [tabindex]):focus-visible { outline:var(--focus-ring); outline-offset:var(--focus-offset); }
+
+/* ---------- Düğme ---------- */
+.ui-btn { display:inline-flex; align-items:center; justify-content:center; gap:var(--space-2); min-height:var(--control-height);
+  margin:0; padding:0 var(--control-pad-x); border:1px solid transparent; border-radius:var(--radius-control);
+  background:transparent; color:var(--text-soft); font:inherit; font-size:var(--control-size); font-weight:var(--control-weight);
+  line-height:1.2; text-decoration:none; text-align:center; cursor:pointer; }
+.ui-btn:disabled { opacity:var(--disabled-opacity); cursor:not-allowed; }
+.ui-btn--block { width:100%; }
+.ui-btn--primary { border-color:var(--action-bg); background:var(--action-bg); color:var(--action-fg); }
+.ui-btn--secondary { border:var(--field-border); background:var(--field-bg); color:var(--text); }
+.ui-btn--secondary:hover:not(:disabled) { background:var(--inset-bg); }
+.ui-btn--quiet:hover:not(:disabled), .ui-btn--icon:hover:not(:disabled) { background:var(--surface-3); color:var(--text-strong); }
+.ui-btn--text { padding-inline:0; color:var(--link-color); }
+.ui-btn--text:hover:not(:disabled) { text-decoration:underline; text-underline-offset:3px; }
+.ui-btn--icon { flex:none; width:var(--control-height); padding:0; font-size:var(--fs-2xl); font-weight:var(--fw-regular); line-height:1; }
+/* Cümlenin içinde akar: puntoyu ve ağırlığı çevresinden alır. Dokunma hedefi 24 px (WCAG 2.2 SC 2.5.8);
+   yükseklik `min-height` ile verilir ki satır akışı bozulmasın. */
+.ui-btn--link { display:inline-flex; min-height:24px; padding:0; border:0; font-size:inherit; font-weight:inherit;
+  line-height:inherit; color:var(--link-color); text-decoration:underline; text-underline-offset:3px; text-align:inherit; }
+.ui-btn-bare:disabled { cursor:not-allowed; }
+
+/* ---------- Metin içi bağlantı ---------- */
+.ui-link { color:var(--link-color); font-weight:inherit; text-decoration:underline; text-underline-offset:3px; }
+.ui-link:hover { color:var(--text-strong); }
+
+/* ---------- Girdi ---------- */
+.ui-field { display:grid; gap:var(--space-1-5); min-width:0; color:var(--muted); font-size:var(--field-label-size); }
+.ui-field-label { color:var(--muted); }
+.ui-input { display:block; width:100%; min-width:0; min-height:var(--control-height); margin:0; padding:var(--field-pad);
+  border:var(--field-border); border-radius:var(--radius-control); background:var(--field-bg); color:var(--text-strong);
+  font:inherit; font-size:var(--field-size); font-weight:var(--field-weight); font-variant-numeric:tabular-nums; }
+/* Arama kutusu sayı değil metin taşır: normal ağırlık. */
+.ui-input[type="search"] { font-weight:var(--fw-regular); font-variant-numeric:normal; }
+.ui-input::placeholder { color:var(--muted); font-weight:var(--fw-regular); }
+.ui-input:disabled { opacity:var(--disabled-opacity); cursor:not-allowed; }
+
+/* ---------- Açılır liste ---------- */
+.ui-select { position:relative; display:inline-flex; align-items:center; max-width:100%; color:var(--muted); }
+.ui-select select { appearance:none; -webkit-appearance:none; margin:0; max-width:100%; border-radius:var(--radius-control);
+  font:inherit; cursor:pointer; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ui-select::after { content:""; position:absolute; top:50%; width:5px; height:5px; border-right:1.5px solid currentColor;
+  border-bottom:1.5px solid currentColor; transform:translateY(-70%) rotate(45deg); pointer-events:none; }
+.ui-select--inline { min-height:24px; }
+.ui-select--inline select { padding:0 var(--space-3-5) 0 0; border:0; background:transparent; color:var(--muted);
+  font-size:var(--control-size); line-height:var(--leading-heading); }
+.ui-select--inline::after { right:3px; }
+.ui-select--inline select:hover { color:var(--text-strong); }
+.ui-select--field { width:100%; }
+.ui-select--field select { width:100%; min-height:var(--control-height); padding:var(--field-pad); padding-right:var(--space-7);
+  border:var(--field-border); background:var(--field-bg); color:var(--text-strong); font-size:var(--field-size); font-weight:var(--field-weight); }
+.ui-select--field::after { right:var(--space-3); }
+
+/* ---------- Açılır başlık ---------- */
+.ui-disclosure > summary { display:flex; align-items:center; justify-content:space-between; gap:var(--space-3);
+  min-height:var(--control-height); list-style:none; color:var(--text-soft); font-size:var(--disclosure-size);
+  font-weight:var(--control-weight); cursor:pointer; }
+.ui-disclosure > summary::-webkit-details-marker { display:none; }
+.ui-disclosure > summary:hover { color:var(--text-strong); }
+.ui-disclosure-title { min-width:0; }
+.ui-disclosure-mark { flex:none; color:var(--muted); font-size:var(--fs-xl); font-weight:var(--fw-regular); line-height:1; }
+.ui-disclosure[open] > summary .ui-disclosure-mark { transform:rotate(45deg); }
+.ui-disclosure--note > summary { justify-content:flex-start; gap:var(--space-1-5); color:var(--muted); font-weight:var(--fw-regular); }
+.ui-disclosure--note > summary .ui-disclosure-mark { order:-1; font-size:var(--fs-md); }
+
+/* ---------- Tablo ---------- */
+.ui-table-scroll { overflow-x:auto; }
+.ui-table { width:100%; border-collapse:collapse; font-size:var(--table-size); }
+.ui-table thead th { color:var(--muted); font-size:var(--label-size); font-family:var(--font-label); font-weight:var(--label-weight);
+  text-transform:uppercase; letter-spacing:var(--label-tracking-dense); }
+@media (min-width:900px) {
+  .ui-table :is(th, td) { border-bottom:var(--table-rule); }
+  .ui-table tbody tr:last-child :is(th, td) { border-bottom:0; }
+  .ui-table thead th, .ui-table tbody th, .ui-table tbody td { padding:var(--table-pad-y) var(--table-pad-x); }
+}
+
+/* Veri durumu (components/ui/DataState): bekleyen ya da boş kalan yerin tek gösterimi. */
+.ui-state { color:var(--muted); font-size:var(--fs-sm); line-height:var(--leading-ui); }
+.ui-state-text { margin:0; max-width:68ch; }
+.ui-state--row { display:flex; align-items:center; min-height:var(--state-row-height); padding:var(--space-3) 0; }
+.ui-state--block { display:grid; place-items:center; align-content:center; min-height:var(--state-block-height);
+  padding:var(--space-5) var(--space-4); border:var(--state-block-border); border-radius:var(--radius-inset); text-align:center; }
+.ui-state--block .spinner { flex-direction:column; gap:var(--space-2-5); }
+.ui-state .spinner-label { font-size:var(--fs-sm); }
+.ui-state--value { display:inline-flex; align-items:center; min-height:1.3em; color:inherit; font-size:inherit; }
+.ui-state-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.ui-state.page-loading { min-height:50vh; border:0; }

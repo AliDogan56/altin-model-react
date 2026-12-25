@@ -3,8 +3,14 @@
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", Roboto, ui-sans-serif, system-ui, "Helvetica Neue", Arial, sans-serif;
   color-scheme: light;
   --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px;
-  --space-6:24px; --space-8:32px; --space-12:48px; --space-16:64px;
+  /* Yazı ailesi rolleri. Varsayılan gövdeyle aynı (web font yüklenmez); bir karakter başlıkta ya da etikette
+     başka bir SİSTEM ailesine geçmek isterse yalnız bu iki satırı değiştirir. */
+  --font-heading:inherit; --font-label:inherit;
+  /* Boşluk ölçeği: 4 px ızgara, 16'ya kadar yarım basamaklarla (ad = px ÷ 4; `-5` yarım basamak).
+     Dolgu, kenar boşluğu ve aralıklar yalnız bu basamaklardan ya da aşağıdaki rol tokenlarından seçilir. */
+  --space-0-5:2px; --space-1:4px; --space-1-5:6px; --space-2:8px; --space-2-5:10px; --space-3:12px; --space-3-5:14px;
+  --space-4:16px; --space-5:20px; --space-6:24px; --space-7:28px; --space-8:32px; --space-10:40px;
+  --space-12:48px; --space-14:56px; --space-16:64px;
   /* Ölçekler. Stil dosyalarında çıplak px yarıçap, punto, ağırlık, harf aralığı ve düşen gölge yazılmaz;
      buradaki basamaklardan biri seçilir (`src/app/styleScale.test.ts` bunu denetler). */
   --radius-xs:2px; --radius-sm:4px; --radius-md:6px; --radius-lg:8px; --radius-pill:999px;
@@ -16,48 +22,91 @@
   --shadow-overlay:0 18px 50px rgb(var(--shadow-rgb) / var(--shadow-a2));
   --shadow-sheet:0 -8px 32px rgb(var(--shadow-rgb) / var(--shadow-a3));
   --page-width:1440px; --motion-fast:150ms;
-  --bg:#f5f4f0; --bg-rgb:245 244 240;
-  --surface:#fdfdfb; --surface-rgb:253 253 251;
-  --surface-2:#f4f3ef; --surface-2-rgb:244 243 239;
-  --surface-3:#eae9e3; --surface-3-rgb:234 233 227;
-  --accent-surface:#292e2d;
-  --line-soft:#eeede8; --line:#dedfd8; --line-strong:#bcbfb5; --line-vivid:#8e9388;
-  --text-strong:#202522; --text:#2d332e; --text-soft:#4e554d; --muted:#676e64; --text-dim:#687064;
-  --gold:#7d6028; --gold-fill:#a58a52; --gold-fill-rgb:165 138 82;
-  --gold-strong:#8c6e32; --gold-tint:#735622;
-  --gold-line:#c6b78f; --gold-line-soft:#e1d9c6; --gold-line-strong:#a08b58;
-  --gold-bg:#f4efe2; --gold-bg-rgb:244 239 226; --gold-bg-strong:#e6dcc4; --gold-bg-strong-rgb:230 220 196;
-  --on-gold:#242219;
+  /* Bileşen rolleri. Stil dosyaları basamağı değil ROLÜ seçer: bir kart `--radius-card`, bir düğme
+     `--radius-control` der. Sitenin köşe, başlık, etiket ve düğme karakteri bu bloktan ayarlanır;
+     tek satır değişince her sayfa birlikte değişir (`src/app/styleScale.test.ts` rol dışı değeri reddeder).
+     Renk ve ağırlık "lacivert ve pirinç" (25 Aralık 2026, beş seçenek gerçek uygulamada denenip seçildi): soğuk kâğıt,
+     lacivert mürekkep ve eylem düğmesi, pirinç vurgu; yüzeyler 2 px köşeli, başlık yarı kalın.
+     Biçim yumuşatıldı (kullanıcı: "çok keskin"): kart 8, iç kutu ve açılan katman 6, düğme ve girdi 4,
+     etiket ve çubuk 2 px. Segment rayı 6 = içindeki düğme 4 + ray dolgusu 2. Hap biçimi yalnız yüzen AI
+     düğmesi ailesinde kalır. */
+  --radius-card:var(--radius-lg);                  /* kendi başına duran yüzey: panel, kart, pencere, sayfa kabuğu */
+  --radius-popover:var(--radius-md);   /* açılan katman: menü, ipucu, bildirim balonu */
+  --radius-inset:var(--radius-md);                 /* yüzeyin içindeki kutu: hesap kutusu, senaryo, not, uyarı */
+  --radius-control:var(--radius-sm);   /* düğme, girdi, menü satırı, odak halkası */
+  --radius-track:var(--radius-md);     /* segment rayı (içindeki düğme --radius-control) */
+  --radius-tag:var(--radius-xs);                    /* durum etiketi, rozet, efsane karesi */
+  --radius-bar:var(--radius-xs);                    /* ölçek ve katkı çubukları */
+  --card-bg:var(--surface); --card-border:1px solid var(--line-strong); --card-pad:var(--space-4); --card-pad-roomy:var(--space-5);
+  --inset-bg:var(--surface-2); --inset-border:1px solid var(--line); --inset-pad:var(--space-3-5);
+  --popover-border:1px solid var(--line-strong);
+  --control-height:44px; --control-pad-x:var(--space-3); --track-pad:2px;
+  --control-size:var(--fs-xs); --control-weight:var(--fw-semibold);
+  /* Seçili segment: rayın içinden kalkan kâğıt düğme, altın yazı ve ince altın çerçeve. Geniş segmentlerde
+     mürekkep dolgu ekranı ağırlaştırıyordu (denendi); dolgu yalnız asıl eylem düğmesinde kullanılır. */
+  --control-active-bg:var(--surface); --control-active-fg:var(--gold); --control-active-ring:inset 0 0 0 1px var(--gold-line);
+  --action-bg:var(--accent-surface); --action-fg:var(--on-accent);   /* asıl eylem düğmesi */
+  --field-bg:var(--surface); --field-border:1px solid var(--line-strong); --field-size:var(--fs-lg); --field-weight:var(--fw-semibold);
+  /* Ortak bileşenlerin (components/ui, styles/_ui.scss) kalan rolleri. */
+  --field-label-size:var(--fs-xs); --field-pad:var(--space-2) var(--space-2-5);
+  --link-color:var(--gold);
+  --focus-ring:2px solid var(--gold); --focus-offset:2px;
+  --disabled-opacity:.45;
+  --table-pad-y:var(--space-3); --table-pad-x:var(--space-3); --table-size:var(--fs-sm); --table-rule:1px solid var(--line);
+  --disclosure-size:var(--fs-xs);
+  --state-row-height:56px; --state-block-height:132px; --state-block-border:1px dashed var(--line-strong);
+  /* Yazı rolleri. Başlıklar tek ağırlık ve tek sıklıkta; büyüklüğü rol belirler. */
+  --heading-weight:var(--fw-semibold); --heading-tracking:-.02em;
+  --title-section:var(--fs-3xl);       /* sekme ve bölüm başlığı */
+  --title-card:var(--fs-lg);           /* kart başlığı */
+  --title-sub:var(--fs-md);            /* kart içi alt başlık */
+  --title-prose:var(--fs-3xl);         /* makale bölüm başlığı */
+  --title-prose-sub:var(--fs-xl);      /* makale yan başlığı: SSS, ilgili rehberler, pencere */
+  --label-size:var(--fs-2xs); --label-weight:var(--fw-medium); --label-tracking:.1em;
+  --label-tracking-dense:var(--tracking-wide);   /* tablo sütun başlığı: aralıklı etiket sütunu daraltıp satır kırıyordu */
+  --leading-heading:1.3; --leading-snug:1.4; --leading-ui:1.5; --leading-note:1.6; --leading-prose:1.8;
+  --bg:#e9edf2; --bg-rgb:233 237 242;
+  --surface:#fbfcfd; --surface-rgb:251 252 253;
+  --surface-2:#f0f3f6; --surface-2-rgb:240 243 246;
+  --surface-3:#e1e6ec; --surface-3-rgb:225 230 236;
+  --accent-surface:#12233b;
+  --line-soft:#e9ecf0; --line:#d5dae2; --line-strong:#a3adbb; --line-vivid:#6f7a89;
+  --text-strong:#0e1826; --text:#1a2636; --text-soft:#3d4a5c; --muted:#566375; --text-dim:#566375;
+  --gold:#765610; --gold-fill:#b8922e; --gold-fill-rgb:184 146 46;
+  --gold-strong:#765610; --gold-tint:#66490a;
+  --gold-line:#d6c08a; --gold-line-soft:#ebe0c2; --gold-line-strong:#a88a3c;
+  --gold-bg:#f7f0dc; --gold-bg-rgb:247 240 220; --gold-bg-strong:#eddfb6; --gold-bg-strong-rgb:237 223 182;
+  --on-gold:#1c1605;
   --teal:#32684f; --teal-fill:#4a8066; --teal-fill-rgb:74 128 102; --teal-line:#aac3b3; --teal-bg:#edf3ed;
   --red:#a24440; --red-fill:#b56159; --red-fill-rgb:181 97 89; --red-line:#d4b1aa; --red-bg:#f8eeeb;
   --blue:#4b6578; --blue-fill:#536f81; --blue-fill-rgb:83 111 129; --blue-line:#b1c0c8; --blue-bright:#3d6075;
   --crosshair-line:#687367; --zone-future-rgb:146 137 112; --tick-dot:#4b6578; --tick-dot-rgb:75 101 120;
   --on-accent:#ffffff; --brand-linkedin:#0a66c2;
-  --spinner-deep:#75603c; --spinner-mid:#a58a52; --spinner-light:#d2bc8d; --spinner-well:#e7e5dc;
   --shadow-rgb:35 38 31; --shadow-a1:.02; --shadow-a2:.08; --shadow-a3:.14;
 }
 :root[data-theme="dark"] {
   color-scheme:dark;
-  --bg:#191c1b; --bg-rgb:25 28 27;
-  --surface:#212523; --surface-rgb:33 37 35;
-  --surface-2:#272c29; --surface-2-rgb:39 44 41;
-  --surface-3:#323834; --surface-3-rgb:50 56 52;
-  --accent-surface:#c3ad7d;
-  --line-soft:#292e2b; --line:#363d37; --line-strong:#535d51; --line-vivid:#788272;
-  --text-strong:#f1f1e9; --text:#dde0d6; --text-soft:#c1c8ba; --muted:#a3ad9a; --text-dim:#a0ab97;
-  --gold:#cfb579; --gold-fill:#c2a469; --gold-fill-rgb:194 164 105;
-  --gold-strong:#cfb579; --gold-tint:#ead6aa;
-  --gold-line:#76684a; --gold-line-soft:#474333; --gold-line-strong:#a18b58;
-  --gold-bg:#302e24; --gold-bg-rgb:48 46 36; --gold-bg-strong:#443f2d; --gold-bg-strong-rgb:68 63 45;
-  --on-gold:#25231a;
+  --bg:#0a101a; --bg-rgb:10 16 26;
+  --surface:#111a27; --surface-rgb:17 26 39;
+  --surface-2:#172231; --surface-2-rgb:23 34 49;
+  --surface-3:#1f2c3f; --surface-3-rgb:31 44 63;
+  --accent-surface:#e0c070;
+  --line-soft:#172231; --line:#223044; --line-strong:#3b4c63; --line-vivid:#62748c;
+  --text-strong:#eef2f7; --text:#dbe2ea; --text-soft:#b9c4d1; --muted:#97a5b6; --text-dim:#97a5b6;
+  --gold:#e0c070; --gold-fill:#cfae5a; --gold-fill-rgb:207 174 90;
+  --gold-strong:#e0c070; --gold-tint:#f0dca6;
+  --gold-line:#7a6630; --gold-line-soft:#40371c; --gold-line-strong:#a88a3c;
+  --gold-bg:#2a2616; --gold-bg-rgb:42 38 22; --gold-bg-strong:#3d361c; --gold-bg-strong-rgb:61 54 28;
+  --on-gold:#1c1605;
   --teal:#93bba0; --teal-fill:#80ac93; --teal-fill-rgb:128 172 147; --teal-line:#4d6b56; --teal-bg:#24362b;
   --red:#dda19a; --red-fill:#cb8c84; --red-fill-rgb:203 140 132; --red-line:#74524b; --red-bg:#3b2c29;
   --blue:#a3bbca; --blue-fill:#a3bbca; --blue-fill-rgb:163 187 202; --blue-line:#5c727a; --blue-bright:#aec4d0;
   --crosshair-line:#a9b19e; --zone-future-rgb:171 161 129; --tick-dot:#e5e9de; --tick-dot-rgb:229 233 222;
-  --on-accent:#23251e; --brand-linkedin:#0a66c2;
-  --spinner-deep:#75603c; --spinner-mid:#a58a52; --spinner-light:#d2bc8d; --spinner-well:#32372d;
+  --on-accent:#1c1605; --brand-linkedin:#0a66c2;
   --shadow-rgb:0 0 0; --shadow-a1:.06; --shadow-a2:.18; --shadow-a3:.3;
 }
+/* Dar ekranda bölüm başlığı bir basamak küçük: 22 px, 375 px'te uzun başlıkları iki satıra bölüyordu. */
+@media (max-width:639px) { :root { --title-section:var(--fs-2xl); } }
 body { background:var(--bg); color:var(--text); }
 .theme-switching, .theme-switching *, .theme-switching *::before, .theme-switching *::after {
   transition:none !important; animation-duration:0s !important;

@@ -1312,7 +1312,7 @@ Ayrıntı: `backend/commentary-service/README.md`.
 ## Test
 
 ```
-frontend: 32 dosya, 227 test (24 Aralık) (vitest: domain + lib + app/routes + services + content + features)
+frontend: 35 dosya, 255 test (25 Aralık) (vitest: domain + lib + app/routes + services + content + features)
 backend : model-service 106 · market-service 58 · api-gateway 5 · commentary-service 77 (pytest)
 tsc --noEmit temiz; build: giriş 301 KB ham / 96 KB gzip, panel parçası 179 / 56, CSS 138 / 24 (14 Eylül)
 ```
@@ -1450,6 +1450,17 @@ Tasarım incelemesinin ilk iki adımı; kimliğe (yazı tipi, logo, renk) dokunu
   `24 Ara 2026`), zaman damgası `textDateTime`, pivot dönemi `periodLabel`; rakamlı `24.12` yalnız
   grafik eksenlerinde (`shortDate`), ISO tarih arayüze basılmaz. Gösterge satırlarının `value` alanı
   artık virgüllü dize; sayıya çevirirken virgül değiştirilmeli (`indicators.test.ts`)
+- **Biçim tek kaynaktan, bekçisi `src/app/formatGuard.test.ts` (2026-12-25, commit edilmedi).** Denetimde dokuz yerde
+  modül dışı biçimleme bulundu (`DataTimestamp`, `useMarketData`, yorum sayfası, bülten, karne, trend, ziynet, momentum notu,
+  elle eklenen `%` / `₺` / eksi). Hepsi `lib/format.ts`'e bağlandı; test bileşenlerde `toLocale…`, `Intl.*`, `toFixed`
+  (SVG yol koordinatları hariç), elle `%${` / `₺${` ve elle `'+' : '−'` kalıbını reddeder. Kurallar: eksi **tipografik**
+  (U+2212; biçimleyici kısa tireyi çevirir, biçimlenmiş dizeyi sayıya çevirirken geri değiştir), saatler **saniyesiz ve
+  Türkiye saatiyle** (`clock`, `textDayTime`, `textDateTime`, `longDateTime`; cihaz saati kullanılmaz, UTC+3 sabit),
+  uzun tarihte gün başında sıfır yok (`longDate` artık `Intl` değil, ISO dizesinden). Yeni yardımcılar: `signedMoney(2)`,
+  `tryPrice`, `pct0`, `signedPct`, `pctValue`, `numUpTo`, `signedNumUpTo`, `textDayOf`, `longDateOf`. Aynı kurallar iki
+  ayrı çalışma ortamında elle tekrarlanır ve bekçinin kapsamı dışındadır: `scripts/generate-seo-pages.mjs` (karne hücreleri,
+  eksi eşitlendi) ve `commentary_page.py`. Ölçüldü (8 sayfa, 1280 px): kısa tireli sayı 0, saniyeli saat 0, noktalı
+  ondalık 0, taşma 0; grafik içi SVG metinleri ve haber başlıkları taramanın dışında
 - **Stil ölçeği `_tokens.scss`'te, bekçisi `src/app/styleScale.test.ts`.** Sayım: 32 yarıçap, 39 punto,
   10 ağırlık, 22 harf aralığı ve 24 gölge tarifi vardı. Şimdi: yarıçap `--radius-xs/sm/md/lg/pill`
   (2/4/6/8/999), punto `--fs-2xs…5xl` (11, 12, 13, 14, 15, 16, 18, 20, 22, 24, 30), ağırlık
@@ -1478,6 +1489,154 @@ Tasarım incelemesinin ilk iki adımı; kimliğe (yazı tipi, logo, renk) dokunu
   `.terminal-app` alt dolgusu düğmeyi karşılar (mobil 148 px, masaüstü 92 px). **Grafik:** dar grafikte
   eksen sayıları serilerden sonra çizilir ve zemin renginde haleli; trend ucu etiketi mumların karşı tarafında
 - Yerel doğrulama: `.claude/launch.json` → `frontend-dev-canli-api` (vite, `/backend` proxy'si canlı API'ye)
+
+## Bileşen rolleri: tek dosyadan yeknesaklık (2026-12-25, commit edilmedi)
+
+Tasarım dili ve yerleşim değişmeden kart, düğme, köşe, başlık ve etiketler `_tokens.scss`'teki **rol tokenlarına**
+bağlandı. Stil dosyaları basamak (`--radius-lg`, `--fs-lg`) değil rol seçer; `styleScale.test.ts` yarıçapta basamağı,
+satır aralığında çıplak sayıyı (1,2 üstü) reddeder.
+
+- **Ölçüm (13 sayfa/sekme, 1280 px, hesaplanan stiller):** başlık çeşidi 22 → 13 (her biri bir rol), büyük harfli etiket
+  9 → 1 (renk hariç), segment düğmesi 2 tarif → 1, kart köşesi 4/6/8 karışık → kart 8 / iç kutu 4, girdi 2 tarif → 1
+- **Roller:** yüzey `--radius-card/popover/inset`, `--card-bg/border/pad(-roomy)`, `--inset-bg/border/pad`; kontrol
+  `--radius-control/track/tag/bar`, `--control-height/pad-x/size/weight`, `--control-active-*`, `--action-*`, `--field-*`;
+  yazı `--heading-weight/tracking`, `--title-section/card/sub/prose/prose-sub`, `--label-*`, `--leading-heading/snug/ui/note/prose`
+- **Başlıkların ortak karakteri `_base.scss`'te tek kural** (`h1–h4` ağırlık ve satır aralığı, `h1–h2` sıklık); önceden
+  taban yoktu, tarayıcının 700'ü ile elle yazılan 600 karışıyordu. Başlık kuralı yalnız `font-size:var(--title-*)` yazar
+- **Seçili segment her yerde aynı:** kâğıt düğme + altın yazı + ince altın çerçeve. Mürekkep dolgu denendi; geniş
+  segmentlerde (pivot seçicileri, mobil) ekranı ağırlaştırdı. Dolgu yalnız asıl eylem düğmesinde (`--action-*`)
+- **Görünür farklar:** grafik başlığı 15 → 16, momentum özeti 14 → 16, "Modeli ne etkiliyor?" 18 → 16, alt başlıklar
+  13 → 14, SSS başlığı 15 → 16; makale gövdesi satır aralığı 1,75/1,85 → 1,8; Piyasalar ve göstergeler kartı masaüstünde
+  20 px dolgu (diğer kartlarla aynı); senaryo kutuları 13 → 14 px; ipucu balonu ve grafik sondası 4 → 6 px köşe
+- Doğrulandı: 1280 px 11 sayfa ve 375 px 9 sayfada taşma 0, kırpılan metin 0; seçili segment kontrastı aydınlık 5,77,
+  koyu 7,79. **Ölçülmedi:** dönüşüm öncesi/sonrası sayfa yükseklikleri, 640–1024 px arası, üzerine gelme durumları,
+  ön render'ın JavaScript'siz hâli
+- **Boşluklar da ölçekte (aynı gün).** Dolgu, kenar boşluğu ve aralıklarda 33 farklı px değeri vardı (751 kullanım);
+  hepsi `--space-*` basamaklarına bağlandı: 4 px ızgara, 16'ya kadar yarım basamaklar (2, 4, 6, 8, 10, 12, 14, 16, 20,
+  24, 28, 32, 40, 48, 56, 64; ad = px ÷ 4, `-5` yarım basamak). 578 değer birebir karşılığını aldı, 169'u en yakın
+  basamağa kaydı (tek sayılar 4'ün katına: 5→4, 7→8, 9→8, 11→12, 13→12; 18→16, 22→24). Bekçi test çıplak px'i reddeder;
+  yalnız `1px` ve fonksiyon içi (`calc/clamp/max`) kalabilir. Kart ve iç kutu dolgusu rolleri de bu basamakları gösterir
+- **Öncesi/sonrası ölçüldü** (12 sayfa × 375 / 768 / 1280 px, aynı oturumda): taşma 0, kırpılan metin değişmedi, satır
+  kırılması değişen metin yok; sayfa yüksekliği farkı en çok %0,7, `/rehber` dizininde +%1,2 (kart dolgusu 18 → 20).
+  Durum etiketleri 2 px yükseldi (dikey dolgu 3 → 4). Derlenmiş CSS 124,8 → 133,2 KB ham, 21,6 → 22,0 KB gzip
+- **Karakter "keskin" (aynı gün, kullanıcı seçimi).** Dört seçenek (mevcut, keskin, yumuşak, kapsül) aynı uygulamada
+  yalnız rol tokenları değiştirilerek yan yana gösterildi; keskin seçildi. Değerler: kart ve iç kutu köşesi 0, kontrol /
+  segment / açılan katman 2 px, etiket ve çubuk 0; kart çizgisi `--line-strong`; başlık kalın (700) ve −0,03em; etiket
+  500 ağırlık, 0,14em aralık; bölüm başlığı 22 px (640 px altında 20: uzun başlık iki satıra bölünüyordu). Tablo sütun
+  başlıkları `--label-tracking-dense` kullanır: aralıklı etiket `/karne` tablosunda sütunları daraltıp başlıkları ve
+  "14 gün" hücresini kırıyordu. Yukarıdaki "kart 8 / iç kutu 4, başlık 600" değerleri bu maddeyle geçersiz.
+  Ölçüldü (12 sayfa × 375 / 768 / 1280 px, boşluk turundan önceki kayda göre): taşma 0, yeni kırpılma 0, satır kırılması
+  değişen metin yok, yükseklik farkı en çok %1,2. İki temada Genel bakış'a gözle bakıldı; diğer sayfalar koyu temada
+  ve üzerine gelme durumları ölçülmedi. Hap biçimi yalnız AI düğmesi ailesinde ve alt sekme ikonunda kaldı
+- **Renk "lacivert ve pirinç", köşeler yumuşak (aynı gün, kullanıcı seçimi; yukarıdaki "keskin" değerlerini geçersiz kılar).**
+  Beş karakter (mevcut, mürekkep ve sarı, terminal, bakır ve kemik, lacivert ve pirinç) geçici bir önizleme sayfasında
+  yalnız tokenlar ezilerek gerçek uygulamada gösterildi. Seçilen: soğuk kâğıt (`--bg` #e9edf2), lacivert mürekkep ve eylem
+  düğmesi (`--accent-surface` #12233b), pirinç vurgu (`--gold` #765610); koyu temada lacivert zemin (#0a101a). Yalnız nötr
+  ve altın tokenları değişti; yeşil, kırmızı, mavi ve spinner renkleri aynı. Başlık 600 ağırlık, −0,02em; etiket aralığı
+  0,1em. Kullanıcı köşesiz kartı "çok keskin" buldu: kart 8, iç kutu / açılan katman / segment rayı 6, düğme ve girdi 4,
+  etiket ve çubuk 2 px. Yeni rol tokenları `--font-heading` ve `--font-label` (varsayılan `inherit`; web font yüklenmez
+  kararı sürüyor). Ölçüldü: 10 sayfa 1280 px ve 4 sayfa 375 px, iki temada tüm görünür metin: 4,5 altı kontrast 0, taşma 0.
+  **Ölçülmedi:** pencereler (yorum, yasal uyarı, mobil menü) yeni paletle, grafik içi SVG metinleri, üzerine gelme
+  durumları; marka ikonu ve og görseli eski zeytin/altın paletinde
+- **Kalan:** gezinme düğmeleri 500 ağırlıkta (bilinçli), AI düğme ailesi hap biçiminde (bilinçli); genişlik, yükseklik
+  ve `min-height` değerleri (44 px dokunma hedefi dışında) hâlâ çıplak px
+
+## Ortak bileşen seti (2026-12-25, commit edilmedi)
+
+Denetim: 41 ham düğme ekranda 22 ayrı görünüşteydi, 12 açılır başlık 6, 7 tablo 4, metin içi bağlantı 6; bir bağlantı
+tarayıcı mavisindeydi, beş iç bağlantı tam sayfa yeniden yüklüyordu. Artık bu ögeler yalnız `components/ui`'den çıkar.
+
+- **Bileşenler:** `Button` (tür zorunlu: `primary`, `secondary`, `quiet`, `text`, `link`, `icon`, `bare`), `Field` /
+  `TextInput`, `Select` (`inline` / `field`), `Disclosure` (`section` / `note`), `DataTable`, `TextLink`; önceden var olan
+  `SegmentedControl` ve `InfoTooltip`. Görünüş tek dosyada: `styles/_ui.scss`, `index.scss`'in **en sonunda**; değerler
+  `_tokens.scss` rol tokenlarından (yeni: `--focus-ring/-offset`, `--disabled-opacity`, `--link-color`, `--table-*`,
+  `--field-pad`, `--field-label-size`, `--disclosure-size`)
+- **Kural:** bölüm stilleri bu ögelerin yerleşimini (kenar boşluğu, hizalama, asgari yükseklik) yazabilir, görünüşünü
+  yazmaz. `_ui.scss` tek sınıflı seçici kullandığı için bağlama özgü yerleşim kuralı `.ui-disclosure.market-product > summary`
+  gibi iki sınıfla yazılır; dar yerde ölçü token üzerinden sıkılır (`.article-table { --table-pad-x }`)
+- **`bare` türü** (19 kullanım) bileşik denetimlerin parçasıdır: sekmeler, menü tetikleyicileri, gösterge satırı açıcı,
+  grafik katman anahtarları, tema düğmesi, AI düğmesi ailesi. Görünüşleri kendi sınıflarından gelir; yani bunlar
+  yeknesaklaştırılmadı, yalnız `type`, odak ve bekçi kapsamına girdi
+- **Bekçi `src/app/elementGuard.test.ts`:** `components/ui` dışında ham `<button>`, `<input>`, `<textarea>`, `<select>`,
+  `<details>`, `<summary>`, `<table>` ve site içi düz `<a href="/…">` (çapa ve dosya hariç) reddedilir
+- **Ön render eşitlendi:** `generate-seo-pages.mjs` tabloya `ui-table`, metin içi bağlantıya `ui-link` sınıfını basar.
+  Ön render'daki `<details>` ve düğmeler üreticide elle yazılıdır, bekçinin dışındadır
+- **Görünür değişiklikler:** tablo sütun başlıkları her tabloda büyük harfli etiket; açılır başlıkların hepsinde sağda
+  açılınca çarpıya dönen artı (yardımcı notlarda solda); kapat düğmeleri tek biçim (yorum penceresindeki yuvarlak çerçeve
+  kalktı); "Ayrıntılar ↗" altın renk; metin içi bağlantılar altın + altı çizili, ağırlığı çevresinden; getiri hesabının
+  vade seçicisi ok tuşlarıyla çalışır; odak halkası 2 px uzaklıkta (sekmeler ve grafik içe dönük kalır)
+- **Ölçüldü (11 sayfa, 1280 px, aydınlık tema):** düğme 22 → 5 tarif (tür başına bir), girdi 2 → 1, açılır başlık 6 → 2
+  (+ bağlama özgü renk), tablo 4 → 1, metin içi bağlantı 6 → 1; taşma 0. 375 px'te Piyasalar, Model, Senaryolar ve
+  `/karne` gözle ve taşma ölçümüyle kontrol edildi (karne tablosu 327/327)
+- **İkinci tur (aynı gün):** ortak ögelerin metin kontrastı sekiz sayfada iki temada ölçüldü, 4,5'in altında öge yok.
+  Koyu temada yasal uyarı penceresi, yorum penceresi, hata ekranı (işaretleme sayfaya elle eklenerek), gün gezinme çubuğu
+  ve 375 px'te mobil menü gözle kontrol edildi. Mobil menüde iki eski kural ortak bileşeni eziyordu ve kaldırıldı:
+  `.mobile-sheet button { font:inherit }` (kapat düğmesinin puntosunu sıfırlıyordu) ve `.mobile-head input / button`
+  (arama kutusuna ve kapat düğmesine ayrı zemin ve çerçeve veriyordu). **Ders:** etiket adıyla yazılmış bağlam kuralı
+  (`.x button`) tek sınıflı `.ui-btn`'i özgüllükle yener; yeni kural yazarken sınıfa bağla. **Ölçülmedi:** üzerine gelme
+  durumları; hata ekranının gerçek bir hatayla tetiklenmiş hâli
+- `/rehber` kartlarında bağlantının kendi rengi tarayıcı varsayılanı; çocukların hepsi renkli olduğu için görünmez (dokunulmadı)
+
+## Sekme numaraları kalktı, sekme değişince içerik başa gelir (2026-12-25, commit edilmedi)
+
+- Sekme çubuğundaki `01`–`05` numaraları kaldırıldı (`VIEWS` artık `[anahtar, tam ad, kısa ad]`, `.tab-number` yok);
+  yukarıdaki bölümlerde geçen "numara + tam ad" ve "01 Genel bakış…" ifadeleri eski
+- **Sekme kullanıcı eliyle değişince** (`DashboardPage.select` → `alignPanel`) yeni içeriğin başı sekme çubuğunun hemen
+  altına kaydırılır: masaüstünde menü 60 + çubuk + 12 px, mobilde (çubuk altta) 72 px; yer `panelOffset` ile ölçülür.
+  Açık sekmeye yeniden basmak da başa döndürür. Tıklamada odak içeriğe (`tabpanel`) geçer, ok tuşlarında sekmede kalır.
+  İlk açılışta ve `/panel/:slug` ya da çapa ile gelindiğinde çalışmaz (onların kendi kaydırması var). Hareket bitince
+  (650 ms) tek düzeltme geçişi: ilk kez açılan sekmenin içeriği bağlanırken yerleşim 21 px kayıyordu; okuyucu bu arada
+  kendisi kaydırdıysa dokunulmaz. `prefers-reduced-motion`'da anlık
+- Sonuç: sayfa en üstteyken sekme değiştirmek de kaydırır ve başlıktaki fiyat kartı ekranın üstüne çıkar (kullanıcı isteği:
+  her sekme değişiminde ilk bileşene odaklan)
+
+## Mobil alt sekme çubuğu kaydırınca çekilir (2026-12-25, commit edilmedi)
+
+- `app/useHideOnScroll.ts`: 640 px altında aşağı kaydırınca (12 px eşik) kök ögeye `tabs-hidden` sınıfı konur, yukarı
+  kaydırınca (6 px) kalkar; sayfanın ilk 80 pikselinde ve sonunda çubuk her zaman görünür. Çubuk `translateY(100%)` ile
+  çekilir, AI düğmesi ve balonu `translate:0 65px` ile onun yerine iner (ayrı bileşenler, aynı sınıfı okurlar); masaüstünde
+  sınıf etkisiz. `prefers-reduced-motion`'da geçiş yok
+- `showTabs(ms)`: sekme değişimindeki programlı kaydırma aşağı yönlü olabildiği için `alignPanel` çubuğu 1200 ms sabitler;
+  klavye odağı çubuğa gelince de çubuk görünür
+- Ölçüldü (375×812): aşağı kaydırınca çubuk 747 → 812, düğme 735 → 800; 80 px yukarı kaydırınca ikisi geri; sekme
+  değişiminden sonra çubuk görünür ve içerik 72 pikselde; taşma 0. Sayfa sonu kuralı ölçümden sonra eklendi, ölçülmedi
+- **Tuzak:** kanca `requestAnimationFrame` kullanır; arka plandaki tarayıcı sekmesinde kare çizilmediği için ölçüm
+  "hiç gizlenmiyor" gösterir. Kaydırma ve canlandırma ölçümleri öndeki sekmede yapılmalı
+
+## Merkezi bekleme bileşeni (2026-12-25, commit edilmedi)
+
+Bu bölüm yukarıdaki "Yükleme göstergesi projeye özgü" ve "Spinner nerede dönüyor" maddelerini geçersiz kılar.
+Denetim: gösterge veri bekleyen ~20 yerin altısında dönüyordu; geri kalanı düz yazı ya da tire gösteriyor, beş ayrı boş
+durum stili vardı ve "bekleniyor" ile "ulaşılamıyor" aynı yazıyla anlatılıyordu.
+
+- **Gösterge fiyat çizgisi** (`components/Spinner.tsx` + `styles/_spinner.scss`; üç seçenek, sikke / fiyat çizgisi /
+  mumlar, önizlemede gösterilip seçildi): logodaki analiz oku çizgi olarak çizilir (`--text-strong`), ucunda pirinç nokta
+  atar (`--gold-fill`), altında soluk iz durur. Döngü 1,8 sn; 22 px altında çizgi kalınlaşır ve hale gizlenir.
+  `--spinner-*` tokenları kaldırıldı; `MIN_SPINNER_MS` 1100
+- **`components/ui/DataState`** veri bekleyen ya da boş kalan her yerin tek gösterimi: `loading` iken gösterge + `label`,
+  değilken çocuk metin (neden boş). Üç biçim: `block` (boş bölüm/kart, 44 px, kesik çerçeve), `row` (liste/kart içi satır,
+  22 px), `value` (tek sayının yeri, 16 px; boşken tire). Stil `_ui.scss`, ölçüler `--state-*` tokenları
+- **Bekçi** (`elementGuard.test.ts`): `components/ui` dışında `<Spinner>` ve eski sınıflar (`data-empty`, `analysis-empty`,
+  `market-table-empty`, `loading-row`, `ai-state`, `value-placeholder`, `trend-skeleton`) reddedilir
+- **"Bekleniyor" nereden bilinir:** piyasa verisi `status.busy`, model `modelStatus === 'loading'`; canlı kotasyonların
+  yükleme durumu olmadığı için `app/useGrace` (açılıştan sonraki 15 sn) kullanılır, sonra boş değer "yok" sayılır.
+  Asgari görünme süresi (`useMinVisible`) yalnız getiri hesabı, işlem bölgeleri ve trendde; diğer yerlerde gösterge
+  veri hızlı gelirse kısa görünür
+- Bağlanan yerler: başlık (canlı fiyat, günlük hareket, USD/TRY, üç yuva, makro tarih), tahmin kartları, merdiven,
+  momentum özeti ve bölümü, trend, teknik göstergeler, katkı özeti, karne, ziynet, haberler, getiri hesabı (kur ve sonuç),
+  işlem bölgeleri, yorum penceresi ve sayfası, sayfa parçası yüklenirken. Boş durum metinleri "bekleniyor" yerine sebebi
+  söyler ("Model servisine ulaşılamıyor…")
+- Ölçüldü (yerel): Senaryolar açılışında iki blok 0,8 sn, üç değer göstergesi 2,4 sn döndü; 375 px Piyasalar'da ziynet
+  bloğu ve iki değer göstergesi, taşma 0. **Ölçülmedi:** "ulaşılamıyor" hâlleri (servis kapalıyken), aydınlık temada
+  bekleme anı, `/karne` yenilemesi ve Yenile düğmesi (gösterge eklenmedi), ana grafiğin "Model bekleniyor" etiketi (yazı kaldı)
+- **Servis kapalıyken ölçüldü (ikinci tur; API'si kapalı adrese bakan ikinci vite, `VITE_API_BASE=http://127.0.0.1:9 npx vite
+  --port 5199`):** iki yer sonsuza kadar "bekleniyor"da kalıyordu ve düzeltildi. (1) `useForecastModel` girdi tarihi
+  gelmeyince `loading`'de takılıyordu; artık girdi çekimi bitmiş ve tarih yoksa `fallback` (yeni parametre `sourcePending`
+  = `status.busy`). (2) Trend `candles` boşken hep bekliyordu; artık yalnız `status.busy` iken. `useGrace` süreyi bileşen
+  bağlanınca değil sayfa açılınca başlatır (`performance.now()`). Sonuç: 18 sn sonra beş sekmede dönen gösterge 0, her boş
+  yer sebebini yazıyor, taşma 0; aydınlık temada bekleme ve boş hâller gözle kontrol edildi
+- **Tuzak:** `re.sub(r"\.ai-state \{…")` gibi sınıfla başlayan silme deseni `.ai-page .ai-state {` satırının yalnız
+  sonunu siler ve kalan `.ai-page ` bir sonraki kuralın seçicisine yapışır; satır başına (`^`) bağla
 
 ## `/karne` kimlik denemesi geri alındı (2026-12-24)
 

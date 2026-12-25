@@ -1,12 +1,17 @@
 import { featureBy } from '../../content/panel';
+import { useGrace } from '../../app/useGrace';
+import DataState from '../../components/ui/DataState';
 import { buildZiynetRows, pureGramPrice, type ZiynetRow } from '../../domain/ziynet';
-import { pct, pct2, tryMoney } from '../../lib/format';
+import { numUpTo, pct, pct2, signedPct2, tryMoney } from '../../lib/format';
 import { ZIYNET } from '../../services/realtime/harem';
 import { useDashboard } from '../dashboard/DashboardContext';
+import Disclosure from '../../components/ui/Disclosure';
+import DataTable from '../../components/ui/DataTable';
+import TextLink from '../../components/ui/TextLink';
 
 const ORDER = ZIYNET.map(([code]) => code);
 
-const grams = (value: number) => `${value.toFixed(3).replace(/\.?0+$/, '').replace('.', ',')} gr`;
+const grams = (value: number) => `${numUpTo(value, 3)} gr`;
 
 function DailyChange({ change }: { change: ZiynetRow['change'] }) {
   if (change == null) return <span className="market-table-muted" title="Kaynakta karşılaştırılabilir önceki kapanış bulunmuyor">—</span>;
@@ -18,18 +23,14 @@ function DailyChange({ change }: { change: ZiynetRow['change'] }) {
 function Premium({ premium }: { premium: ZiynetRow['premium'] }) {
   if (premium == null) return <span className="market-table-muted">—</span>;
   return <span className={`market-table-premium ${premium >= 0 ? 'is-premium' : 'is-positive'}`}>
-    {premium >= 0 ? '+' : '−'}{pct2(Math.abs(premium))}
+    {signedPct2(premium)}
   </span>;
 }
 
 function ProductDetails({ row }: { row: ZiynetRow }) {
   return (
-    <details className="market-product">
-      <summary>
-        <span className="market-product-name"><strong>{row.label}</strong><small>{grams(row.pureGrams)} saf altın</small></span>
-        <span className="market-product-price"><strong className={`market-table-price tick-${row.dir || 'flat'}`}>{tryMoney(row.satis)}</strong><DailyChange change={row.change}/></span>
-        <span className="market-product-toggle" aria-hidden="true">+</span>
-      </summary>
+    <Disclosure className="market-product" summary={<><span className="market-product-name"><strong>{row.label}</strong><small>{grams(row.pureGrams)} saf altın</small></span>
+        <span className="market-product-price"><strong className={`market-table-price tick-${row.dir || 'flat'}`}>{tryMoney(row.satis)}</strong><DailyChange change={row.change}/></span></>}>
       <dl className="market-product-details">
         <div><dt>Alış</dt><dd>{tryMoney(row.alis)}</dd></div>
         <div><dt>Satış</dt><dd>{tryMoney(row.satis)}</dd></div>
@@ -37,12 +38,13 @@ function ProductDetails({ row }: { row: ZiynetRow }) {
         <div><dt>Saf altın değeri</dt><dd>{row.rawValue == null ? '—' : tryMoney(row.rawValue)}</dd></div>
         <div><dt>Prim / işçilik</dt><dd><Premium premium={row.premium}/></dd></div>
       </dl>
-    </details>
+    </Disclosure>
   );
 }
 
 function ZiynetSection() {
   const { ziynet, harem, usdTry } = useDashboard();
+  const grace = useGrace();
   const ons = harem.satis ?? 0;
   const kur = usdTry.satis ?? 0;
   const rows = buildZiynetRows(ziynet, ons, kur, ORDER);
@@ -63,7 +65,7 @@ function ZiynetSection() {
       </div>
 
       <div className="market-table-desktop">
-        <table className="market-table">
+        <DataTable className="market-table">
           <caption className="market-table-sr-only">Ziynet altın alış, satış, makas ve saf altın değeri karşılaştırması. Tutarlar Türk lirasıdır.</caption>
           <thead><tr>
             <th scope="col">Ürün</th><th scope="col">Alış</th><th scope="col">Satış</th>
@@ -79,23 +81,23 @@ function ZiynetSection() {
             <td>{row.rawValue == null ? '—' : tryMoney(row.rawValue)}</td>
             <td><Premium premium={row.premium}/></td>
           </tr>)}</tbody>
-        </table>
+        </DataTable>
       </div>
       <div className="market-product-list">
         <div className="market-product-labels"><span>Ürün</span><span>Satış / günlük değişim</span></div>
         {rows.map(row => <ProductDetails key={row.code} row={row}/>)}
         {rows.length > 0 && <p className="market-table-help">Alış, makas ve işçilik detayları için ürünü açın.</p>}
       </div>
-      {rows.length === 0 && <p className="market-table-empty" role="status">Ziynet fiyatları bekleniyor.</p>}
+      {rows.length === 0 && <DataState variant="block" loading={grace} label="Ziynet fiyatları bekleniyor">Ziynet fiyatlarına şu anda ulaşılamıyor.</DataState>}
 
       <p className="market-table-note">
         {gramPrice == null && <b>Kur akışı beklendiği için ham değer ve işçilik payı hesaplanamıyor. </b>}
         {missingChange > 0 && `${missingChange} üründe günlük değişim gösterilmiyor; kaynağın bildirdiği önceki kapanış gün aralığıyla bağdaşmıyor. `}
         Prim / işçilik, satış fiyatının saf altın değerine göre farkıdır; işçilik ve satıcı payını birlikte içerir.{' '}
         Bu fiyatlar ons ve kurdan nasıl türer:{' '}
-        <a href="/rehber/ons-gram-altin-hesaplama">Ons’tan gram altına hesaplama</a> ·{' '}
-        <a href="/rehber/ceyrek-altin-kac-gram">Çeyrek altın kaç gram?</a> ·{' '}
-        <a href="/rehber/altin-makasi-nedir">Alış-satış makası nedir?</a>
+        <TextLink to="/rehber/ons-gram-altin-hesaplama">Ons’tan gram altına hesaplama</TextLink> ·{' '}
+        <TextLink to="/rehber/ceyrek-altin-kac-gram">Çeyrek altın kaç gram?</TextLink> ·{' '}
+        <TextLink to="/rehber/altin-makasi-nedir">Alış-satış makası nedir?</TextLink>
       </p>
     </section>
   );

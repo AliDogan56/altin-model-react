@@ -1,4 +1,5 @@
 import type { BreakStrength, Direction, MomentumTrend } from '../services/api/momentum';
+import { num } from '../lib/format';
 
 /**
  * Momentum bölümünün ve grafik altındaki özet kartın **ortak** sözlüğü.
@@ -17,7 +18,7 @@ export const FEED_STALE_NOTE = 'Vadeli fiyat akışı {age} saattir mum vermiyor
 
 export const feedNote = (feed: { fallback: boolean; primaryAgeMinutes: number | null; stale: boolean } | null): string | null => {
   if (!feed || (!feed.fallback && !feed.stale)) return null;
-  const age = feed.primaryAgeMinutes == null ? '?' : (feed.primaryAgeMinutes / 60).toFixed(feed.primaryAgeMinutes >= 600 ? 0 : 1).replace('.', ',');
+  const age = feed.primaryAgeMinutes == null ? '?' : num(feed.primaryAgeMinutes / 60, feed.primaryAgeMinutes >= 600 ? 0 : 1);
   return (feed.fallback ? FEED_FALLBACK_NOTE : FEED_STALE_NOTE).replace('{age}', age);
 };
 

@@ -1,4 +1,5 @@
 import { avg, clamp, std } from '../../lib/math';
+import { pct0 } from '../../lib/format';
 import { forward } from './network';
 import type { FeatureMap, Forecast, ModelArtifact, PathPoint } from './types';
 
@@ -8,7 +9,7 @@ export const BAND_COVERAGE = 70;
 /** Coverage is server metadata, not a frontend assumption about residuals. */
 export const intervalLabel = (forecast: Forecast, index: number): string => {
   const coverage = forecast.intervalCoverage?.[index];
-  return coverage == null ? 'Kapsamı doğrulanmamış aralık' : `%${Math.round(coverage * 100)} nominal aralık`;
+  return coverage == null ? 'Kapsamı doğrulanmamış aralık' : `${pct0(coverage)} nominal aralık`;
 };
 
 export const predict = (model: ModelArtifact, features: FeatureMap, price: number): Forecast => {

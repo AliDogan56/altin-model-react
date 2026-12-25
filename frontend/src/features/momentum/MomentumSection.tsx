@@ -1,4 +1,5 @@
 import Collapsible from '../../components/Collapsible';
+import DataState from '../../components/ui/DataState';
 import DataTimestamp from '../../components/ui/DataTimestamp';
 import { BREAK, DIRECTION, TREND, feedNote } from '../../content/momentum';
 import { PANEL_FEATURES, featureBy } from '../../content/panel';
@@ -10,6 +11,8 @@ import { money, num, pct2 } from '../../lib/format';
 const comp = (value: number | null | undefined) => value == null ? '—' : num(value, 2);
 import type { Momentum } from '../../services/api/momentum';
 import { useDashboard } from '../dashboard/DashboardContext';
+import Button from '../../components/ui/Button';
+import Disclosure from '../../components/ui/Disclosure';
 
 const directionArrow = (direction: Momentum['direction']) =>
   direction === 'UP' ? '↑' : direction === 'DOWN' ? '↓' : '↔';
@@ -29,11 +32,11 @@ export function MomentumStrength({ momentum }: { momentum: Momentum }) {
 
 /** Genel bakışta tek bir özet; ayrıntılı hesap ve seviye analizi teknik sekmede. */
 export function MomentumSummary({ onOpen }: { onOpen?: () => void }) {
-  const { momentum } = useDashboard();
+  const { momentum, status } = useDashboard();
   return <section className="momentum-summary" aria-label="Gün içi momentum özeti">
     <div className="momentum-summary-heading"><h2>Momentum</h2>
-      {onOpen && <button type="button" onClick={onOpen}>Ayrıntılar <span aria-hidden="true">↗</span></button>}</div>
-    {!momentum ? <p className="analysis-empty">Gün içi momentum verisi bekleniyor.</p> : <>
+      {onOpen && <Button variant="text" onClick={onOpen}>Ayrıntılar <span aria-hidden="true">↗</span></Button>}</div>
+    {!momentum ? <DataState variant="block" loading={!!status.busy} label="Momentum verisi bekleniyor">Gün içi momentum verisine şu anda ulaşılamıyor.</DataState> : <>
       <MomentumStrength momentum={momentum}/>
       <div className="momentum-summary-direction">
         <b className={DIRECTION[momentum.direction].tone}>{directionArrow(momentum.direction)} {DIRECTION[momentum.direction].label}</b>
@@ -82,11 +85,11 @@ function LevelCard({ item, price, barSigmaPct, kind, hedef }: {
  * uyarlanır; hesap `market-service/momentum_service.py` içinde.
  */
 function MomentumSection({ focus }: { focus?: string }) {
-  const { momentum, pivotLadder, spot, harem } = useDashboard();
+  const { momentum, pivotLadder, spot, harem, status } = useDashboard();
   const feature = featureBy('feature-momentum');
   if (!momentum) return <Collapsible id="momentum" anchor="feature-momentum"
     openByDefault={focus === feature.slug} title="Momentum ve seviye gücü" hint={feature.summary}>
-    <section className="panel block terminal-momentum"><p className="analysis-empty">Gün içi momentum verisine şu anda ulaşılamıyor.</p></section>
+    <section className="panel block terminal-momentum"><DataState variant="block" loading={!!status.busy} label="Momentum verisi bekleniyor">Gün içi momentum verisine şu anda ulaşılamıyor.</DataState></section>
   </Collapsible>;
 
   const yon = DIRECTION[momentum.direction];
@@ -165,15 +168,14 @@ function MomentumSection({ focus }: { focus?: string }) {
             <small>Bu gösterge bir kırılım olasılığı yüzdesi değildir.</small>
           </div>
         ) : (
-          <p className="analysis-empty">
+          <DataState variant="block">
             {momentum.direction === 'NEUTRAL'
               ? 'Hareket seansın kendi dalgalanmasından ayırt edilemiyor; yön belirginleşmediği için kırılım referansı seçilmedi.'
               : 'Fiyat merdivenin bu ucunun dışında; kırılacak bir sonraki seviye seçili pivot döneminde tanımlı değil.'}
-          </p>
+          </DataState>
         )}
 
-        <details className="analysis-method">
-          <summary>Bu skor neyden oluşuyor?</summary>
+        <Disclosure className="analysis-method" summary="Bu skor neyden oluşuyor?">
           <ul>
             <li><b>Hız</b> — son bir saatteki birikmiş hareket, rastgele yürüyüşten
               beklenen dağılıma bölünür: {comp(momentum.components.velocity)}</li>
@@ -195,7 +197,7 @@ function MomentumSection({ focus }: { focus?: string }) {
             {' '}{momentum.session.bars} mum işlendi.
             Bu bölüm bir işlem tavsiyesi değildir; seviyelerin kırılması olağandır.
           </p>
-        </details>
+        </Disclosure>
       </section>
     </Collapsible>
   );

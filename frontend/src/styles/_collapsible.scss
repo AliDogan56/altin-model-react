@@ -1,29 +1,29 @@
 /* Akordiyon bölümler ve odak vurgusu. */
 
 .collapsible { padding:0; overflow:hidden; }
-.collapsible-head { width:100%; display:grid; grid-template-columns:1fr auto auto; align-items:center; gap:12px;
-  min-height:58px; padding:12px 16px; border:0; background:none; color:inherit; font:inherit; text-align:left; cursor:pointer; }
+.collapsible-head { width:100%; display:grid; grid-template-columns:1fr auto auto; align-items:center; gap:var(--space-3);
+  min-height:58px; padding:var(--space-3) var(--space-4); border:0; background:none; color:inherit; font:inherit; text-align:left; cursor:pointer; }
 .collapsible-head:hover { background:var(--surface-3); }
-.collapsible-head:focus-visible { outline:2px solid var(--gold); outline-offset:-2px; }
-.collapsible-title { display:flex; flex-direction:column; gap:3px; min-width:0; }
+.collapsible-head:focus-visible { outline:var(--focus-ring); outline-offset:-2px; }
+.collapsible-title { display:flex; flex-direction:column; gap:var(--space-1); min-width:0; }
 .collapsible-title b { font-size:var(--fs-md); }
 .collapsible-title small { color:var(--muted); font-size:var(--fs-xs); }
-.collapsible-summary { padding:5px 10px; border:1px solid var(--line); border-radius:var(--radius-pill);
+.collapsible-summary { padding:var(--space-1) var(--space-2-5); border:1px solid var(--line); border-radius:var(--radius-pill);
   background:var(--surface-2); color:var(--text-soft); font-size:var(--fs-xs); font-variant-numeric:tabular-nums; white-space:nowrap; }
 .collapsible-chevron { color:var(--muted); font-size:var(--fs-base); }
 .collapsible.is-open .collapsible-chevron { transform:rotate(180deg); }
 .collapsible.is-open .collapsible-head { border-bottom:1px solid var(--line); }
-.collapsible-body { padding:16px; }
+.collapsible-body { padding:var(--space-4); }
 /* İçerideki eski panel kabuğu sıfırlanır: panel içinde panel görünmesin */
 .collapsible-body > .panel,
 .collapsible-body > .block { padding:0; border:0; background:none; box-shadow:none; }
 /* Bölüm başlığı akordeon başlığında zaten var; içeride tekrar etmesin. */
 .collapsible-body h2 { display:none; }
 @media (max-width:650px) {
-  .collapsible-head { grid-template-columns:1fr auto; gap:8px 10px; padding:11px 13px; }
+  .collapsible-head { grid-template-columns:1fr auto; gap:var(--space-2) var(--space-2-5); padding:var(--space-3) var(--space-3); }
   .collapsible-summary { grid-column:1; justify-self:start; }
   .collapsible-chevron { grid-row:1; grid-column:2; }
-  .collapsible-body { padding:13px; }
+  .collapsible-body { padding:var(--space-3); }
 }
 
 /* ---- /panel/<slug> ile gelindiğinde bölümü vurgula ---- */
@@ -46,5 +46,5 @@
 /* Navbar panel menüsü tek sütun */
 .guide-panel.narrow { width:min(360px,92vw); }
 .guide-groups.single { grid-template-columns:1fr; }
-.mobile-sections h3 { margin:12px 0 4px; color:var(--gold); font-size:var(--fs-xs); font-weight:var(--fw-bold); letter-spacing:var(--tracking-wide); text-transform:uppercase; }
+.mobile-sections h3 { margin:var(--space-3) 0 var(--space-1); color:var(--gold); text-transform:uppercase; font-size:var(--label-size); font-family:var(--font-label); font-weight:var(--label-weight); letter-spacing:var(--label-tracking); }
 @media (max-width:650px) { .feature-focus { scroll-margin-top:74px; } .content > [id^="feature-"] { scroll-margin-top:74px; } }

@@ -14,7 +14,7 @@ import { usePanelSettings } from './usePanelSettings';
 const useDashboardState = () => {
   const market = useMarketData();
   const settings = usePanelSettings();
-  const forecastModel = useForecastModel(market.live, market.lastClose, market.harem.satis ?? market.lastClose ?? market.spot.price, market.featuresDate);
+  const forecastModel = useForecastModel(market.live, market.lastClose, market.harem.satis ?? market.lastClose ?? market.spot.price, market.featuresDate, !!market.status.busy);
   const { features, forecast, values } = forecastModel;
 
   const impacts = useMemo(

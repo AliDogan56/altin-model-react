@@ -1,5 +1,6 @@
 import { parseCommentary, type Commentary } from '../../services/api/commentary';
 import { PAGE_META } from '../../content/site';
+import { longDateOf, longDateTime } from '../../lib/format';
 
 /**
  * /yorum sayfasının saf yardımcıları. Sunucu parçası (`commentary_page.py`) ile aynı
@@ -12,21 +13,11 @@ export const COMMENTARY_PAGE_TITLE = PAGE_META.commentary.title;
 export const DESCRIPTION_MAX = 155;
 export const EMBED_ID = 'yorum-verisi';
 
-const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
-const ISTANBUL_OFFSET_MS = 3 * 60 * 60 * 1000;   // Türkiye kalıcı UTC+3, yaz saati yok
-
-/** '2026-09-15T12:54:39+00:00' → '15 Eylül 2026, 15:54'; bozuk girdi boş dize. */
-export const turkishDateTime = (iso: string | null | undefined): string => {
-  if (!iso) return '';
-  const ms = Date.parse(iso);
-  if (!Number.isFinite(ms)) return '';
-  const t = new Date(ms + ISTANBUL_OFFSET_MS);
-  const hh = String(t.getUTCHours()).padStart(2, '0'), mm = String(t.getUTCMinutes()).padStart(2, '0');
-  return `${t.getUTCDate()} ${AYLAR[t.getUTCMonth()]} ${t.getUTCFullYear()}, ${hh}:${mm}`;
-};
+/** '2026-09-15T12:54:39+00:00' → '15 Eylül 2026, 15:54'; bozuk girdi boş dize. Kural `lib/format`'ta. */
+export const turkishDateTime = (iso: string | null | undefined): string => longDateTime(iso);
 
 /** '2026-09-15T22:30:00Z' → '16 Eylül 2026' (Türkiye günü); bozuk girdi boş dize. */
-export const turkishDate = (iso: string | null | undefined): string => turkishDateTime(iso).split(',')[0];
+export const turkishDate = (iso: string | null | undefined): string => longDateOf(iso);
 
 /** Sayfanın sabit kalıplı `h1`'i; sunucudaki `commentary_page.page_heading` ile aynı.
  *  LLM manşeti `h1` değil: her üretimde değişiyor ve "ons altın yorumu" ifadesini taşımayabiliyordu. */

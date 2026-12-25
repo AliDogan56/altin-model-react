@@ -1,4 +1,6 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
+import Button from './ui/Button';
+import Disclosure from './ui/Disclosure';
 
 type Props = { children: ReactNode; title?: string };
 type State = { error: Error | null };
@@ -30,11 +32,11 @@ class ErrorBoundary extends Component<Props, State> {
         <p>Beklenmeyen bir hata oluştu; sayfanın geri kalanı çalışmaya devam ediyor.
           Sorun sürerse sayfayı yenileyin.</p>
         <div className="error-actions">
-          <button type="button" className="primary" onClick={() => this.setState({ error: null })}>
-            Yeniden dene</button>
-          <button type="button" onClick={() => window.location.reload()}>Sayfayı yenile</button>
+          <Button variant="primary" onClick={() => this.setState({ error: null })}>
+            Yeniden dene</Button>
+          <Button variant="secondary" onClick={() => window.location.reload()}>Sayfayı yenile</Button>
         </div>
-        <details><summary>Teknik ayrıntı</summary><pre>{error.message}</pre></details>
+        <Disclosure summary="Teknik ayrıntı"><pre>{error.message}</pre></Disclosure>
       </section>
     );
   }

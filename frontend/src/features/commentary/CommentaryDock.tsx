@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import DataState from '../../components/ui/DataState';
+import { useSearchParams } from 'react-router-dom';
 import DataTimestamp from '../../components/ui/DataTimestamp';
-import Spinner from '../../components/Spinner';
 import { COMMENTARY_STALE_MS, COMMENTARY_TEXT as T, liveSourceLabel } from '../../content/commentary';
 import { openLegal } from '../../content/site';
 import { money2, pct, textDate } from '../../lib/format';
@@ -13,6 +13,8 @@ import { speechChunks } from './speech';
 import { useNarration } from './useNarration';
 import { useSpeech } from './useSpeech';
 import { ageLabel, ageMinutes, shouldMarkSeen } from './unread';
+import Button from '../../components/ui/Button';
+import TextLink from '../../components/ui/TextLink';
 
 /** Sayfa kaydırılmaya başlayınca düğme dar ekranda yalnız ikona iner (bkz. `useScrolledPast`).
  *  Eşik küçük: 120 px'te okuyucu tahmin kartını okurken etiket hâlâ sayıların üstündeydi. */
@@ -117,15 +119,15 @@ export default function CommentaryDock() {
   };
 
   return <>
-    <button ref={opener} type="button" className={`ai-fab${unread ? ' has-new' : ''}${compact ? ' is-compact' : ''}`} onClick={() => { dismissArrived(); setOpen(true); }}
+    <Button variant="bare" ref={opener} className={`ai-fab${unread ? ' has-new' : ''}${compact ? ' is-compact' : ''}`} onClick={() => { dismissArrived(); setOpen(true); }}
       aria-haspopup="dialog" aria-expanded={open} aria-label={unread ? `${T.button} · ${isFast ? T.updatedLabel : T.newLabel}${age ? ` · ${age}` : ''}` : T.button}>
       <span className="ai-fab-glow" aria-hidden="true"/><SparkIcon/>
       <span className="ai-fab-label">{T.button}</span>
       {unread && <span className="ai-fab-badge" aria-hidden="true"/>}
-    </button>
+    </Button>
     <div className="ai-live" aria-live="polite" aria-atomic="true">{arrived && !open ? T.liveAnnounce : ''}</div>
     {arrived && !open && <div className="ai-toast" role="status"><SparkIcon/><span>{isFast ? T.arrivedUpdated : T.arrivedToast}</span>
-      <button type="button" className="ai-toast-open" onClick={() => { dismissArrived(); setOpen(true); }}>Oku</button></div>}
+      <Button variant="bare" className="ai-toast-open" onClick={() => { dismissArrived(); setOpen(true); }}>Oku</Button></div>}
     {open && <div className="ai-modal" role="dialog" aria-modal="true" aria-labelledby="ai-modal-title">
       <div className="ai-backdrop" onClick={() => setOpen(false)}/>
       <div className="ai-sheet" ref={sheet}>
@@ -134,20 +136,19 @@ export default function CommentaryDock() {
           <div className="ai-head-actions">
             {speech.supported && data && <>
               {speech.state === 'loading'
-                ? <button type="button" className="ai-listen" disabled aria-label={T.narrationLoading}><span aria-hidden="true">…</span> {T.narrationLoading}</button>
+                ? <Button variant="bare" className="ai-listen" disabled aria-label={T.narrationLoading}><span aria-hidden="true">…</span> {T.narrationLoading}</Button>
                 : speech.state === 'speaking'
-                ? <button type="button" className="ai-listen" onClick={speech.pause} aria-label={T.pause}><span aria-hidden="true">❚❚</span> {T.pause}</button>
-                : <button type="button" className="ai-listen" onClick={speech.play} aria-label={speech.state === 'paused' ? T.resume : T.listen}><span aria-hidden="true">▶</span> {speech.state === 'paused' ? T.resume : T.listen}</button>}
-              {speech.state !== 'idle' && <button type="button" className="ai-listen ai-listen-stop" onClick={speech.stop} aria-label={T.stop}><span aria-hidden="true">■</span></button>}
+                ? <Button variant="bare" className="ai-listen" onClick={speech.pause} aria-label={T.pause}><span aria-hidden="true">❚❚</span> {T.pause}</Button>
+                : <Button variant="bare" className="ai-listen" onClick={speech.play} aria-label={speech.state === 'paused' ? T.resume : T.listen}><span aria-hidden="true">▶</span> {speech.state === 'paused' ? T.resume : T.listen}</Button>}
+              {speech.state !== 'idle' && <Button variant="bare" className="ai-listen ai-listen-stop" onClick={speech.stop} aria-label={T.stop}><span aria-hidden="true">■</span></Button>}
             </>}
-            <button type="button" className="ai-close" onClick={() => setOpen(false)} aria-label={T.close}>×</button>
+            <Button variant="icon" onClick={() => setOpen(false)} aria-label={T.close}>×</Button>
           </div>
         </header>
         {speech.state !== 'idle' && <p className="ai-speech-status" role="status">{speech.state === 'paused' ? T.pausedStatus : useNarrator ? T.narratingStatus : T.speakingStatus}</p>}
         <div className="ai-body" ref={bodyRef} onScroll={onBodyScroll}>
-          {status === 'loading' && <p className="ai-state"><Spinner size="sm"/> {T.loading}</p>}
-          {status === 'pending' && <p className="ai-state">{T.pending}</p>}
-          {status === 'error' && <p className="ai-state">{T.error}</p>}
+          {(status === 'loading' || status === 'pending' || status === 'error') &&
+            <DataState variant={data ? 'row' : 'block'} loading={status === 'loading'} label={T.loading}>{status === 'pending' ? T.pending : T.error}</DataState>}
           {data && <article className="ai-article">
             <p className={`ai-headline${speech.current === 'headline' ? ' is-speaking' : ''}`} style={{ '--i': 0 } as React.CSSProperties}>{data.headline}</p>
             <dl className="ai-facts" style={{ '--i': 1 } as React.CSSProperties}>
@@ -161,9 +162,9 @@ export default function CommentaryDock() {
             {data.sections.map((section, index) => <section key={section.id} className={`ai-section${speech.current === section.id ? ' is-speaking' : ''}`} aria-current={speech.current === section.id ? 'true' : undefined} style={{ '--i': index + 3 } as React.CSSProperties}>
               <h3>{section.title}</h3><p>{section.text}</p>
             </section>)}
-            <p className="ai-disclaimer" style={{ '--i': data.sections.length + 3 } as React.CSSProperties}>{data.disclaimer} <button type="button" className="link-btn" onClick={openLegal}>{T.legal}</button></p>
+            <p className="ai-disclaimer" style={{ '--i': data.sections.length + 3 } as React.CSSProperties}>{data.disclaimer} <Button variant="link" onClick={openLegal}>{T.legal}</Button></p>
             {/* Aynı metnin dizine açık sayfası; rota değişince pencere kendiliğinden kapanır. */}
-            <p className="ai-page-link" style={{ '--i': data.sections.length + 4 } as React.CSSProperties}><Link to="/yorum">{T.fullPage} <span aria-hidden="true">→</span></Link></p>
+            <p className="ai-page-link" style={{ '--i': data.sections.length + 4 } as React.CSSProperties}><TextLink to="/yorum">{T.fullPage} <span aria-hidden="true">→</span></TextLink></p>
           </article>}
         </div>
       </div>

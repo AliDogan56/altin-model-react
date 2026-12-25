@@ -131,12 +131,12 @@ const panelCta = article => {
    `.article-table-wrap`'in `overflow-x:auto` koruması olmadığı için geniş
    tablolarda mobilde sayfayı yatay kaydırıyordu. */
 const inlineHtml = text => parseInline(text).map(part => typeof part === 'string'
-  ? escapeHtml(part) : `<a href="${escapeHtml(part.href)}">${escapeHtml(part.text)}</a>`).join('');
+  ? escapeHtml(part) : `<a class="ui-link" href="${escapeHtml(part.href)}">${escapeHtml(part.text)}</a>`).join('');
 
 const sectionHtml = section => `<section><h2>${escapeHtml(section.heading)}</h2>${
   section.paragraphs.map(p => `<p>${inlineHtml(p)}</p>`).join('')}${
   section.list ? `<${section.list.ordered ? 'ol' : 'ul'} class="article-list">${section.list.items.map(i => `<li>${escapeHtml(i)}</li>`).join('')}</${section.list.ordered ? 'ol' : 'ul'}>` : ''}${
-  section.table ? `<div class="article-table-wrap"><table class="article-table"><caption>${escapeHtml(section.table.caption)}</caption><thead><tr>${
+  section.table ? `<div class="article-table-wrap"><table class="ui-table article-table"><caption>${escapeHtml(section.table.caption)}</caption><thead><tr>${
     section.table.columns.map(c => `<th scope="col">${escapeHtml(c)}</th>`).join('')}</tr></thead><tbody>${
     section.table.rows.map(r => `<tr>${r.map((c, i) => i === 0
       ? `<th scope="row">${escapeHtml(c)}</th>` : `<td>${escapeHtml(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}</section>`;
@@ -399,7 +399,7 @@ for (const page of sitePages) {
    veri bu ve kendi adresi yoktu. Tablo derlemede depodaki anlık görüntüden basılır
    (`scorecard-snapshot.json`; derleme ağa çıkmaz), tarayıcıda canlı servisle tazelenir.
    Hücre kuralları `features/scorecard/page.ts` → `karneCells` ile aynı olmalı. */
-const trPct = (value, digits) => new Intl.NumberFormat('tr-TR', { style: 'percent', minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value);
+const trPct = (value, digits) => new Intl.NumberFormat('tr-TR', { style: 'percent', minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value).replace('-', '−');   // lib/format ile aynı: tipografik eksi
 const KARNE_CONFIDENT = 0.2;   // services/api/model.ts → CONFIDENT_WEIGHT
 const karneCells = row => [
   `${row.horizon} gün`, row.oofRows.toLocaleString('tr-TR'), trPct(row.mae, 2),
@@ -413,7 +413,7 @@ const karneBody = `<main class="seo-prerender" data-seo-page="karne">
       <article>
         <header><h1>${escapeHtml(karnePage.title)}</h1><p>${escapeHtml(karnePage.summary)}</p></header>
         <p>${escapeHtml(karnePage.intro)}</p>
-        <div class="article-table-wrap"><table class="article-table karne-table"><caption>${escapeHtml(karnePage.tableCaption)}</caption>
+        <div class="article-table-wrap"><table class="ui-table article-table karne-table"><caption>${escapeHtml(karnePage.tableCaption)}</caption>
           <thead><tr>${karnePage.columns.map(column => `<th scope="col">${escapeHtml(column)}</th>`).join('')}</tr></thead>
           <tbody>${karneSnapshot.rows.map(row => { const [horizon, ...cells] = karneCells(row); return `<tr><th scope="row">${escapeHtml(horizon)}</th>${cells.map(cell => `<td>${escapeHtml(cell)}</td>`).join('')}</tr>`; }).join('')}</tbody>
         </table></div>

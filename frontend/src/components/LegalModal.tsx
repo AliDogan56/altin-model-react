@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { LEGAL_SECTIONS } from '../content/site';
+import Button from './ui/Button';
 
 const FOCUSABLE = 'a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])';
 
@@ -41,11 +42,11 @@ function LegalModal() {
       <div className="legal-backdrop" onClick={()=>setOpen(false)}/>
       <div className="legal-sheet" ref={sheetRef}>
         <header><h2 id="legal-modal-title">Yasal uyarı ve sorumluluk reddi</h2>
-          <button type="button" onClick={()=>setOpen(false)} aria-label="Kapat">✕</button></header>
+          <Button variant="icon" onClick={()=>setOpen(false)} aria-label="Kapat">✕</Button></header>
         <div className="legal-body">
           {LEGAL_SECTIONS.map(([title,text])=><section key={title}><h3>{title}</h3><p>{text}</p></section>)}
         </div>
-        <footer><button type="button" className="primary" onClick={()=>setOpen(false)}>Okudum, kapat</button></footer>
+        <footer><Button variant="primary" block onClick={()=>setOpen(false)}>Okudum, kapat</Button></footer>
       </div>
     </div>, document.body);
 }

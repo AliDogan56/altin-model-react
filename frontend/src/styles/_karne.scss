@@ -2,7 +2,7 @@
    (`_seo-articles.scss`) eziyor, tablo kutusundan taşıyor ve en önemli sütun (Durum) kaydırmanın
    arkasında kalıyordu. Bu dosya `index.scss`'in sonunda yüklendiği için burada daraltılır. */
 @media (max-width:559px) {
-  .article-table.karne-table :is(th, td) { padding-inline:4px; }
+  .article-table.karne-table :is(th, td) { padding-inline:var(--space-1); }
   .article-table.karne-table :is(th, td):first-child { padding-left:0; }
   .article-table.karne-table :is(th, td):last-child { padding-right:0; }
 }

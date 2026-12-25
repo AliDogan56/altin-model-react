@@ -1,6 +1,6 @@
 import pageJson from '../../data/scorecard-page.json';
 import snapshotJson from '../../data/scorecard-snapshot.json';
-import { pct, pct2 } from '../../lib/format';
+import { num, pct, pct2 } from '../../lib/format';
 import { CONFIDENT_WEIGHT } from '../../services/api/model';
 import type { Scorecard } from '../../services/api/metrics';
 
@@ -35,7 +35,7 @@ export const hasView = (row: KarneRow): boolean => row.weight >= CONFIDENT_WEIGH
 /** Tablo hücreleri, sütun sırasıyla (`scorecard-page.json` → `columns`). */
 export const karneCells = (row: KarneRow): string[] => [
   `${row.horizon} gün`,
-  row.oofRows.toLocaleString('tr-TR'),
+  num(row.oofRows),
   pct2(row.mae),
   row.direction == null ? '—' : pct(row.direction),
   `${row.skill > 0 ? '+' : ''}${pct(row.skill)}`,

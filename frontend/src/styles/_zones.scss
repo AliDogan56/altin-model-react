@@ -1,7 +1,7 @@
 /* İşlem bölgeleri, bülten ve risk formu. */
-.level{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:var(--fs-xs)}
-.risk{display:grid;grid-template-columns:1fr 100px;align-items:center;gap:8px;font-size:var(--fs-xs);margin-top:10px}
-.position{background:var(--surface);padding:11px;border-radius:var(--radius-lg);margin-top:12px;color:var(--muted);font-size:var(--fs-xs)}
-.position b{display:block;color:var(--text);font-size:var(--fs-lg);margin-top:4px}
-.position small{display:block;margin-top:5px;color:var(--muted)}
-footer{font-size:var(--fs-xs);color:var(--text-dim);padding-bottom:10px}
+.level{display:flex;justify-content:space-between;gap:var(--space-2-5);padding:var(--space-3) 0;border-bottom:1px solid var(--line);font-size:var(--fs-xs)}
+.risk{display:grid;grid-template-columns:1fr 100px;align-items:center;gap:var(--space-2);font-size:var(--fs-xs);margin-top:var(--space-2-5)}
+.position{background:var(--surface);padding:var(--space-3);border-radius:var(--radius-card);margin-top:var(--space-3);color:var(--muted);font-size:var(--fs-xs)}
+.position b{display:block;color:var(--text);font-size:var(--fs-lg);margin-top:var(--space-1)}
+.position small{display:block;margin-top:var(--space-1);color:var(--muted)}
+footer{font-size:var(--fs-xs);color:var(--text-dim);padding-bottom:var(--space-2-5)}

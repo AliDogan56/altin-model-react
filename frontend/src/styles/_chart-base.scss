@@ -4,4 +4,4 @@
 .history{fill:none;stroke:var(--blue);stroke-width:2}
 .forecast{fill:none;stroke:var(--gold);stroke-width:3}
 .guide{fill:var(--red);font-size:var(--fs-2xs)}
-.bottom{display:grid;grid-template-columns:1.35fr .65fr;gap:18px}
+.bottom{display:grid;grid-template-columns:1.35fr .65fr;gap:var(--space-4)}

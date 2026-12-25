@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { openLegal } from '../content/site';
 import { INDEXED_PANEL_FEATURES, shortPanelTitle } from '../content/panel';
+import Button from './ui/Button';
 
 function SiteFooter() {
   return <footer className="site-footer" id="risk-notu">
@@ -12,11 +13,11 @@ function SiteFooter() {
       {/* Dizine açık panel sayfaları: ön render'daki `PANEL_NAV` ile aynı liste (generate-seo-pages.mjs). */}
       <nav aria-label="Canlı analizler"><h2>Canlı analizler</h2>{INDEXED_PANEL_FEATURES.map(feature=><Link key={feature.slug} to={`/panel/${feature.slug}`}>{shortPanelTitle(feature)}</Link>)}<Link to="/panel">Tüm panel bölümleri</Link></nav>
       {/* Güven sayfaları: YMYL kategorisinde her sayfadan erişilebilir olmalı. */}
-      <nav aria-label="Site bilgileri"><h2>Site</h2><Link to="/karne">Tahmin isabet karnesi</Link><a href="/hakkimizda">Hakkımızda</a><a href="/yazar">Yazar ve metodoloji</a><a href="/iletisim">İletişim</a><a href="/gizlilik">Gizlilik</a></nav>
+      <nav aria-label="Site bilgileri"><h2>Site</h2><Link to="/karne">Tahmin isabet karnesi</Link><Link to="/hakkimizda">Hakkımızda</Link><Link to="/yazar">Yazar ve metodoloji</Link><Link to="/iletisim">İletişim</Link><Link to="/gizlilik">Gizlilik</Link></nav>
       <nav aria-label="Öne çıkan altın rehberleri"><h2>Araştırma</h2><Link to="/rehber/ons-altin-tahmini">Tahmin nasıl üretilir?</Link><Link to="/rehber/yapay-zeka-altin-tahmini">Model güvenilirliği</Link><Link to="/rehber/altin-fiyatini-etkileyen-faktorler">Piyasa parametreleri</Link><Link to="/rehber/ons-gram-altin-hesaplama">Ons / gram hesabı</Link></nav>
     </div>
     
-    <div className="footer-bottom"><p>Bu platform eğitim ve araştırma amaçlıdır; yatırım danışmanlığı kapsamında değildir, getiri veya kâr garantisi sunmaz. <button type="button" className="link-btn" onClick={openLegal}>Yasal uyarının tamamı</button></p><span>© {new Date().getFullYear()} Ons Altın Analiz</span></div>
+    <div className="footer-bottom"><p>Bu platform eğitim ve araştırma amaçlıdır; yatırım danışmanlığı kapsamında değildir, getiri veya kâr garantisi sunmaz. <Button variant="link" onClick={openLegal}>Yasal uyarının tamamı</Button></p><span>© {new Date().getFullYear()} Ons Altın Analiz</span></div>
   </footer>;
 }
 

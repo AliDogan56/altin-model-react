@@ -6,6 +6,8 @@ import type { ArticleSummary } from '../content/types';
 import { PANEL_FEATURES } from '../content/panel';
 import { NAV_SECTIONS, fold } from '../content/site';
 import ThemeToggle from './ThemeToggle';
+import Button from './ui/Button';
+import { TextInput } from './ui/Field';
 
 function SiteNav({current}:{current?:string}) {
   const [menu,setMenu]=useState<null|'guides'|'panel'|'mobile'>(null);
@@ -99,11 +101,11 @@ function SiteNav({current}:{current?:string}) {
     <div className="desktop-links">
       {NAV_SECTIONS.map(([href,label])=><Link key={href} to={href}>{label}</Link>)}
       <div className="guide-menu">
-        <button ref={panelTriggerRef} type="button" aria-expanded={menu==='panel'} aria-haspopup="true" aria-controls="panel-menu"
+        <Button variant="bare" ref={panelTriggerRef} aria-expanded={menu==='panel'} aria-haspopup="true" aria-controls="panel-menu"
                 className={menu==='panel'?'open':undefined}
                 onClick={()=>setMenu(value=>value==='panel'?null:'panel')}>
           Analizler <span aria-hidden="true">⌄</span>
-        </button>
+        </Button>
         {menu==='panel'&&<div className="guide-panel narrow" id="panel-menu">
           <div className="guide-groups single">
             <section>{PANEL_FEATURES.map(feature=>
@@ -114,14 +116,14 @@ function SiteNav({current}:{current?:string}) {
         </div>}
       </div>
       <div className="guide-menu">
-        <button ref={guideTriggerRef} type="button" aria-expanded={menu==='guides'} aria-haspopup="true" aria-controls="guide-panel"
+        <Button variant="bare" ref={guideTriggerRef} aria-expanded={menu==='guides'} aria-haspopup="true" aria-controls="guide-panel"
                 className={menu==='guides'||current?'open':undefined}
                 onClick={()=>setMenu(value=>value==='guides'?null:'guides')}>
           Altın Rehberi <span aria-hidden="true">⌄</span>
-        </button>
+        </Button>
         {menu==='guides'&&<div className="guide-panel" id="guide-panel">
           <div className="guide-search">
-            <input ref={searchRef} type="search" value={query} placeholder="Rehberlerde ara…"
+            <TextInput ref={searchRef} type="search" value={query} placeholder="Rehberlerde ara…"
                    aria-label="Rehberlerde ara" onChange={event=>setQuery(event.target.value)}/>
             <small>{hitCount} rehber</small>
           </div>
@@ -135,21 +137,21 @@ function SiteNav({current}:{current?:string}) {
       <ThemeToggle/>
     </div>
 
-    <button ref={mobileTriggerRef} type="button" className="mobile-toggle" aria-expanded={menu==='mobile'} aria-controls="mobile-panel" aria-haspopup="dialog"
+    <Button variant="bare" ref={mobileTriggerRef} className="mobile-toggle" aria-expanded={menu==='mobile'} aria-controls="mobile-panel" aria-haspopup="dialog"
             aria-label={menu==='mobile'?'Menüyü kapat':'Menüyü aç'}
             onClick={()=>setMenu(value=>value==='mobile'?null:'mobile')}>
       <span/><span/><span/>
-    </button>
+    </Button>
     {menu==='mobile'&&createPortal(
       /* Menünün katman ve odak yönetimi sayfa içeriğinden bağımsızdır. */
       <div className="mobile-sheet" ref={sheetRef}>
         <div className="mobile-backdrop" onClick={close} aria-hidden="true"/>
         <div className="mobile-panel" id="mobile-panel" role="dialog" aria-modal="true" aria-label="Menü" tabIndex={-1}>
           <div className="mobile-head">
-            <input type="search" value={query} placeholder="Rehberlerde ara…" aria-label="Rehberlerde ara"
+            <TextInput type="search" value={query} placeholder="Rehberlerde ara…" aria-label="Rehberlerde ara"
                    onChange={event=>setQuery(event.target.value)}/>
             <ThemeToggle compact/>
-            <button ref={mobileCloseRef} type="button" onClick={close} aria-label="Menüyü kapat">✕</button>
+            <Button variant="icon" ref={mobileCloseRef} onClick={close} aria-label="Menüyü kapat">✕</Button>
           </div>
           <div className="mobile-scroll">
             {!query&&<section className="mobile-sections">{NAV_SECTIONS.map(([href,label])=>

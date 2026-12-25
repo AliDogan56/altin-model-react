@@ -1,9 +1,9 @@
 /* Tahmin kartları ve blok kabı. */
-.content{display:grid;gap:18px}
-.card{padding:15px;display:grid;gap:7px}
-.card>span{font-size:var(--fs-xs);color:var(--muted);text-transform:uppercase;letter-spacing:var(--tracking-caps)}
+.content{display:grid;gap:var(--space-4)}
+.card{padding:var(--space-4);display:grid;gap:var(--space-2)}
+.card>span{ color:var(--muted); text-transform:uppercase; font-size:var(--label-size); font-family:var(--font-label); font-weight:var(--label-weight); letter-spacing:var(--label-tracking); }
 .card strong{font-size:var(--fs-4xl)}
 .card b{font-size:var(--fs-sm)}
-.card small{color:var(--muted);font-size:var(--fs-xs);line-height:1.45}
+.card small{color:var(--muted);font-size:var(--fs-xs);line-height:var(--leading-snug)}
 .positive{color:var(--teal)}
 .negative{color:var(--red)}

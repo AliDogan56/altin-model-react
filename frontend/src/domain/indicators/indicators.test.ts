@@ -45,14 +45,14 @@ describe('indicators', () => {
   it('Williams %R ile Stochastic %K birbirini doğrular', () => {
     // Williams %R = −(100 − %K). İki bağımsız formülün tutması hesabın kanıtı.
     const out = indicators(candles(260))!;
-    const k = Number(out.rows.find(r => r.name.startsWith('Stochastic'))!.value.replace(',', '.'));
-    const w = Number(out.rows.find(r => r.name.startsWith('Williams'))!.value.replace(',', '.'));
+    const k = Number(out.rows.find(r => r.name.startsWith('Stochastic'))!.value.replace(',', '.').replace('−', '-'));
+    const w = Number(out.rows.find(r => r.name.startsWith('Williams'))!.value.replace(',', '.').replace('−', '-'));
     expect(w).toBeCloseTo(-(100 - k), 4);
   });
 
   it('göstergeler geçerli aralıkta kalır', () => {
     const out = indicators(candles(300))!;
-    const val = (prefix: string) => Number(out.rows.find(r => r.name.startsWith(prefix))!.value.replace(',', '.'));
+    const val = (prefix: string) => Number(out.rows.find(r => r.name.startsWith(prefix))!.value.replace(',', '.').replace('−', '-'));
     expect(val('RSI')).toBeGreaterThanOrEqual(0);
     expect(val('RSI')).toBeLessThanOrEqual(100);
     expect(val('Stochastic')).toBeGreaterThanOrEqual(0);

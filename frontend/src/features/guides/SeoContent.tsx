@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { GUIDES_BY_CATEGORY, SEO_ARTICLES } from '../../content/articles';
+import Disclosure from '../../components/ui/Disclosure';
 
 const featuredIds = ['ons-altin-tahmini', 'yapay-zeka-altin-tahmini', 'altin-fiyatini-etkileyen-faktorler'];
 
@@ -12,12 +13,11 @@ function SeoContent() {
       <h3><Link to={`/rehber/${article.id}`}>{article.title}<span aria-hidden="true">↗</span></Link></h3>
       <p>{article.summary}</p>
     </article>)}</div>
-    <details className="editorial-directory">
-      <summary><span>Tüm rehber başlıkları <small>{SEO_ARTICLES.length} rehber</small></span><span className="editorial-directory-toggle" aria-hidden="true">+</span></summary>
+    <Disclosure className="editorial-directory" summary={<><span>Tüm rehber başlıkları <small>{SEO_ARTICLES.length} rehber</small></span></>}>
       <nav className="editorial-directory-groups" aria-label="Tüm altın rehberleri">{GUIDES_BY_CATEGORY.map(([category, articles]) => <section key={category}>
         <h3>{category}</h3>{articles.map(article => <Link key={article.id} id={article.id} to={`/rehber/${article.id}`}>{article.title}<span aria-hidden="true">↗</span></Link>)}
       </section>)}</nav>
-    </details>
+    </Disclosure>
   </section>;
 }
 

@@ -3,6 +3,8 @@ import Collapsible from '../../components/Collapsible';
 import { PANEL_FEATURES, featureBy } from '../../content/panel';
 import { money } from '../../lib/format';
 import { useDashboard } from '../dashboard/DashboardContext';
+import Button from '../../components/ui/Button';
+import DataTable from '../../components/ui/DataTable';
 
 const explanations: Record<string, string> = {
   RSI: 'Son 14 günlük fiyat hareketlerinin göreli gücünü gösterir. Aşırı alım ve aşırı satım bölgeleri, tek başına fiyatın döneceği anlamına gelmez.',
@@ -34,7 +36,7 @@ function IndicatorsSection({ focus }: { focus?: string }) {
           <div><h2 id="tech-title">Teknik göstergeler</h2><p>Günlük XAU/USD · Gösterge durumları</p></div>
           <span className="market-table-help">Açıklama için göstergeyi açın</span>
         </div>
-        <table className="indicator-table">
+        <DataTable className="indicator-table">
           <caption className="market-table-sr-only">Günlük XAU/USD teknik gösterge değerleri ve durumları</caption>
           <thead><tr><th scope="col">Gösterge</th><th scope="col">Değer</th><th scope="col">Durum</th></tr></thead>
           <tbody>{tech.rows.map((row, index) => {
@@ -43,10 +45,10 @@ function IndicatorsSection({ focus }: { focus?: string }) {
             const detailId = `indicator-explanation-${index}`;
             return <Fragment key={row.name}>
               <tr className={isExpanded ? 'is-expanded' : undefined}>
-                <th scope="row"><button type="button" className="indicator-name" aria-expanded={isExpanded} aria-controls={detailId} onClick={() => toggle(row.name)}>
+                <th scope="row"><Button variant="bare" className="indicator-name" aria-expanded={isExpanded} aria-controls={detailId} onClick={() => toggle(row.name)}>
                   <span className="indicator-toggle" aria-hidden="true">{isExpanded ? '−' : '+'}</span>
                   <span>{row.name}{row.note && <small>{row.note}</small>}</span>
-                </button></th>
+                </Button></th>
                 <td className="indicator-value">{row.value}</td>
                 <td><span className={`indicator-state ${row.tone}`}>
                   {isDirectional && row.tone === 'up' && <span aria-hidden="true">↑ </span>}
@@ -59,9 +61,9 @@ function IndicatorsSection({ focus }: { focus?: string }) {
               </tr>
             </Fragment>;
           })}</tbody>
-        </table>
+        </DataTable>
         <div className="indicator-subhead"><h3>Hareketli ortalamalar</h3><span>USD / ons</span></div>
-        <table className="indicator-table indicator-table--averages">
+        <DataTable className="indicator-table indicator-table--averages">
           <caption className="market-table-sr-only">Basit ve üstel hareketli ortalamalar; son kapanışın basit ortalamaya göre konumu</caption>
           <thead><tr><th scope="col">Dönem</th><th scope="col"><abbr title="Basit hareketli ortalama">SMA</abbr></th><th scope="col"><abbr title="Üstel hareketli ortalama">EMA</abbr></th><th scope="col">Fiyatın konumu</th></tr></thead>
           <tbody>{tech.averages.map(a => <tr key={a.n}>
@@ -72,7 +74,7 @@ function IndicatorsSection({ focus }: { focus?: string }) {
               {a.sma == null ? 'Veri yetersiz' : <><span aria-hidden="true">{a.price >= a.sma ? '↑' : '↓'} </span>{a.price >= a.sma ? 'Fiyat üstünde' : 'Fiyat altında'}</>}
             </span></td>
           </tr>)}</tbody>
-        </table>
+        </DataTable>
         <p className="market-table-note">Fiyatın konumu, son kapanışın SMA değerine göre durumudur. Göstergeler alım-satım kararı üretmez; aşırı alım bölgesi yükselişin biteceği anlamına gelmez ve güçlü trendlerde gösterge uzun süre aynı bölgede kalabilir.</p>
       </section>
     </Collapsible>

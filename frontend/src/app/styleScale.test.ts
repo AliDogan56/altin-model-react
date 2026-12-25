@@ -19,11 +19,14 @@ beforeAll(async () => {
 
 /** Token dışı kalmasına bilinçli izin verilenler. */
 const ALLOWED: Record<string, RegExp> = {
-  'border-radius': /^(0|50%|inherit|var\(--radius-(xs|sm|md|lg|pill)\))$/,
+  // Basamak (xs/sm/md/lg) değil rol: hangi öge olduğunu söyleyen token seçilir.
+  'border-radius': /^(0|50%|inherit|var\(--radius-(card|popover|inset|control|track|tag|bar|pill)\))$/,
   // 9.5px: SVG içi etiket (piksel alanıyla sınırlı); 36/54px ve clamp: tekil gösterim başlıkları.
-  'font-size': /^(inherit|9\.5px|36px|54px|clamp\(.+\)|var\(--fs-[a-z0-9]+\))$/,
-  'font-weight': /^(inherit|var\(--fw-(regular|medium|semibold|bold)\))$/,
-  'letter-spacing': /^(0|normal|\.0[123]em|var\(--tracking-(caps|wide|tight|display)\))$/,
+  'font-size': /^(inherit|9\.5px|36px|54px|clamp\(.+\)|var\(--(fs-[a-z0-9]+|title-[a-z-]+|label-size|control-size|field-size|field-label-size|disclosure-size|table-size)\))$/,
+  'font-weight': /^(inherit|var\(--(fw-(regular|medium|semibold|bold)|heading-weight|label-weight|control-weight|field-weight)\))$/,
+  'letter-spacing': /^(0|normal|\.0[123]em|var\(--(tracking-(caps|wide|tight|display)|heading-tracking|label-tracking(-dense)?)\))$/,
+  // 1,2 ve altı: tek satırlık büyük rakam ve gösterim başlıkları.
+  'line-height': /^(inherit|1(\.[012]\d?)?|var\(--leading-(heading|snug|ui|note|prose)\))$/,
 };
 
 const violations = (property: string): string[] => {
@@ -42,6 +45,16 @@ describe('stil ölçeği', () => {
 
   it.each(Object.keys(ALLOWED))('%s yalnız ölçek basamaklarını kullanır', property => {
     expect(violations(property)).toEqual([]);
+  });
+
+  it('dolgu, kenar boşluğu ve aralıklar boşluk ölçeğinden seçilir', () => {
+    // Çıplak px yalnız 1px (ince ayrım, ekran okuyucu gizlemesi) ve fonksiyon içinde (calc/clamp/max) kalabilir.
+    const rule = /(?<![-\w])((?:padding|margin)(?:-[a-z-]+)?|gap|row-gap|column-gap)\s*:\s*([^;}]+)/g;
+    const bad = sources.flatMap(([path, css]) => [...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(rule)]
+      .flatMap(match => match[2].trim().split(/\s+(?![^(]*\))/).map(value => [match[1], value]))
+      .filter(([, value]) => /^-?\d+(\.\d+)?px$/.test(value) && !/^-?1px$/.test(value))
+      .map(([property, value]) => `${path}: ${property}:${value}`));
+    expect(bad).toEqual([]);
   });
 
   it('düşen gölge elle yazılmaz, --shadow-* tokenı kullanılır', () => {

@@ -3,6 +3,7 @@ import SegmentedControl from '../../components/ui/SegmentedControl';
 import { money } from '../../lib/format';
 import { useDashboard } from '../dashboard/DashboardContext';
 import ForecastChart from './ForecastChart';
+import Disclosure from '../../components/ui/Disclosure';
 
 const RANGES: [number, string][] = [[30, '1 Ay'], [90, '3 Ay'], [180, '6 Ay'], [260, '1 Yıl']];
 
@@ -64,8 +65,7 @@ function ChartSection() {
           : 'Model servisi çevrimdışı. Gerçekleşen fiyatlar gösteriliyor.'}
       </p>}
 
-      <details className="chart-help">
-        <summary>Grafiği ve seviyeleri nasıl okumalı?</summary>
+      <Disclosure className="chart-help" summary="Grafiği ve seviyeleri nasıl okumalı?">
         <div id="destek-direnc-aciklama" className="chart-help-content">
           <p>Sol taraf gerçekleşen günlük kapanışları, sağ taraf seçili vadedeki model
             beklentisini gösterir. Katman düğmeleriyle fiyat, model, belirsizlik bandı ve
@@ -89,7 +89,7 @@ function ChartSection() {
             Home / End ilk ve son güne gider; Escape seçimi kapatır. Dokunmatik ekranda
             parmağınızı gezdirerek gün seçin, iki parmakla yakınlaştırıp kaydırın.</p>
         </div>
-      </details>
+      </Disclosure>
     </section>
   );
 }

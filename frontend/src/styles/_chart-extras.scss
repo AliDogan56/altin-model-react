@@ -1,7 +1,7 @@
 /* Grafik kırılma noktaları ve destek-direnç. */
 /* ---- Mobile first: kontroller ve grafik yoğunluğu ---- */
 @media (max-width:650px) {
-  .chart-tools { gap:8px; justify-content:stretch; }
+  .chart-tools { gap:var(--space-2); justify-content:stretch; }
   .chart-tools .tool-group { flex:1 1 100%; }
   /* Katman anahtarları yatay kaydırılan çip şeridi */
   .chart-canvas { height:clamp(400px,68vh,560px); }
@@ -9,23 +9,23 @@
 }
 
 /* Efsane hem açıklama hem katman anahtarı */
-.chart-legend button { display:flex; align-items:center; gap:5px; min-height:34px; padding:0 11px;
+.chart-legend button { display:flex; align-items:center; gap:var(--space-1); min-height:34px; padding:0 var(--space-3);
   border:1px solid var(--line); border-radius:var(--radius-pill); background:var(--surface-2); color:var(--text-soft);
   font:inherit; font-size:var(--fs-xs); cursor:pointer; }
 .chart-legend button:hover { border-color:var(--gold-line); color:var(--text-strong); }
 .chart-legend button.off { opacity:.45; }
 .chart-legend button:disabled { opacity:.35; cursor:not-allowed; }
 .chart-legend button.off i { filter:grayscale(1); }
-.chart-legend button:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+.chart-legend button:focus-visible { outline:var(--focus-ring); outline-offset:var(--focus-offset); }
 @media (max-width:650px) {
-  .chart-tools .tool-group { display:flex; align-items:center; justify-content:space-between; gap:9px; }
+  .chart-tools .tool-group { display:flex; align-items:center; justify-content:space-between; gap:var(--space-2); }
   /* Etiket sütunu sabit: `flex:0 1 auto` ile genişlik metne göre değişiyordu ve
      kısa etiketli satır ("Görünüm") anahtarı diğerlerinden 18 px sola kaydırıyordu.
      Sabit genişlik üç satırın da aynı x'te başlamasını garanti eder. */
   .chart-tools .tool-group > span { flex:0 0 80px; }
   .chart-tools .tool-group .segmented { flex:1 1 auto; min-width:0; }
-  .chart-legend { gap:7px; }
-  .chart-legend button { min-height:38px; font-size:var(--fs-xs); padding:0 12px; }
+  .chart-legend { gap:var(--space-2); }
+  .chart-legend button { min-height:38px; font-size:var(--fs-xs); padding:0 var(--space-3); }
 }
 
 /* styles.scss'teki .band{fill:rgb(var(--gold-fill-rgb) / .13)} üzerine: bant altın çizginin etrafında
@@ -42,15 +42,8 @@
 
 /* Gün gün gezinme çubuğu; imleç sabitlendiğinde görünür.
    Parmakla sürükleme kabaca yaklaştırır, bu düğmeler tam güne oturtur. */
-.day-stepper { display:flex; align-items:center; justify-content:center; gap:10px;
-  margin:8px auto 0; padding:5px 6px; width:fit-content; max-width:100%;
+.day-stepper { display:flex; align-items:center; justify-content:center; gap:var(--space-2-5);
+  margin:var(--space-2) auto 0; padding:var(--space-1) var(--space-1-5); width:fit-content; max-width:100%;
   border:1px solid var(--line); border-radius:var(--radius-pill); background:var(--surface-2); }
 .day-stepper > b { color:var(--text-strong); font-size:var(--fs-xs); font-variant-numeric:tabular-nums;
   white-space:nowrap; }
-.day-stepper button { min-width:34px; min-height:34px; padding:0 9px; border:0; border-radius:var(--radius-pill);
-  background:transparent; color:var(--gold); font:inherit; font-size:var(--fs-xl); font-weight:var(--fw-bold);
-  line-height:1; cursor:pointer; }
-.day-stepper button:hover { background:var(--surface-3); color:var(--text-strong); }
-.day-stepper button:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
-.day-stepper .day-stepper-close { font-size:var(--fs-xs); font-weight:var(--fw-bold); color:var(--muted);
-  min-width:auto; padding:0 11px; }

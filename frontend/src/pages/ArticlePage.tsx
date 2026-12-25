@@ -7,10 +7,12 @@ import { featureBySlug } from '../content/panel';
 import type { SeoArticle } from '../content/types';
 // @ts-expect-error — .mjs modülü; tipleri scripts/inline-links.d.ts içinde
 import { parseInline } from '../../scripts/inline-links.mjs';
+import DataTable from '../components/ui/DataTable';
+import TextLink from '../components/ui/TextLink';
 
 /** Paragraf metni; `[metin](/yol)` işaretlemesi uygulama içi bağlantıya döner (ön renderla aynı ayrıştırıcı). */
 const inline = (text: string) => (parseInline(text) as (string | { text: string; href: string })[]).map((part, i) =>
-  typeof part === 'string' ? part : <Link key={i} to={part.href}>{part.text}</Link>);
+  typeof part === 'string' ? part : <TextLink key={i} to={part.href}>{part.text}</TextLink>);
 
 
 function ArticlePage({article}:{article:SeoArticle}) {
@@ -43,12 +45,12 @@ function ArticlePage({article}:{article:SeoArticle}) {
           ? <ol className="article-list">{section.list.items.map(item=><li key={item}>{item}</li>)}</ol>
           : <ul className="article-list">{section.list.items.map(item=><li key={item}>{item}</li>)}</ul>)}
         {section.table && <div className="article-table-wrap">
-          <table className="article-table">
+          <DataTable className="article-table">
             <caption>{section.table.caption}</caption>
             <thead><tr>{section.table.columns.map(col=><th key={col} scope="col">{col}</th>)}</tr></thead>
             <tbody>{section.table.rows.map((row,i)=><tr key={i}>{row.map((cell,j)=>
               j===0 ? <th key={j} scope="row">{cell}</th> : <td key={j}>{cell}</td>)}</tr>)}</tbody>
-          </table></div>}
+          </DataTable></div>}
       </section>)}
       <section className="article-summary"><h2>Özet: {article.keyword}</h2><ul>{article.points.map((point:string)=><li key={point}>{point}</li>)}</ul></section>
       <section className="article-faq"><h2>Sık sorulan sorular</h2>{article.faq.map((item)=><div key={item.q}><h3>{item.q}</h3><p>{item.a}</p></div>)}</section>

@@ -1,4 +1,6 @@
 import type { PanelFeature } from '../../content/types';
+import DataTable from '../../components/ui/DataTable';
+import TextLink from '../../components/ui/TextLink';
 
 /**
  * Panel sayfasının kendi anlatısı, canlı panonun üstünde.
@@ -20,7 +22,7 @@ function PanelIntro({ feature }: { feature: PanelFeature }) {
       </header>
       {/* Atlama bağlantısı metnin **başında**: bu sayfaya panoyu kullanmaya
           gelen okuyucu 1500 piksel metin kaydırmak zorunda kalmasın. */}
-      <p className="panel-intro-jump"><a href="#panel">Canlı hesaba geç ↓</a></p>
+      <p className="panel-intro-jump"><TextLink to="#panel">Canlı hesaba geç ↓</TextLink></p>
       <p>{feature.intro}</p>
       {feature.sections.map(section => (
         <section key={section.heading}>
@@ -30,12 +32,12 @@ function PanelIntro({ feature }: { feature: PanelFeature }) {
             ? <ol className="article-list">{section.list.items.map(i => <li key={i}>{i}</li>)}</ol>
             : <ul className="article-list">{section.list.items.map(i => <li key={i}>{i}</li>)}</ul>)}
           {section.table && <div className="article-table-wrap">
-            <table className="article-table">
+            <DataTable className="article-table">
               <caption>{section.table.caption}</caption>
               <thead><tr>{section.table.columns.map(c => <th key={c} scope="col">{c}</th>)}</tr></thead>
               <tbody>{section.table.rows.map((row, i) => <tr key={i}>{row.map((cell, j) =>
                 j === 0 ? <th key={j} scope="row">{cell}</th> : <td key={j}>{cell}</td>)}</tr>)}</tbody>
-            </table></div>}
+            </DataTable></div>}
         </section>
       ))}
     </section>
