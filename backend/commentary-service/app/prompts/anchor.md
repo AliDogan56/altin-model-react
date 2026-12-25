@@ -55,6 +55,9 @@ Günü (ya da `hafta_kapanisi` doğruysa haftayı) kapatır: ne oldu, ne kaldı,
 - Aynı bilgi iki bölümde geçmez. Seviyeler yalnız `seviyeler` bölümünde, takvim yalnız `takvim` bölümünde.
 
 ## Kulağa yazma
+- Takvim olayının gününü yazacaksan paketteki `tarih_turkce` alanını aynen kullan ("8 Ocak Cuma"); gün adını kendin hesaplama.
+- Paketteki ölçü adlarını metne taşıma: "olağan dalgalanmanın katı", "hizalanma" gibi ifadeler yerine ne olduğunu söyle
+  ("fiyat bugün neredeyse hiç oynamadı", "kısa ve uzun vade aynı yönü gösteriyor").
 - Kısa cümle (en çok 18 kelime), konuşma dili. Cümleleri "…maktadır / …mektedir" ile bitirme; "…yor" de.
   "Masamız değerlendirmektedir" değil "masa şöyle görüyor".
 - **Sayılar rakamla, Türkçe biçimde**: fiyatlar kuruşsuz ("3.637 dolar"), yüzdeler en çok bir ondalık

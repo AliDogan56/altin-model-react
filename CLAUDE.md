@@ -1362,12 +1362,28 @@ günlük üretim azalsın, kalite artsın.
   25–40 / 18–30 (`EDITION_SECTIONS`, tek kaynak: istemdeki tablo da buradan basılır). Düzeltme yine alt sınırın %70'inin
   altında istenir. Eski sınırlarla model aynı uzunlukta yeniden yazıyor, tur başına ~5,7 bin giriş token'ı boşa gidiyordu.
   Bülten ~300 kelime kalır; yukarıdaki "hedef 380+" ifadeleri geçersiz. Yeni sınırlarla gerçek tur atılmadı
-- **Ölçülmedi:** teknik rolün kaldırılmasının etkisi (eski düzenle yan yana karşılaştırma yok), açık piyasada gerçek tetikler.
-  Beklenen yük: günde 2 derin + en çok 4 sığ tur (önce ~12 tam tur)
-- **Açık:** `output_audit` boşlukları (uydurma küçük yüzde, gerçek seviyeye yakın uydurma seviye, destek↔direnç rol karışması,
-  başlıktaki hedef sayı) duruyor; `forecast_ledger.add_forecast` hiçbir yerde çağrılmıyor; haber RSS'i gövde vermediği için
-  anlatıcıya yalnız başlık gidiyor. `COMMENTARY_STALE_MS` 4 → 16 saat. Dağıtım sırası: önce commentary-service, sonra web
-  (eski arayüz yeni alanları yok sayar; ters sıra da kırmaz ama temel bülten görünmez)
+- **Canlıda ilk bülten (25 Aralık 18:35, `cb96740`, konteyner içinde tek seferlik `_generate("force", "bulten")`):** sunucuda
+  `COMMENTARY_ADMIN_TOKEN` tanımlı değil, `/regenerate` 503 döner; zorla üretim için tek yol bu. Çalışan süreçteki parmak izi
+  güncellenmez (sonraki güncelleme bir kez gereksiz derin tur atabilir). Sonuç: 224 kelime, 310 sn, ~24 bin giriş token;
+  **bütün Gemini rolleri yedek modele düştü** (aynı gün atılan yerel turlar kotayı tüketmişti), editör sayı değiştirdiği için
+  atıldı, tekrar oranı düzeltmeden sonra 0,142. Başlık doğru seçildi ("Bugün neden sakin"), fiyat gerçek spottan geldi.
+  **Hata yayına çıktı:** "8 Ocak 2027 Perşembe" (o gün cuma)
+- **Canlı bültenin sorunlarına karşılık (aynı gün, commit edilmedi, dağıtılmadı; testler 90):**
+  - **Gün adı kodla onarılır.** `output_audit.repair_weekdays` tarihin yanındaki yanlış gün adını takvimdeki doğrusuyla
+    değiştirir ("8 Ocak 2027 Perşembe" → "Cuma"; "Cuma günü 8 Ocak", "Cuma, 8 Ocak" kalıpları; yıl yoksa bugüne en yakın
+    gelecek tarih). Anlatıcının ve editörün çıktısına uygulanır (`repair_dates`), düzeltme turu ya da üretim hatası
+    gerektirmez. `weekday_problems` denetimi `audit_text`'te kalır: onarılamayanı (geçersiz tarih) yakalar. **Tuzak:**
+    "7 Ocak Perşembe, 8 Ocak Cuma" içindeki Perşembe önceki tarihe aittir (`_owned`); bu bakılmazsa onarım doğru metni bozar.
+    Takvim olayları pakete `gun_adi` ve `tarih_turkce` ("8 Ocak Cuma") ile gelir; istem gün adını hesaplamayı yasaklar ve
+    paketteki ölçü adlarını ("olağan dalgalanmanın katı") metne taşımamayı söyler
+  - **Editör alan bazında kabul edilir.** Sayısı değişen alan anlatıcının hâline döner, diğer alanlardaki düzeltme kalır
+    (not: "düzeltildi (1 alan sayı değiştiği için geri alındı)"). Önceden tek alandaki değişiklik bütün çağrıyı boşa çıkarıyordu
+  - **Ana model kotası iki role ayrıldı** (`llm.toml`): baş analist ve anlatıcı `gemini-3.6-flash` ile başlar; makro analist
+    ve editör `3.5-flash-lite` ile (yedek Groq, sonra 3.6-flash). Derin turda ana modele giden istek 4–5'ten 2–3'e iner.
+    Kota penceresinin gerçek sınırı bilinmiyor; bunun yeterli olup olmadığı canlıda `usage` içindeki model adlarından görülür
+  - **Dokunulmayanlar:** metin uzunluğu (model kısa yazıyor, sınırlar zaten indirildi), tekrar oranı (karşılaştırılan sürümler
+    eski düzenin metinleri; yeni türler biriktikçe yeniden bakılmalı), ses (o günün sınırı dolmuştu). Yerel gerçek turlar
+    üretim kotasını tüketir: canlı bülteni yedek modele düşüren buydu
 
 ## Dağıtım
 
@@ -1427,7 +1443,7 @@ günlük üretim azalsın, kalite artsın.
 
 ```
 frontend: 35 dosya, 258 test (25 Aralık) (vitest: domain + lib + app/routes + services + content + features)
-backend : model-service 106 · market-service 58 · api-gateway 5 · commentary-service 88 (pytest)
+backend : model-service 106 · market-service 58 · api-gateway 5 · commentary-service 90 (pytest)
 tsc --noEmit temiz; build: giriş 301 KB ham / 96 KB gzip, panel parçası 179 / 56, CSS 138 / 24 (14 Eylül)
 ```
 

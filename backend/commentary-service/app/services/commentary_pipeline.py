@@ -23,7 +23,7 @@ from ..market_constants import LATEST_DIR, MACRO_CSV, MARKET_CSV, PROMPTS_DIR
 from . import market_inputs_service as market_inputs
 from .llm_config import LlmSettings
 from .llm_gateway import TokenUsage, ask, parse_json
-from .output_audit import SAYI_RX, audit_text
+from .output_audit import SAYI_RX, repair_weekdays, audit_text
 from . import commentator_service, edition_memory, repetition
 from .edition_policy import BULTEN, EDITION_LABELS, GUNCELLEME, KAPANIS
 
@@ -403,6 +403,18 @@ def _flat(output: dict) -> str:
     return " ".join([str(output.get("baslik", "")), str(output.get("manset", "")), str(output.get("ozet", ""))] + [str(b.get("metin", "")) for b in (output.get("bolumler") or []) if isinstance(b, dict)])
 
 
+def repair_dates(out: dict, log=print) -> dict:
+    """Manşet, özet ve bölümlerde tarihin yanındaki yanlış gün adını takvimden düzeltir (bkz. `repair_weekdays`)."""
+    fixed = 0
+    for holder, key in [(out, "manset"), (out, "ozet")] + [(b, "metin") for b in out.get("bolumler") or [] if isinstance(b, dict)]:
+        if isinstance(holder.get(key), str):
+            holder[key], n = repair_weekdays(holder[key])
+            fixed += n
+    if fixed:
+        log(f"gün adı takvimden düzeltildi: {fixed} yer")
+    return out
+
+
 def edit_text(llm: LlmSettings, output: dict, edition: str, checks, log=print) -> tuple[dict, dict | None, str]:
     """Editör turu: yazım, tekrar ve akış düzeltmesi. Editör sayıya dokunamaz: her alandaki sayılar önceki hâliyle
     birebir aynı değilse ya da metin denetimden geçmezse editörün çıktısı atılır ve anlatıcının metni yayımlanır.
@@ -421,9 +433,16 @@ def edit_text(llm: LlmSettings, output: dict, edition: str, checks, log=print) -
         return output, usage, f"editör çıktısı atıldı: {str(error)[:160]}"
     if [b["id"] for b in edited["bolumler"]] != ids:
         return output, usage, "editör çıktısı atıldı: bölümler değişmiş"
-    pairs = [(output["manset"], edited["manset"]), (output["ozet"], edited["ozet"])] + [(a["metin"], b["metin"]) for a, b in zip(output["bolumler"], edited["bolumler"])]
-    if any(_numbers(a) != _numbers(b) for a, b in pairs):
-        return output, usage, "editör çıktısı atıldı: sayılar değişmiş"
+    # Alan bazında kabul: editörün sayısını değiştirdiği alan anlatıcının hâline geri döner, diğer alanlardaki düzeltmeler
+    # kalır. Ölçüldü (25 Aralık 2026, canlı): tek alandaki sayı değişikliği bütün düzeltmeyi attırıyor, editör çağrısı boşa gidiyordu.
+    edited = repair_dates(edited, log)
+    reverted = 0
+    for key in ("manset", "ozet"):
+        if _numbers(output[key]) != _numbers(edited[key]):
+            edited[key], reverted = output[key], reverted + 1
+    for a, b in zip(output["bolumler"], edited["bolumler"]):
+        if _numbers(a["metin"]) != _numbers(b["metin"]):
+            b["metin"], reverted = a["metin"], reverted + 1
     # Editör yalnız kendi getirdiği sorundan sorumludur: anlatıcının metninde zaten olan (ve yayına engel olmayan) bir
     # eksik, örneğin kısa bölüm, editörün düzeltmesini çöpe attırmaz.
     # Sorun metni kelime sayısı taşır; sayılar silinerek karşılaştırılır, yoksa aynı kısa bölüm "yeni sorun" görünür.
@@ -436,7 +455,10 @@ def edit_text(llm: LlmSettings, output: dict, edition: str, checks, log=print) -
         b["baslik"] = a["baslik"]
     edited["baslik"] = output["baslik"]
     log(f"editor ok {model}")
-    return edited, usage, "düzeltildi" if _flat(edited) != _flat(output) else "değişiklik yok"
+    if reverted and _flat(edited) == _flat(output):
+        return output, usage, "editör çıktısı atıldı: sayılar değişmiş"
+    note = "düzeltildi" if _flat(edited) != _flat(output) else "değişiklik yok"
+    return edited, usage, note + (f" ({reverted} alan sayı değiştiği için geri alındı)" if reverted else "")
 
 
 def write_anchor_text(llm: LlmSettings, package: dict, brief: dict, headlines: list, usage: dict, log=print, commentators: list | None = None,
@@ -485,7 +507,7 @@ def write_anchor_text(llm: LlmSettings, package: dict, brief: dict, headlines: l
             out["bolumler"] = [b for b in out["bolumler"] if b["id"] != OPSIYONEL_BOLUM]
         for b in out["bolumler"]:
             b["baslik"] = titles.get(b["id"], b["baslik"])   # başlığı kod seçer; model "Neden düştü / yükseldi" gibi şablonu kopyalıyordu
-        return out
+        return repair_dates(out, log)
 
     def hard_checks(out: dict) -> list[str]:
         flat = _flat(out)

@@ -173,9 +173,13 @@ def test_editor_cannot_touch_numbers(monkeypatch):
     answers.append(better)
     out, usage, note = cp.edit_text(llm, _output(), "guncelleme", lambda out: [])
     assert note == "düzeltildi" and out["bolumler"][0]["metin"].startswith("degisim metni temiz") and out["bolumler"][0]["baslik"] == "Ne değişti" and usage["input_tokens"] == 10
-    answers.append(_output("3.640"))                                   # sayı değişmiş → atılır, kullanım yine sayılır
+    answers.append(_output("3.640"))                                   # her alanda sayı değişmiş → atılır, kullanım yine sayılır
     out, usage, note = cp.edit_text(llm, _output(), "guncelleme", lambda out: [])
     assert "sayılar değişmiş" in note and out == _output() and usage is not None
+    mixed = _output(); mixed["bolumler"][0]["metin"] = "degisim metni temiz 3.637 dolar"; mixed["bolumler"][1]["metin"] = "seviyeler metni 3.700 dolar"
+    answers.append(mixed)                                              # bir alanda sayı değişmiş: o alan geri alınır, diğer düzeltme kalır
+    out, _, note = cp.edit_text(llm, _output(), "guncelleme", lambda out: [])
+    assert note == "düzeltildi (1 alan sayı değiştiği için geri alındı)" and out["bolumler"][0]["metin"].startswith("degisim metni temiz") and out["bolumler"][1]["metin"] == "seviyeler metni 3.637 dolar"
     answers.append(better)
     assert "yasak terim" in cp.edit_text(llm, _output(), "guncelleme", lambda out: ["yasak terim"] if "temiz" in out["bolumler"][0]["metin"] else [])[2]   # editörün getirdiği sorun
     assert cp.edit_text(llm, _output(), "guncelleme", lambda out: [f"degisim {len(out['bolumler'][0]['metin'].split())} kelime (en az 50)"])[2] == "düzeltildi"      # anlatıcıdan kalan sorun editörü düşürmez
@@ -216,3 +220,34 @@ def test_failed_generation_backs_off_and_updates_are_not_narrated(tmp_path, monk
     assert status["failures"] == 2 and status["trigger"]["max_updates_per_day"] == 4 and status["repeat"]["window"] == 3
     monkeypatch.setattr(job_mod, "narrate", lambda *a, **k: pytest.fail("güncelleme seslendirilmemeli"))
     assert svc.maybe_narrate({"version": "v", "edition": "guncelleme"}) is None and svc.last_narration_skip == "kısa güncelleme seslendirilmez"
+
+
+def test_weekday_next_to_a_date_must_match_the_calendar():
+    from app.services.output_audit import audit_text, weekday_problems
+    today = dt.date(2026, 12, 25)
+    wrong = weekday_problems("8 Ocak 2027 Perşembe günü saat 16:30'da istihdam raporu açıklanacak.", today)     # canlıda ölçülen hata
+    assert len(wrong) == 1 and "8 Ocak 2027 Cuma günüdür" in wrong[0] and "Perşembe" in wrong[0]
+    assert weekday_problems("8 Ocak 2027 Cuma günü ve 8 Ocak Cuma günü rapor var.", today) == []
+    assert weekday_problems("8 Ocak Perşembe günü rapor var.", today)                      # yıl yok: gelecek ocak
+    assert weekday_problems("Cuma, 8 Ocak tarihinde ve Perşembe günü 8 Ocak'ta", today)[0].count("Perşembe") == 1
+    assert weekday_problems("25 Aralık Cuma günü piyasa kapalı.", today) == [] and weekday_problems("Cuma günü kapanış 8 dolar yukarıda.", today) == []
+    assert "geçerli bir tarih değil" in weekday_problems("31 Şubat Salı", today)[0]
+    assert weekday_problems("İstihdam raporu 8 OCAK CUMA günü.", today) == []
+    assert any("uyuşmuyor" in p for p in audit_text("1 Ocak 2027 Pazartesi günü piyasa kapalı.", {"t": "2027-01-01", "n": [1, 2027]}))
+    from app.services.market_inputs_service import calendar_events
+    events = calendar_events(14, dt.date(2026, 12, 28))["olaylar"]
+    assert events and all(e["tarih_turkce"].endswith(e["gun_adi"]) for e in events) and any(e["tarih_turkce"] == "8 Ocak Cuma" for e in events)
+
+
+def test_wrong_weekday_is_repaired_from_the_calendar():
+    from app.services.output_audit import repair_weekdays, weekday_problems
+    today = dt.date(2026, 12, 25)
+    assert repair_weekdays("8 Ocak 2027 Perşembe günü saat 16:30'da rapor var.", today) == ("8 Ocak 2027 Cuma günü saat 16:30'da rapor var.", 1)
+    assert repair_weekdays("Perşembe günü 8 Ocak'ta ve salı, 12 Ocak'ta", today) == ("Cuma günü 8 Ocak'ta ve salı, 12 Ocak'ta", 1)
+    both = "7 Ocak Perşembe, 8 Ocak Cuma günü iki veri var."                   # Perşembe önceki tarihe ait: dokunulmaz
+    assert repair_weekdays(both, today) == (both, 0) and weekday_problems(both, today) == []
+    assert repair_weekdays("31 Şubat Salı", today) == ("31 Şubat Salı", 0)      # geçersiz tarih onarılmaz, denetim bildirir
+    out = {"manset": "M", "ozet": "8 Ocak 2027 Perşembe", "bolumler": [{"id": "takvim", "metin": "1 Ocak 2027 Pazartesi tatil."}]}
+    logs = []
+    fixed = cp.repair_dates(out, logs.append)
+    assert fixed["ozet"] == "8 Ocak 2027 Cuma" and fixed["bolumler"][0]["metin"] == "1 Ocak 2027 Cuma tatil." and "2 yer" in logs[0]

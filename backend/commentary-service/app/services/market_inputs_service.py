@@ -92,6 +92,10 @@ def inflation() -> dict:
     return out
 
 
+GUN_ADI = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
+AY_ADI = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
+
+
 def calendar_events(gun: int = 14, bugun: dt.date | None = None) -> dict:
     bugun = bugun or dt.datetime.now(dt.UTC).date()
     p = CALENDAR_PATH
@@ -108,7 +112,7 @@ def calendar_events(gun: int = 14, bugun: dt.date | None = None) -> dict:
             if o.get("saat_utc"):
                 hh, mm = o["saat_utc"].split(":")
                 saat_tr = f"{(int(hh) + 3) % 24:02d}:{mm}"
-            yakin.append({"ad": o["ad"], "tarih": o["tarih"], "saat_utc": o.get("saat_utc"), "saat_turkiye": saat_tr, "kac_gun_sonra": kalan, "bugun": kalan == 0})
+            yakin.append({"ad": o["ad"], "tarih": o["tarih"], "gun_adi": GUN_ADI[d.weekday()], "tarih_turkce": f"{d.day} {AY_ADI[d.month - 1]} {GUN_ADI[d.weekday()]}", "saat_utc": o.get("saat_utc"), "saat_turkiye": saat_tr, "kac_gun_sonra": kalan, "bugun": kalan == 0})
     return {"kaynak": "calendar.toml (resmi faiz toplantısı, enflasyon ve istihdam verisi takvimi)", "pencere_gun": gun, "olaylar": yakin}
 
 
