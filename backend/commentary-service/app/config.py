@@ -30,7 +30,6 @@ class Settings:
     check_interval_seconds: int
     trigger_move_pct: float
     min_interval_minutes: int
-    max_age_minutes: int
     pipeline_mode: str
     llm_pause_seconds: int
     keep_versions: int
@@ -40,16 +39,26 @@ class Settings:
     tts_voice: str = "Kore"
     tts_bitrate_kbps: int = 48
     max_text_runs_per_day: int = 12
-    max_narrations_per_day: int = 8
+    max_narrations_per_day: int = 4
     narrate_min_interval_minutes: int = 90
     narrate_retry_minutes: int = 15
     narrate_cooldown_minutes: int = 60
     quota_reset_tz: str = "America/Los_Angeles"
-    full_run_max_age_minutes: int = 240
     # Yorumcu gözcüsü: izleme listesi, tazeleme aralığı (dk) ve haber penceresi (saat). 0 aralık = kapalı.
     commentators_path: Path = ROOT / "yorumcular.toml"
     commentator_refresh_minutes: int = 360
     commentator_window_hours: int = 72
+    # Bülten politikası (edition_policy): güncelleme eşiği = günlük olağan dalgalanma × kat (bilinmiyorsa trigger_move_pct);
+    # sabah bülteni ve gün sonu özeti Türkiye saatiyle; günde en çok bu kadar güncelleme.
+    trigger_range_multiple: float = 0.5
+    morning_edition_hour: int = 9
+    evening_edition_hour: int = 22
+    max_updates_per_day: int = 4
+    # Tekrar kapısı: yeni metin son `repeat_window` sürümle karşılaştırılır; oran sınırı aşarsa düzeltme turu (0 = kapalı).
+    repeat_max_ratio: float = 0.12
+    repeat_window: int = 3
+    # Üretim hata verirse yeniden denemeden önce beklenen süre; her ardışık hatada ikiye katlanır (en çok 120 dk).
+    failure_backoff_minutes: int = 15
 
 
 def get_settings() -> Settings:
@@ -78,7 +87,6 @@ def get_settings() -> Settings:
         int(os.getenv("CHECK_INTERVAL_SECONDS", "300")),
         float(os.getenv("TRIGGER_MOVE_PCT", "0.5")),
         int(os.getenv("MIN_INTERVAL_MINUTES", "60")),
-        int(os.getenv("MAX_AGE_MINUTES", "240")),
         mode,
         int(os.getenv("LLM_PAUSE_SECONDS", "1")),
         int(os.getenv("KEEP_VERSIONS", "20")),
@@ -88,15 +96,21 @@ def get_settings() -> Settings:
         os.getenv("TTS_VOICE", "Kore"),
         int(os.getenv("TTS_BITRATE_KBPS", "48")),
         int(os.getenv("MAX_TEXT_RUNS_PER_DAY", "12")),
-        int(os.getenv("MAX_NARRATIONS_PER_DAY", "8")),
+        int(os.getenv("MAX_NARRATIONS_PER_DAY", "4")),
         int(os.getenv("NARRATE_MIN_INTERVAL_MINUTES", "90")),
         int(os.getenv("NARRATE_RETRY_MINUTES", "15")),
         int(os.getenv("NARRATE_COOLDOWN_MINUTES", "60")),
         os.getenv("QUOTA_RESET_TZ", "America/Los_Angeles"),
-        int(os.getenv("FULL_RUN_MAX_AGE_MINUTES", "240")),
         Path(os.getenv("COMMENTATORS_PATH", ROOT / "yorumcular.toml")),
         int(os.getenv("COMMENTATOR_REFRESH_MINUTES", "360")),
         int(os.getenv("COMMENTATOR_WINDOW_HOURS", "72")),
+        float(os.getenv("TRIGGER_RANGE_MULTIPLE", "0.5")),
+        int(os.getenv("MORNING_EDITION_HOUR", "9")),
+        int(os.getenv("EVENING_EDITION_HOUR", "22")),
+        int(os.getenv("MAX_UPDATES_PER_DAY", "4")),
+        float(os.getenv("REPEAT_MAX_RATIO", "0.12")),
+        int(os.getenv("REPEAT_WINDOW", "3")),
+        int(os.getenv("FAILURE_BACKOFF_MINUTES", "15")),
     )
 
 

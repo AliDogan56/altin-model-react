@@ -1,5 +1,5 @@
-# Resmi olay takvimi (betik girdisi). Fed'in yayımladığı FOMC takvimi; her yıl güncellenir.
-# Saatler UTC. CPI/NFP tarihlerini BLS takviminden ekleyebilirsiniz (isteğe bağlı).
+# Resmi olay takvimi (betik girdisi): faiz toplantıları, enflasyon ve istihdam verileri, piyasa tatilleri. Her yıl güncellenir.
+# Saatler UTC. tur = fomc | enflasyon | istihdam; faiz beklentisi hesabı yalnız fomc satırlarını okur.
 
 [[olay]]
 ad = "Amerikan Merkez Bankası faiz kararı ve projeksiyonları"
@@ -48,3 +48,202 @@ ad = "Amerikan Merkez Bankası faiz kararı ve projeksiyonları"
 tarih = "2026-12-09"
 saat_utc = "19:00"
 tur = "fomc"
+
+# 2027. Faiz toplantıları Fed takviminden (karar ikinci gün, 14:00 New York); yalnız iki kaynağın uyuştuğu tarihler
+# yazıldı, Ekim-Aralık 2027 toplantıları doğrulanınca eklenmeli. Enflasyon ve istihdam günleri BLS takviminden
+# (bls.gov/schedule/news_release, 25 Aralık 2026'da okundu), 08:30 New York. Saatler UTC.
+
+[[olay]]
+ad = "Amerikan Merkez Bankası faiz kararı"
+tarih = "2027-01-27"
+saat_utc = "19:00"
+tur = "fomc"
+
+[[olay]]
+ad = "Amerikan Merkez Bankası faiz kararı ve projeksiyonları"
+tarih = "2027-03-17"
+saat_utc = "18:00"
+tur = "fomc"
+
+[[olay]]
+ad = "Amerikan Merkez Bankası faiz kararı"
+tarih = "2027-04-28"
+saat_utc = "18:00"
+tur = "fomc"
+
+[[olay]]
+ad = "Amerikan Merkez Bankası faiz kararı ve projeksiyonları"
+tarih = "2027-06-09"
+saat_utc = "18:00"
+tur = "fomc"
+
+[[olay]]
+ad = "Amerikan Merkez Bankası faiz kararı"
+tarih = "2027-07-28"
+saat_utc = "18:00"
+tur = "fomc"
+
+[[olay]]
+ad = "Amerikan Merkez Bankası faiz kararı ve projeksiyonları"
+tarih = "2027-09-15"
+saat_utc = "18:00"
+tur = "fomc"
+
+[[olay]]
+ad = "Amerika istihdam raporu (tarım dışı istihdam ve işsizlik)"
+tarih = "2027-01-08"
+saat_utc = "13:30"
+tur = "istihdam"
+
+[[olay]]
+ad = "Amerika enflasyon verisi (tüketici fiyatları)"
+tarih = "2027-01-13"
+saat_utc = "13:30"
+tur = "enflasyon"
+
+[[olay]]
+ad = "Amerika istihdam raporu (tarım dışı istihdam ve işsizlik)"
+tarih = "2027-02-05"
+saat_utc = "13:30"
+tur = "istihdam"
+
+[[olay]]
+ad = "Amerika enflasyon verisi (tüketici fiyatları)"
+tarih = "2027-02-11"
+saat_utc = "13:30"
+tur = "enflasyon"
+
+[[olay]]
+ad = "Amerika istihdam raporu (tarım dışı istihdam ve işsizlik)"
+tarih = "2027-03-05"
+saat_utc = "13:30"
+tur = "istihdam"
+
+[[olay]]
+ad = "Amerika enflasyon verisi (tüketici fiyatları)"
+tarih = "2027-03-10"
+saat_utc = "13:30"
+tur = "enflasyon"
+
+[[olay]]
+ad = "Amerika istihdam raporu (tarım dışı istihdam ve işsizlik)"
+tarih = "2027-04-02"
+saat_utc = "12:30"
+tur = "istihdam"
+
+[[olay]]
+ad = "Amerika enflasyon verisi (tüketici fiyatları)"
+tarih = "2027-04-13"
+saat_utc = "12:30"
+tur = "enflasyon"
+
+[[olay]]
+ad = "Amerika istihdam raporu (tarım dışı istihdam ve işsizlik)"
+tarih = "2027-05-07"
+saat_utc = "12:30"
+tur = "istihdam"
+
+[[olay]]
+ad = "Amerika enflasyon verisi (tüketici fiyatları)"
+tarih = "2027-05-12"
+saat_utc = "12:30"
+tur = "enflasyon"
+
+[[olay]]
+ad = "Amerika istihdam raporu (tarım dışı istihdam ve işsizlik)"
+tarih = "2027-06-04"
+saat_utc = "12:30"
+tur = "istihdam"
+
+[[olay]]
+ad = "Amerika enflasyon verisi (tüketici fiyatları)"
+tarih = "2027-06-10"
+saat_utc = "12:30"
+tur = "enflasyon"
+
+[[olay]]
+ad = "Amerika istihdam raporu (tarım dışı istihdam ve işsizlik)"
+tarih = "2027-07-02"
+saat_utc = "12:30"
+tur = "istihdam"
+
+[[olay]]
+ad = "Amerika enflasyon verisi (tüketici fiyatları)"
+tarih = "2027-07-14"
+saat_utc = "12:30"
+tur = "enflasyon"
+
+[[olay]]
+ad = "Amerika istihdam raporu (tarım dışı istihdam ve işsizlik)"
+tarih = "2027-08-06"
+saat_utc = "12:30"
+tur = "istihdam"
+
+[[olay]]
+ad = "Amerika enflasyon verisi (tüketici fiyatları)"
+tarih = "2027-08-11"
+saat_utc = "12:30"
+tur = "enflasyon"
+
+[[olay]]
+ad = "Amerika istihdam raporu (tarım dışı istihdam ve işsizlik)"
+tarih = "2027-09-03"
+saat_utc = "12:30"
+tur = "istihdam"
+
+[[olay]]
+ad = "Amerika enflasyon verisi (tüketici fiyatları)"
+tarih = "2027-09-14"
+saat_utc = "12:30"
+tur = "enflasyon"
+
+[[olay]]
+ad = "Amerika istihdam raporu (tarım dışı istihdam ve işsizlik)"
+tarih = "2027-10-08"
+saat_utc = "12:30"
+tur = "istihdam"
+
+[[olay]]
+ad = "Amerika enflasyon verisi (tüketici fiyatları)"
+tarih = "2027-10-14"
+saat_utc = "12:30"
+tur = "enflasyon"
+
+[[olay]]
+ad = "Amerika istihdam raporu (tarım dışı istihdam ve işsizlik)"
+tarih = "2027-11-05"
+saat_utc = "12:30"
+tur = "istihdam"
+
+[[olay]]
+ad = "Amerika enflasyon verisi (tüketici fiyatları)"
+tarih = "2027-11-10"
+saat_utc = "13:30"
+tur = "enflasyon"
+
+[[olay]]
+ad = "Amerika istihdam raporu (tarım dışı istihdam ve işsizlik)"
+tarih = "2027-12-03"
+saat_utc = "13:30"
+tur = "istihdam"
+
+[[olay]]
+ad = "Amerika enflasyon verisi (tüketici fiyatları)"
+tarih = "2027-12-10"
+saat_utc = "13:30"
+tur = "enflasyon"
+
+# Vadeli altın piyasasının tam gün kapalı olduğu tatiller (New York tarihi). Bu günlerde üretim yapılmaz.
+# Kısa seanslı tatiller (ABD ulusal tatilleri) burada değil; borsa takvimi okunamadı, yalnız kesin olanlar yazıldı.
+
+[[tatil]]
+tarih = "2026-12-25"
+ad = "Noel"
+
+[[tatil]]
+tarih = "2027-01-01"
+ad = "Yılbaşı"
+
+[[tatil]]
+tarih = "2027-03-26"
+ad = "Paskalya öncesi cuma"

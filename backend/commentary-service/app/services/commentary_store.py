@@ -14,6 +14,9 @@ from .narration_service import NARRATION_FILE, read_meta
 
 DISCLAIMER = "Bu metin masanın o anki okumasıdır, yatırım tavsiyesi değildir."
 RUNS_CSV = LEDGER_DIR / "commentary_runs.csv"
+QUALITY_CSV = "quality_runs.csv"
+QUALITY_FIELDS = ["version", "edition", "run_mode", "words", "repeat_ratio", "same_openers", "compared_versions", "corrected", "editor"]
+BASE_FIELDS = ("version", "generated_at", "edition", "edition_label", "headline", "summary", "sections")
 
 
 class CommentaryStore:
@@ -29,6 +32,28 @@ class CommentaryStore:
             item["age_seconds"] = None
         return item
 
+    def recent(self, limit: int | None = None) -> list[dict]:
+        """Saklanan sürümler, en yeni önce (`KEEP_VERSIONS` kadar). Bülten politikası, hafıza ve tekrar kapısı bunu okur;
+        bozuk sürüm atlanır."""
+        if not VERSIONS_DIR.exists():
+            return []
+        out = []
+        for path in sorted((p for p in VERSIONS_DIR.iterdir() if p.is_dir() and not p.is_symlink()), reverse=True)[:limit]:
+            try:
+                out.append(json.loads((path / "commentary.json").read_text()))
+            except (OSError, ValueError):
+                continue
+        return out
+
+    def _base_for(self, edition: str) -> dict | None:
+        """Kısa güncellemenin altında gösterilecek son tam metin (sabah bülteni ya da gün sonu özeti)."""
+        if edition != "guncelleme":
+            return None
+        for item in self.recent():
+            if (item.get("edition") or "bulten") != "guncelleme":
+                return {k: item.get(k) for k in BASE_FIELDS} | {"edition": item.get("edition") or "bulten", "edition_label": item.get("edition_label") or "Önceki yorum"}
+        return None
+
     def save(self, anchor_output: dict, snapshot: dict, trigger_reason: str, durations: dict) -> dict:
         version = dt.datetime.now(dt.UTC).replace(microsecond=0).strftime("%Y%m%dT%H%M%SZ")
         version_dir = VERSIONS_DIR / version
@@ -41,6 +66,8 @@ class CommentaryStore:
             "as_of": anchor_output.get("as_of"),
             "generated_at": dt.datetime.now(dt.UTC).replace(microsecond=0).isoformat(),
             "run_mode": anchor_output.get("run_mode") or settings.pipeline_mode,
+            "edition": anchor_output.get("edition") or "bulten",
+            "edition_label": anchor_output.get("edition_label") or "",
             "trigger": {"reason": trigger_reason, "price": live.get("fiyat")},
             "live": {"price": live["fiyat"], "source": live.get("kaynak", ""), "time_utc": snapshot.get("canli_zaman_utc"),
                      "change_vs_fix_pct": live.get("fikse_gore_pct"), "change_vs_fix_usd": live.get("fikse_gore_dolar"),
@@ -53,6 +80,9 @@ class CommentaryStore:
             "usage": usage,
             "durations_seconds": durations,
             "disclaimer": DISCLAIMER,
+            "base": self._base_for(anchor_output.get("edition") or "bulten"),
+            "watch": anchor_output.get("watch") or {},       # izlenen seviyeler ve olağan dalgalanma: sonraki güncellemenin tetiği
+            "quality": anchor_output.get("quality") or {},
         }
         (version_dir / "commentary.json").write_text(json.dumps(item, ensure_ascii=False, indent=2))
         link, temp = VERSIONS_DIR / "current", VERSIONS_DIR / f".current-{version}"
@@ -61,6 +91,7 @@ class CommentaryStore:
         for old in sorted(p for p in VERSIONS_DIR.iterdir() if p.is_dir() and not p.is_symlink())[: -settings.keep_versions]:
             shutil.rmtree(old, ignore_errors=True)
         self._append_run(item)
+        self._append_quality(item)
         return item
 
     def runs(self) -> list[dict]:
@@ -80,6 +111,20 @@ class CommentaryStore:
             return None
         path = link.resolve() / NARRATION_FILE
         return path if path.exists() else None
+
+    @staticmethod
+    def _append_quality(item: dict) -> None:
+        """Kalite defteri: tür, kelime sayısı, tekrar oranı, aynı açılışlar, düzeltme ve editör sonucu."""
+        quality = item.get("quality") or {}
+        path = RUNS_CSV.parent / QUALITY_CSV
+        new = not path.exists()
+        with open(path, "a", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=QUALITY_FIELDS)
+            if new:
+                writer.writeheader()
+            writer.writerow({"version": item["version"], "edition": item.get("edition"), "run_mode": item.get("run_mode"), "words": quality.get("words"),
+                             "repeat_ratio": quality.get("repeat_ratio"), "same_openers": " ".join(quality.get("same_openers") or []),
+                             "compared_versions": quality.get("compared_versions"), "corrected": int(bool(quality.get("corrected"))), "editor": quality.get("editor")})
 
     @staticmethod
     def _append_run(item: dict) -> None:

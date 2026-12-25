@@ -3,7 +3,7 @@ import datetime as dt
 
 from app.services import budget as b
 from app.services import commentary_job_service as job_mod
-from app.services.regeneration_policy import should_regenerate
+from app.services.edition_policy import decide
 
 GEN = "2026-09-16T10:23:00+00:00"
 
@@ -12,10 +12,12 @@ def test_restart_seeds_generation_state_from_published_version(monkeypatch):
     monkeypatch.setattr(job_mod.commentary_store, "latest", lambda: {"version": "20260916T102300Z", "generated_at": GEN, "live": {"price": 4300.0}})
     svc = job_mod.CommentaryJobService()
     assert svc.last_generation == GEN and svc.last_generation_price == 4300.0
-    state = {"last_generation": svc.last_generation, "last_generation_price": svc.last_generation_price, "force": False}
+    monkeypatch.setattr(job_mod.commentary_store, "recent", lambda *a, **k: [])       # sürüm klasörü okunamadı: bellekteki tohum kullanılır
     now = dt.datetime.fromisoformat(GEN) + dt.timedelta(minutes=30)
-    assert should_regenerate(state, now, 4305.0, 0.5, 60, 240) == (False, "asgari aralık dolmadı (30 < 60 dk)")   # eskiden "first_generation"
-    assert should_regenerate(state, now + dt.timedelta(minutes=40), 4330.0, 0.5, 60, 240)[0] is True             # %0,7 hareket → üret
+    state = svc._state(now)
+    assert state["last_generation"] == GEN and state["last_bulletin"] == GEN
+    assert decide(state, now, 4305.0, is_open=True) == (False, None, "asgari aralık dolmadı (30 < 60 dk)")   # eskiden "first_generation"
+    assert decide(state, now + dt.timedelta(minutes=40), 4330.0, is_open=True)[:2] == (True, "guncelleme")      # %0,7 hareket → güncelleme
 
 
 def test_restart_without_version_or_with_broken_store_keeps_first_generation(monkeypatch):
@@ -24,7 +26,7 @@ def test_restart_without_version_or_with_broken_store_keeps_first_generation(mon
     monkeypatch.setattr(job_mod.commentary_store, "latest", lambda: (_ for _ in ()).throw(OSError("bozuk")))
     svc = job_mod.CommentaryJobService()
     assert svc.last_generation is None
-    assert should_regenerate({"last_generation": svc.last_generation, "force": False}, dt.datetime.now(dt.UTC), 4300.0, 0.5, 60, 240) == (True, "first_generation")
+    assert decide({"last_generation": svc.last_generation, "force": False}, dt.datetime.now(dt.UTC), 4300.0, is_open=False) == (True, "bulten", "first_generation")
 
 
 def test_narration_skip_message_rounds_down():

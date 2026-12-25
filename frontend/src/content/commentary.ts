@@ -4,14 +4,14 @@ export const COMMENTARY_TEXT = {
   kicker: 'Yapay zekâ masasının okuması',
   title: 'Ons AI yorumu',
   close: 'Kapat',
-  pending: 'Masa ilk yorumu hazırlıyor; fiyat verisi toplanıp beş uzman rolü sırayla yazınca burada görünecek.',
+  pending: 'Masa ilk yorumu hazırlıyor; fiyat verisi toplanıp uzman rolleri sırayla yazınca burada görünecek.',
   error: 'Yorum servisi şu an yanıt vermiyor; biraz sonra tekrar deneyin.',
   loading: 'Yorum yükleniyor',
   generatedAt: 'Son yorum',
   live: 'Canlı fiyat',
   writtenAt: 'Yorum yazılırken',
   sinceThen: 'o zamandan beri',
-  driftNote: 'Fiyat yorum yazıldığından beri yarım yüzdeden fazla oynadı; masa bir sonraki kontrolde (en geç bir saat içinde) yeniden yazar. Metindeki sayılar yazıldığı anın sayılarıdır.',
+  driftNote: 'Fiyat yorum yazıldığından beri yarım yüzdeden fazla oynadı. Metindeki sayılar yazıldığı anın sayılarıdır; hareket günün olağan dalgalanmasına göre belirginse masa kısa bir güncelleme yazar.',
   fix: 'Resmi fiks',
   vsFix: 'fikse göre',
   newBadge: 'Yeni yorum var',
@@ -30,7 +30,8 @@ export const COMMENTARY_TEXT = {
   fullPage: 'Yorumu tam sayfada oku',
   pendingTitle: 'Bugünkü ons altın yorumu hazırlanıyor',
   pageEyebrow: 'Yapay zekâ masası',
-  disclosure: 'Bu metni beş rolden oluşan bir yapay zekâ masası yazdı: teknik analist, takvim ve haber gözcüsü, makro analist, baş analist ve anlatıcı. Metindeki her sayı o an ölçülmüş veri paketinden gelir ve yayımlanmadan önce paketle karşılaştırılır. Masa fiyatı beş dakikada bir kontrol eder; fiyat yarım yüzdeden fazla oynadıysa ya da dört saat geçtiyse metni yeniden yazar.',
+  disclosure: 'Bu metni bir yapay zekâ masası yazdı: takvim ve haber gözcüsü, makro analist, baş analist, anlatıcı ve editör. Metindeki her sayı o an ölçülmüş veri paketinden gelir ve yayımlanmadan önce paketle karşılaştırılır. Masa sabah bir bülten, akşam bir gün sonu özeti yazar; gün içinde fiyat belirgin oynadığında ya da önemli bir veri açıklandığında kısa bir güncelleme ekler. Piyasa kapalıyken yeni metin yazılmaz.',
+  baseFallback: 'Önceki yorum',
   liveOnPanel: 'Canlı fiyat ve model görüşü panelde.',
   guideEyebrow: 'Yorumu nasıl okumalı',
   guideTitle: 'Ons altın yorumu: bugün model ne diyor?',
@@ -48,5 +49,6 @@ export const liveSourceLabel = (source: string): string => {
   return 'canlı seri';
 };
 
-/** Üretim yaşı: 4 saat (servisin `MAX_AGE_MINUTES`) sonra "eski" sayılır. */
-export const COMMENTARY_STALE_MS = 4 * 60 * 60 * 1000;
+/** Üretim yaşı: masa sabah bülteni ile gün sonu özeti arasında en çok ~13 saat bırakır; 16 saatten sonra "eski" sayılır
+ *  (hafta sonu ve tatilde yeni metin yazılmaz, o zaman bu etiket doğrudur). */
+export const COMMENTARY_STALE_MS = 16 * 60 * 60 * 1000;

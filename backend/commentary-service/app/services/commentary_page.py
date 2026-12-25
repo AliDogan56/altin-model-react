@@ -36,14 +36,14 @@ DESCRIPTION_MAX = 155
 EMBED_ID = "yorum-verisi"
 AYLAR = ("Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık")
 TR = dt.timezone(dt.timedelta(hours=3))
-_OMIT_FROM_EMBED = ("usage", "durations_seconds")
+_OMIT_FROM_EMBED = ("usage", "durations_seconds", "watch", "quality")
 
-DISCLOSURE = ("Bu metni beş rolden oluşan bir yapay zekâ masası yazdı: teknik analist, takvim ve haber gözcüsü, "
-              "makro analist, baş analist ve anlatıcı. Metindeki her sayı o an ölçülmüş veri paketinden gelir ve "
-              "yayımlanmadan önce paketle karşılaştırılır. Masa fiyatı beş dakikada bir kontrol eder; fiyat yarım "
-              "yüzdeden fazla oynadıysa ya da dört saat geçtiyse metni yeniden yazar.")
+DISCLOSURE = ("Bu metni bir yapay zekâ masası yazdı: takvim ve haber gözcüsü, makro analist, baş analist, anlatıcı "
+              "ve editör. Metindeki her sayı o an ölçülmüş veri paketinden gelir ve yayımlanmadan önce paketle "
+              "karşılaştırılır. Masa sabah bir bülten, akşam bir gün sonu özeti yazar; gün içinde fiyat belirgin "
+              "oynadığında ya da önemli bir veri açıklandığında kısa bir güncelleme ekler. Piyasa kapalıyken yeni metin yazılmaz.")
 PENDING_TITLE = "Bugünkü ons altın yorumu hazırlanıyor"
-PENDING_TEXT = ("Masa ilk yorumu yazıyor: fiyat verisi toplanıyor ve beş uzman rolü sırayla çalışıyor. "
+PENDING_TEXT = ("Masa ilk yorumu yazıyor: fiyat verisi toplanıyor ve uzman rolleri sırayla çalışıyor. "
                 "Metin hazır olunca bu sayfada görünecek.")
 
 
@@ -174,6 +174,17 @@ def _facts(item: dict) -> str:
     return f'<dl class="yorum-facts">{"".join(rows)}</dl>'
 
 
+def _base(base: dict | None) -> str:
+    """Kısa güncellemenin altında son tam metin; React tarafındaki `CommentaryBase` ile aynı işaretleme."""
+    if not base or not base.get("sections"):
+        return ""
+    stamp = base.get("generated_at") or ""
+    sections = "".join(f"<section><h3>{_e(s.get('title') or '')}</h3><p>{_e(s.get('text') or '')}</p></section>" for s in base["sections"])
+    return (f'<section class="yorum-base"><h2>{_e(base.get("edition_label") or "Önceki yorum")} · '
+            f'<time datetime="{_e(stamp)}">{_e(tarih_saat_tr(stamp))}</time></h2>'
+            f"<p><strong>{_e(base.get('headline') or '')}</strong></p><p>{_e(base.get('summary') or '')}</p>{sections}</section>")
+
+
 def page_body(item: dict | None) -> str:
     """Gövde parçası: makale + JSON gömüsü. Kabuk (`main.seo-prerender`, içerik yolu, altbilgi) derlemede basılır."""
     if not item:
@@ -183,15 +194,18 @@ def page_body(item: dict | None) -> str:
     sections = "".join(
         f"<section><h2>{_e(s.get('title') or '')}</h2><p>{_e(s.get('text') or '')}</p></section>"
         for s in item.get("sections") or [])
+    label = item.get("edition_label") or ""
+    kicker = f"Yapay zekâ masası · {label} · " if label else "Yapay zekâ masası · "
     return (
         "<article>"
-        f"<header><p>Yapay zekâ masası · {_e(tarih_saat_tr(stamp))}</p>"
+        f"<header><p>{_e(kicker)}{_e(tarih_saat_tr(stamp))}</p>"
         f"<h1>{_e(page_heading(item))}</h1>"
         f"<h2>{_e(item.get('headline') or '')}</h2>"
         f"<p>{_e(item.get('summary') or '')}</p></header>"
         f"{_facts(item)}"
         f"<p><small>{DISCLOSURE}</small></p>"
         f"{sections}"
+        f"{_base(item.get('base'))}"
         f"<p><small>{_e(item.get('disclaimer') or '')}</small></p>"
         f'<p><a href="/">Canlı panelde aç</a> · <a href="{GUIDE_PATH}">Ons altın yorumu nasıl okunur</a></p>'
         f'<p><small>Son güncelleme: <time datetime="{_e(stamp)}">{_e(tarih_saat_tr(stamp))}</time></small></p>'

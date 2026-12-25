@@ -8,7 +8,9 @@ from pathlib import Path
 
 from ..config import settings
 
-ROLES = ("technical_analyst", "calendar_news_scout", "macro_analyst", "chief_analyst", "anchor", "commentator_scout")
+ROLES = ("calendar_news_scout", "macro_analyst", "chief_analyst", "anchor", "commentator_scout")
+# Tanımlıysa kullanılır ve doğrulanır; tanımlı değilse o adım atlanır (editör turu).
+OPTIONAL_ROLES = ("editor",)
 PROVIDER_KINDS = ("anthropic", "openai_compatible", "mock")
 
 
@@ -51,7 +53,7 @@ class LlmSettings:
     def validate(self, mode: str = "full") -> list[str]:
         problems = []
         required = ROLES if mode == "full" else ("anchor",)
-        for role_name in required:
+        for role_name in tuple(required) + tuple(r for r in OPTIONAL_ROLES if r in self.roles):
             role = self.roles.get(role_name)
             if not role:
                 problems.append(f"llm.roles.{role_name} tanımlı değil")

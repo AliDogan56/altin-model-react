@@ -1,4 +1,3 @@
-import datetime as dt
 import json
 
 from app.services.commentary_pipeline import SUNUM_SCHEMA
@@ -6,24 +5,9 @@ from app.services.llm_config import LlmSettings, ProviderConfig, RoleConfig, loa
 from app.services.llm_gateway import MockProvider, TokenUsage, ask, parse_json
 from app.services.news_service import parse_rss
 from app.services.output_audit import audit_text
-from app.services.regeneration_policy import should_regenerate
 
 RSS = """<rss><channel><item><title>Gold falls 2% as Fed hike bets grow - Reuters</title><link>https://x/1</link><pubDate>Mon, 14 Sep 2026 13:00:00 GMT</pubDate><source url="https://reuters.com">Reuters</source></item>
 <item><title>Altın düştü - AA</title><link>https://x/2</link><pubDate>Mon, 14 Sep 2026 12:00:00 GMT</pubDate></item></channel></rss>"""
-
-
-def test_should_regenerate_rules():
-    now = dt.datetime(2026, 9, 14, 15, 0, tzinfo=dt.UTC)
-    assert should_regenerate({}, now, 4300, 0.5, 60, 240) == (True, "first_generation")
-    state = {"last_generation": (now - dt.timedelta(minutes=30)).isoformat(), "last_generation_price": 4300}
-    assert should_regenerate(state, now, 4200, 0.5, 60, 240)[0] is False  # asgari aralık dolmadı
-    state["last_generation"] = (now - dt.timedelta(minutes=61)).isoformat()
-    assert should_regenerate(state, now, 4330, 0.5, 60, 240)[0] is True   # %0,7 > eşik
-    assert should_regenerate(state, now, 4310, 0.5, 60, 240)[0] is False  # %0,23 < eşik
-    state["last_generation"] = (now - dt.timedelta(minutes=241)).isoformat()
-    assert should_regenerate(state, now, 4301, 0.5, 60, 240)[0] is True   # azami yaş
-    assert should_regenerate(state, now, 4301, 0.5, 60, 0)[0] is False    # azami yaş kapalı
-    assert should_regenerate({"force": True, **state}, now, 4300, 0.5, 60, 240) == (True, "force")
 
 
 def test_parse_rss_and_json():
@@ -50,7 +34,7 @@ def test_llm_settings_load_validate_and_chain(tmp_path, monkeypatch):
 def test_validate_reports_missing_role_and_bad_kind():
     llm = LlmSettings(providers={"p": ProviderConfig("p", "unknown")}, roles={"anchor": RoleConfig("anchor", "p", "x")})
     problems = llm.validate("full")
-    assert any("technical_analyst" in p for p in problems) and any("kind geçersiz" in p for p in problems)
+    assert any("calendar_news_scout" in p for p in problems) and any("kind geçersiz" in p for p in problems)
 
 
 def test_mock_provider_schema_and_ask_fallback():

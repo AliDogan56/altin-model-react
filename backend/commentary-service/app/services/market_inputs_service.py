@@ -109,7 +109,38 @@ def calendar_events(gun: int = 14, bugun: dt.date | None = None) -> dict:
                 hh, mm = o["saat_utc"].split(":")
                 saat_tr = f"{(int(hh) + 3) % 24:02d}:{mm}"
             yakin.append({"ad": o["ad"], "tarih": o["tarih"], "saat_utc": o.get("saat_utc"), "saat_turkiye": saat_tr, "kac_gun_sonra": kalan, "bugun": kalan == 0})
-    return {"kaynak": "calendar.toml (Fed resmi FOMC takvimi)", "pencere_gun": gun, "olaylar": yakin}
+    return {"kaynak": "calendar.toml (resmi faiz toplantısı, enflasyon ve istihdam verisi takvimi)", "pencere_gun": gun, "olaylar": yakin}
+
+
+def _calendar() -> dict:
+    if not CALENDAR_PATH.exists():
+        return {}
+    with open(CALENDAR_PATH, "rb") as f:
+        return tomllib.load(f)
+
+
+def holidays() -> set[dt.date]:
+    """Vadeli altın piyasasının tam gün kapalı olduğu günler (calendar.toml `[[tatil]]`, New York tarihi)."""
+    out = set()
+    for row in _calendar().get("tatil", []):
+        try:
+            out.add(dt.date.fromisoformat(str(row.get("tarih"))))
+        except ValueError:
+            continue
+    return out
+
+
+def event_times() -> list[tuple[dt.datetime, str]]:
+    """Saati bilinen takvim olayları (UTC); güncelleme tetiği 'veri açıklandı' kararını bundan verir."""
+    out = []
+    for row in _calendar().get("olay", []):
+        try:
+            hh, mm = str(row["saat_utc"]).split(":")
+            day = dt.date.fromisoformat(str(row["tarih"]))
+            out.append((dt.datetime(day.year, day.month, day.day, int(hh), int(mm), tzinfo=dt.UTC), str(row.get("ad", ""))))
+        except (KeyError, ValueError):
+            continue
+    return sorted(out)
 
 
 def positioning() -> dict:

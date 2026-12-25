@@ -1,8 +1,12 @@
 """Ajan rolleri, araçsız: her rol betiklerin hazırladığı girdi paketini okur, tek LLM çağrısıyla çıktısını verir.
 
 Rol istemleri app/prompts/<rol>.md gövdesinden gelir; araç gerektiren bölümler atılır, kurallar kalır.
-Tam tur: technical_analyst → calendar_news_scout → macro_analyst → chief_analyst → anchor. Hızlı tur: yalnız anchor
-(son tam turun brifiyle). Paket ve şema anahtarları bilerek Türkçedir: model Türkçe yazar ve denetim aynı anahtarları okur;
+Derin tur: calendar_news_scout → macro_analyst → chief_analyst → anchor → editor. Sığ tur: anchor → editor (son brifle).
+Teknik analist rolü kaldırıldı (2026-12-25): paketi düzyazıya çeviriyordu, baş analist aynı paketi zaten okuyor;
+gösterge sözlüğü artık baş analiste gider.
+Metnin biçimi bülten türüne bağlıdır (`edition_policy`): sabah bülteni yedi bölüm, gün içi güncelleme üç kısa bölüm,
+gün sonu özeti beş bölüm. Bölüm başlıklarını model değil kod seçer.
+Paket ve şema anahtarları bilerek Türkçedir: model Türkçe yazar ve denetim aynı anahtarları okur;
 dış API sözleşmesi (commentary_store) İngilizcedir.
 """
 from __future__ import annotations
@@ -19,8 +23,9 @@ from ..market_constants import LATEST_DIR, MACRO_CSV, MARKET_CSV, PROMPTS_DIR
 from . import market_inputs_service as market_inputs
 from .llm_config import LlmSettings
 from .llm_gateway import TokenUsage, ask, parse_json
-from .output_audit import audit_text
-from . import commentator_service
+from .output_audit import SAYI_RX, audit_text
+from . import commentator_service, edition_memory, repetition
+from .edition_policy import BULTEN, EDITION_LABELS, GUNCELLEME, KAPANIS
 
 NO_TOOLS_NOTE = """
 
@@ -38,9 +43,11 @@ Dosya, betik ve web yok; bütün girdi aşağıdaki pakettir.
 - Reel faiz ve dolar yükselişi altın için aleyhtedir; düşüşü lehtedir.
 - Yön iddiası yok; masa yön vermiyorsa bunu söyle. Rol tanımını metne kopyalama; "masa" de, "ben" deme.
 - Saatler Türkiye saatiyle (paketteki `saat_turkiye`); UTC yazma.
-- Faiz artışı olasılığı `faiz_beklentisi` bloğundan gelir; "vadeli işlem fiyatlarından türetilen olasılık" diye anılır."""
+- Faiz artışı olasılığı `faiz_beklentisi` bloğundan gelir; "vadeli işlem fiyatlarından türetilen olasılık" diye anılır.
+- Bir blok "veri yok" diyorsa o konudan hiç söz etme. Verinin eksik olduğunu, bir takvimin boş olduğunu ya da bir şeyin
+  hesaplanamadığını okuyucuya anlatma; okuyucu masanın iç işleyişini değil piyasayı okumaya geldi."""
 
-# Teknik role giden gösterge sözlüğü: model açıklama uydurmasın (ölçüldü: ADX "korku ölçüsü" diye anlatılmıştı).
+# Baş analiste giden gösterge sözlüğü: model açıklama uydurmasın (ölçüldü: ADX "korku ölçüsü" diye anlatılmıştı).
 SOZLUK = {
     "momentum.skor": "−100..+100; sıfır çevresi nötr, mutlak 40 üstü belirgin",
     "hizalanma": "günlük/haftalık/aylık momentum aynı yönde mi; karisik = yön belirsiz",
@@ -65,16 +72,19 @@ TAKVIM_SCHEMA = {
     "required": ["takvim", "haberler", "surpriz", "bugun_cumle"], "additionalProperties": False,
 }
 
-SUNUM_SCHEMA = {
-    "type": "object",
-    "properties": {
-        "baslik": {"type": "string"}, "manset": {"type": "string"}, "ozet": {"type": "string"},
-        "bolumler": {"type": "array", "items": {"type": "object", "properties": {
-            "id": {"type": "string", "enum": ["giris", "neden", "masa", "seviyeler", "buyuk_resim", "sesler", "takvim", "kapanis"]},
-            "baslik": {"type": "string"}, "metin": {"type": "string"}}, "required": ["id", "baslik", "metin"], "additionalProperties": False}},
-    },
-    "required": ["baslik", "manset", "ozet", "bolumler"], "additionalProperties": False,
-}
+def sunum_schema(ids: list[str]) -> dict:
+    return {
+        "type": "object",
+        "properties": {
+            "baslik": {"type": "string"}, "manset": {"type": "string"}, "ozet": {"type": "string"},
+            "bolumler": {"type": "array", "items": {"type": "object", "properties": {
+                "id": {"type": "string", "enum": ids},
+                "baslik": {"type": "string"}, "metin": {"type": "string"}}, "required": ["id", "baslik", "metin"], "additionalProperties": False}},
+        },
+        "required": ["baslik", "manset", "ozet", "bolumler"], "additionalProperties": False,
+    }
+
+
 MAKRO_SCHEMA = {
     "type": "object",
     "properties": {
@@ -199,36 +209,99 @@ def base_package() -> dict:
     }
 
 
-BOLUM_IDS = ["giris", "neden", "masa", "seviyeler", "buyuk_resim", "takvim", "kapanis"]
-# Sekizinci bölüm (2026-09-16): yorumcu gözcüsü kayıt verdiyse "Piyasa ne diyor", büyük resim ile takvim arasında.
-# Tek cümle büyük resmin içinde kayboluyordu (kullanıcı canlıda fark etmedi); kendi başlığıyla görünür olsun.
+# Bülten türleri: (id, en az kelime, en çok kelime). `sesler` yalnız sabah bülteninde ve yalnız yorumcu kaydı varsa.
 OPSIYONEL_BOLUM = "sesler"
-BOLUM_SIRA = BOLUM_IDS[:5] + [OPSIYONEL_BOLUM] + BOLUM_IDS[5:]
-# Kelime bütçesi alt sınırları (anchor.md tablosu); bölüm bunun %70'inin altında kalırsa düzeltme turu ister.
-# Ölçüldü (2026-09-15): bütçesiz ilk sürüm 311 kelime, bütçeli ilk tur 302; model JSON kipinde kısa yazmaya eğilimli.
-BOLUM_MIN = {"giris": 40, "neden": 90, "masa": 60, "seviyeler": 50, "buyuk_resim": 50, "sesler": 30, "takvim": 30, "kapanis": 30}
+# Kelime aralıkları modelin gerçekten yazdığı uzunluğa göre (2026-12-25): sekiz gerçek sürümde ortanca giris 35, neden 72,
+# masa 47, seviyeler 43, buyuk_resim 39, takvim 27, kapanis 21. Eski alt sınırlar (neden 90, buyuk_resim 50…) her turda
+# düzeltme çağrısı istiyor, model yine aynı uzunlukta yazıyordu: tur başına ~5,7 bin giriş token'ı boşa gidiyordu.
+EDITION_SECTIONS = {
+    BULTEN: [("giris", 30, 50), ("neden", 60, 90), ("masa", 40, 60), ("seviyeler", 35, 55), ("buyuk_resim", 35, 55), ("sesler", 25, 40), ("takvim", 25, 40), ("kapanis", 18, 30)],
+    GUNCELLEME: [("degisim", 35, 55), ("seviyeler", 25, 45), ("masa", 20, 35)],
+    KAPANIS: [("giris", 30, 50), ("neden", 45, 75), ("seviyeler", 30, 50), ("takvim", 25, 40), ("kapanis", 18, 30)],
+}
+
+
+def edition_order(edition: str) -> list[str]:
+    return [i for i, _, _ in EDITION_SECTIONS[edition]]
+
+
+def edition_ids(edition: str) -> list[str]:
+    """Zorunlu bölümler (isteğe bağlı `sesler` hariç)."""
+    return [i for i in edition_order(edition) if i != OPSIYONEL_BOLUM]
+
+
+def edition_min(edition: str) -> dict[str, int]:
+    return {i: lo for i, lo, _ in EDITION_SECTIONS[edition]}
+
+
+BOLUM_IDS = edition_ids(BULTEN)
+BOLUM_SIRA = edition_order(BULTEN)
+# Bölüm alt sınırın %70'inin altında kalırsa düzeltme turu istenir; yani yalnız belirgin biçimde eksik bölüm için.
+BOLUM_MIN = edition_min(BULTEN)
 BUTCE_TOLERANS = 0.7
+SUNUM_SCHEMA = sunum_schema(BOLUM_SIRA)
+BOLUM_BASLIK = {"giris": "Bugün ne oldu", "neden": "Fiyatı ne belirliyor", "masa": "Masa nasıl okuyor", "seviyeler": "Hangi fiyatlar önemli", "buyuk_resim": "Büyük resim",
+                "sesler": "Piyasa ne diyor", "takvim": "Önümüzde ne var", "kapanis": "Kapanış", "degisim": "Ne değişti"}
+CALM_RANGE_MULTIPLE = 0.3   # hareket günün olağan dalgalanmasının bu katından küçükse gün "sakin"dir
 
 
-def budget_problems(bolumler: list[dict]) -> list[str]:
-    kisa = [f"{b['id']} {len(str(b.get('metin', '')).split())} kelime (en az {BOLUM_MIN[b['id']]})" for b in bolumler
-            if b.get("id") in BOLUM_MIN and len(str(b.get("metin", "")).split()) < BOLUM_MIN[b["id"]] * BUTCE_TOLERANS]
+CALM_MOVE_PCT = 0.2   # önceki kapanışa göre bundan küçük hareket yön sayılmaz
+
+
+def day_mood(package: dict) -> str:
+    """Günün hareketi: sakin | yukselis | dusus | belirsiz. Bölüm başlığını ve "neden" bölümünün ne anlatacağını belirler.
+    Ölçüldü (25 Aralık 2026): fiyat %0,02 oynamışken sabit "Neden düştü / yükseldi" başlığı satış baskısı hikâyesi yazdırdı."""
+    canli = package.get("canli") or {}
+    multiple, pct = canli.get("hareket_atr_kati"), canli.get("onceki_kapanisa_gore_pct")
+    # Yönü aynı serinin kendi kapanışına göre yüzde verir. Dalgalanma katı referans seriye göre ölçülür ve canlı fiyat vekil
+    # seriden geldiğinde seriler arası farkı da taşır (ölçüldü: yüzde +0,02 iken kat −0,35, başlık "Neden düştü" çıktı);
+    # bu yüzden yalnız yüzdeyle aynı yönü gösteriyorsa "sakin" eşiğinde kullanılır.
+    if pct is None:
+        if multiple is None:
+            return "belirsiz"
+        return "sakin" if abs(multiple) < CALM_RANGE_MULTIPLE else ("yukselis" if multiple > 0 else "dusus")
+    if abs(pct) < CALM_MOVE_PCT:
+        return "sakin"
+    if multiple is not None and multiple * pct > 0 and abs(multiple) < CALM_RANGE_MULTIPLE:
+        return "sakin"
+    return "yukselis" if pct > 0 else "dusus"
+
+
+def section_titles(edition: str, mood: str, week_close: bool = False) -> dict[str, str]:
+    titles = dict(BOLUM_BASLIK)
+    if edition == BULTEN:
+        titles["neden"] = {"sakin": "Bugün neden sakin", "yukselis": "Neden yükseldi", "dusus": "Neden düştü"}.get(mood, "Fiyatı ne belirliyor")
+    elif edition == GUNCELLEME:
+        titles.update(seviyeler="Şimdi hangi fiyatlar önemli", masa="Masanın okuması")
+    elif edition == KAPANIS:
+        titles.update(giris="Hafta nasıl kapandı" if week_close else "Gün nasıl geçti", neden="Haftayı ne belirledi" if week_close else "Günü ne belirledi")
+    return titles
+
+
+def edition_label(edition: str, week_close: bool = False) -> str:
+    return "Hafta sonu özeti" if edition == KAPANIS and week_close else EDITION_LABELS[edition]
+
+
+def budget_problems(bolumler: list[dict], edition: str = BULTEN) -> list[str]:
+    mins = edition_min(edition)
+    kisa = [f"{b['id']} {len(str(b.get('metin', '')).split())} kelime (en az {mins[b['id']]})" for b in bolumler
+            if b.get("id") in mins and len(str(b.get("metin", "")).split()) < mins[b["id"]] * BUTCE_TOLERANS]
     return [f"bölümler bütçenin çok altında: {', '.join(kisa)}; bütçeye uygun uzunlukta yeniden yaz"] if kisa else []
-BOLUM_BASLIK = {"giris": "Bugün ne oldu", "neden": "Neden düştü / yükseldi", "masa": "Masa nasıl okuyor", "seviyeler": "Hangi fiyatlar önemli", "buyuk_resim": "Büyük resim", "sesler": "Piyasa ne diyor", "takvim": "Bu hafta ne var", "kapanis": "Kapanış"}
 
 
 def section_problems(bolumler: list[dict], wants_sesler: bool) -> list[str]:
     """`sesler` bölümü yalnız brifte `piyasa_sesleri` doluysa yazılır; eksikse ya da fazlaysa düzeltme turu ister."""
     has = any(b.get("id") == OPSIYONEL_BOLUM for b in bolumler)
     if wants_sesler and not has:
-        return ["brifte piyasa_sesleri dolu: 'sesler' (Piyasa ne diyor) bölümü eksik; buyuk_resim ile takvim arasına 30–45 kelimelik bu bölümü ekle"]
+        return ["brifte piyasa_sesleri dolu: 'sesler' (Piyasa ne diyor) bölümü eksik; buyuk_resim ile takvim arasına 25–40 kelimelik bu bölümü ekle"]
     if not wants_sesler and has:
         return ["yorumcu kaydı yokken 'sesler' bölümü yazılmış; bu bölümü kaldır ve yorumculardan söz etme"]
     return []
 
 
-def _normalize_anchor_output(sj: dict) -> dict:
+def _normalize_anchor_output(sj: dict, edition: str = BULTEN) -> dict:
     """Şema zorlaması olmayan sağlayıcılarda anahtar adları kayabilir; eş adları toparlar, eksikleri bildirir."""
+    required, order = edition_ids(edition), edition_order(edition)
     out = {"baslik": str(sj.get("baslik") or sj.get("title") or ""), "manset": str(sj.get("manset") or sj.get("manşet") or sj.get("headline") or ""), "ozet": str(sj.get("ozet") or sj.get("özet") or sj.get("summary") or "")}
     ham = sj.get("bolumler") or sj.get("bölümler") or sj.get("sections") or []
     if isinstance(ham, dict):
@@ -237,16 +310,16 @@ def _normalize_anchor_output(sj: dict) -> dict:
     for i, b in enumerate(ham):
         if not isinstance(b, dict):
             b = {"metin": str(b)}
-        bid = str(b.get("id") or (BOLUM_IDS[i] if i < len(BOLUM_IDS) else f"b{i}"))
+        bid = str(b.get("id") or (required[i] if i < len(required) else f"b{i}"))
         metin = b.get("metin") or b.get("icerik") or b.get("içerik") or b.get("text") or b.get("paragraf") or b.get("content") or ""
         bol.append({"id": bid, "baslik": str(b.get("baslik") or b.get("başlık") or b.get("title") or BOLUM_BASLIK.get(bid, bid)), "metin": str(metin)})
     ids = [b["id"] for b in bol]
     eksik = [b["id"] for b in bol if not b["metin"].strip()]
-    eksik_zorunlu = [i for i in BOLUM_IDS if i not in ids]
-    fazla = [i for i in ids if i not in BOLUM_SIRA]
+    eksik_zorunlu = [i for i in required if i not in ids]
+    fazla = [i for i in ids if i not in order]
     if eksik or eksik_zorunlu or fazla or len(ids) != len(set(ids)):
         raise ValueError(f"bölüm yapısı hatalı: {len(bol)} bölüm, boş: {eksik}, eksik: {eksik_zorunlu}, tanımsız: {fazla}")
-    out["bolumler"] = sorted(bol, key=lambda b: BOLUM_SIRA.index(b["id"]))   # yedi zorunlu + isteğe bağlı 'sesler', sabit sıra
+    out["bolumler"] = sorted(bol, key=lambda b: order.index(b["id"]))   # türün sabit sırası
     return out
 
 
@@ -274,65 +347,120 @@ def prepare_inputs() -> dict:
             "commentators": commentator_service.for_desk(commentator_service.read_digest())}
 
 
-def _truncate(s: str | None, n: int = 1800) -> str:
-    s = s or ""
-    return s if len(s) <= n else s[:n] + " …[kırpıldı]"
+def _memory_block(previous: list[dict] | None, package: dict, headlines: list) -> tuple[dict | None, dict | None]:
+    """(önceki sürümün sayısız görünümü, son yazımdan bu yana fark)."""
+    last = previous[0] if previous else None
+    return edition_memory.previous_view(last), edition_memory.delta(last, package, headlines)
 
 
-
-def run_full_pipeline(llm: LlmSettings, log=print, prepared: dict | None = None) -> dict:
-    usage: dict[str, dict] = {}
-    prepared = prepared or prepare_inputs()
+def run_chain(llm: LlmSettings, prepared: dict, usage: dict, log=print, previous: list[dict] | None = None) -> dict:
+    """Derin tur: takvim/haber gözcüsü → makro analist → baş analist. Brifi döndürür ve diske yazar."""
     package, headlines = prepared["package"], prepared["headlines"]
     commentators = prepared.get("commentators") or []
     inputs = {k: package.get(k) for k in ("faiz_beklentisi", "enflasyon", "takvim", "pozisyon")}
     log(f"girdiler: faiz {(inputs['faiz_beklentisi'] or {}).get('toplanti_ayi_kontrati')}, pozisyon {(inputs['pozisyon'] or {}).get('net_uzun')}, takvim {len((inputs['takvim'] or {}).get('olaylar', []))} olay, haber {len(headlines)}")
     pause = lambda: time.sleep(llm.pause_seconds) if llm.pause_seconds else None  # noqa: E731
 
-    # 1) Teknik analist → not-teknik.md (paket + gösterge sözlüğü)
-    text, used, model = ask(llm, "technical_analyst", role_prompt("technical_analyst"), "Girdi paketi (JSON):\n" + json.dumps({**package, "sozluk": SOZLUK}, ensure_ascii=False) + "\n\nRol tanımındaki altı başlıkla notunu Markdown olarak yaz; en fazla 300 kelime, tablo yok.")
-    pause()
-    _save("not-teknik.md", text); usage["technical_analyst"] = {**used.as_dict(), "model": model}; log(f"technical ok {model} {used.as_dict()}")
-
-    # 2) Takvim ve haber gözcüsü → not-takvim.json (yapılandırılmış; baş analist küçük girdi okur)
+    # 1) Takvim ve haber gözcüsü → not-takvim.json (yapılandırılmış; baş analist küçük girdi okur)
     text, used, model = ask(llm, "calendar_news_scout", role_prompt("calendar_news_scout"), "Son 24 saatin haber başlıkları:\n" + json.dumps(_short_headlines(headlines, 10), ensure_ascii=False) + "\n\nResmi olay takvimi (betik):\n" + json.dumps(package["takvim"], ensure_ascii=False) + "\n\nCanlı fiyat bloğu:\n" + json.dumps({"canli": package["canli"], "saat_turkiye": package.get("saat_turkiye"), "resmi_fiks": package["resmi_fiks"]}, ensure_ascii=False) + "\n\nRol tanımındaki JSON'u döndür.", TAKVIM_SCHEMA)
     pause()
     takvim = parse_json(text)
     _save("not-takvim.json", json.dumps(takvim, ensure_ascii=False, indent=2))
-    _save("not-takvim.md", "# Takvim ve haber\n\n" + "\n".join(f"- {o.get('tarih')} {o.get('saat_turkiye')}: {o.get('olay')} — {o.get('onem')}" for o in takvim.get("takvim", [])) + "\n\n" + "\n".join(f"- {h.get('baslik')} ({h.get('kaynak')}) {h.get('iddia') or ''}".rstrip() for h in takvim.get("haberler", [])) + f"\n\n{takvim.get('surpriz') or ''}\n{takvim.get('bugun_cumle') or ''}")
     usage["calendar_news_scout"] = {**used.as_dict(), "model": model}; log(f"calendar ok {model}")
 
-    # 3) Makro analist → makro-skor-karti.json + not-makro.md
+    # 2) Makro analist → makro-skor-karti.json
     macro = macro_changes()
     text, used, model = ask(llm, "macro_analyst", role_prompt("macro_analyst"), "Makro seriler (son değer, 5 ve 20 gözlemlik değişim; piyasa serileri yüzde):\n" + json.dumps(macro, ensure_ascii=False) + "\n\nFaiz beklentisi (vadeli işlemlerden, betik):\n" + json.dumps(package["faiz_beklentisi"], ensure_ascii=False) + "\n\nEnflasyon (betik):\n" + json.dumps(package["enflasyon"], ensure_ascii=False) + "\n\nPozisyon (betik):\n" + json.dumps(package["pozisyon"], ensure_ascii=False) + "\n\nTakvim (gözcü):\n" + json.dumps(takvim.get("takvim"), ensure_ascii=False) + "\n\nCanlı fiyat ve tazelik:\n" + json.dumps({"canli": package["canli"], "saat_turkiye": package.get("saat_turkiye"), "resmi_fiks": package["resmi_fiks"], "tazelik": package["tazelik"]}, ensure_ascii=False) + "\n\nHaber başlıkları (gözcü):\n" + json.dumps(takvim.get("haberler"), ensure_ascii=False) + "\n\nRol tanımındaki JSON'u döndür.", MAKRO_SCHEMA)
     pause()
     macro_card = parse_json(text); macro_card["as_of"] = package["as_of"]
     _save("makro-skor-karti.json", json.dumps(macro_card, ensure_ascii=False, indent=2))
-    macro_note = f"# Makro not — {package['as_of']}\n\n**Piyasa neyi fiyatlıyor:** {macro_card['piyasa_anlatisi']['ozet']}\n\n**Masanın görüşü:** {macro_card['piyasa_anlatisi']['masanin_gorusu']}\n\n" + "\n".join(f"- {s['surucu']}: {s['altin_icin']} ({_int(s.get('guc')):+d}) — {s['kanit']}" for s in macro_card["suruculer"])
-    _save("not-makro.md", macro_note); usage["macro_analyst"] = {**used.as_dict(), "model": model}; log(f"macro ok {model}")
+    usage["macro_analyst"] = {**used.as_dict(), "model": model}; log(f"macro ok {model}")
 
-    # 4) Baş analist → brif.json (teknik not kırpık, takvim JSON, makro kart)
-    text, used, model = ask(llm, "chief_analyst", role_prompt("chief_analyst"), "Betik paketi:\n" + json.dumps(package, ensure_ascii=False) + "\n\n--- teknik not ---\n" + _truncate(_md("not-teknik.md"), 1400) + "\n\n--- takvim ve haber (JSON) ---\n" + json.dumps(takvim, ensure_ascii=False) + "\n\n--- makro skor kartı ---\n" + json.dumps({k: macro_card.get(k) for k in ("piyasa_anlatisi", "suruculer")}, ensure_ascii=False) + "\n\n--- yorumcular (gözcü; haber başlıklarından, son " + str(settings.commentator_window_hours) + " saat; adsız, sayısal hedefler bilerek verilmedi) ---\n" + (json.dumps({"ozet": commentator_service.desk_summary(commentators, len(commentator_service.load_commentators())), "kayitlar": commentators}, ensure_ascii=False) if commentators else "veri yok") + "\n\nBrifi JSON olarak döndür (şemadaki alanlar; rol tanımındaki sınırlar). Şu an = canlı blok; seviyeler canlıya göre.", BRIF_SCHEMA)
+    # 3) Baş analist → brif.json (paket + gösterge sözlüğü, takvim JSON, makro kart, hafıza)
+    view, change = _memory_block(previous, package, headlines)
+    memory_text = "veri yok" if not view else json.dumps({"onceki": {k: view[k] for k in ("tur", "yazildi_turkiye", "manset", "ozet")}, "o_zamandan_beri": change}, ensure_ascii=False)
+    text, used, model = ask(llm, "chief_analyst", role_prompt("chief_analyst"), "Betik paketi:\n" + json.dumps({**package, "sozluk": SOZLUK}, ensure_ascii=False) + "\n\n--- takvim ve haber (JSON) ---\n" + json.dumps(takvim, ensure_ascii=False) + "\n\n--- makro skor kartı ---\n" + json.dumps({k: macro_card.get(k) for k in ("piyasa_anlatisi", "suruculer")}, ensure_ascii=False) + "\n\n--- yorumcular (gözcü; haber başlıklarından, son " + str(settings.commentator_window_hours) + " saat; adsız, sayısal hedefler bilerek verilmedi) ---\n" + (json.dumps({"ozet": commentator_service.desk_summary(commentators, len(commentator_service.load_commentators())), "kayitlar": commentators}, ensure_ascii=False) if commentators else "veri yok") + "\n\n--- masanın önceki yorumu (sayıları silinmiş; tekrar etmemek için) ve o zamandan beri ölçülen fark ---\n" + memory_text + "\n\nBrifi JSON olarak döndür (şemadaki alanlar; rol tanımındaki sınırlar). Şu an = canlı blok; seviyeler canlıya göre.", BRIF_SCHEMA)
     brief = parse_json(text); brief["as_of"] = package["as_of"]; brief["yazildi_utc"] = package.get("simdi_utc")
     _save("brif.json", json.dumps(brief, ensure_ascii=False, indent=2)); usage["chief_analyst"] = {**used.as_dict(), "model": model}; log(f"chief ok {model}")
+    return brief
 
-    result = write_anchor_text(llm, package, brief, headlines, usage, log, commentators=commentators)
+
+def run_full_pipeline(llm: LlmSettings, log=print, prepared: dict | None = None, edition: str = BULTEN, previous: list[dict] | None = None, week_close: bool = False) -> dict:
+    usage: dict[str, dict] = {}
+    prepared = prepared or prepare_inputs()
+    brief = run_chain(llm, prepared, usage, log, previous)
+    result = write_anchor_text(llm, prepared["package"], brief, prepared["headlines"], usage, log, commentators=prepared.get("commentators") or [],
+                               edition=edition, previous=previous, week_close=week_close)
     result["run_mode"] = "full"
     return result
 
 
-def write_anchor_text(llm: LlmSettings, package: dict, brief: dict, headlines: list, usage: dict, log=print, commentators: list | None = None) -> dict:
-    """Son alıcı metni: yedi bölüm, yorumcu kaydı varsa sekiz; sayı/jargon denetiminden geçmezse tek düzeltme turu, yine geçmezse hata.
-    `commentators`: yorumcu gözcüsünün bugünkü kayıtları; metinde izleme listesindeki bir ad geçiyorsa kaydı olmalı."""
+def _numbers(text: str) -> list[str]:
+    return sorted(SAYI_RX.findall(text or ""))
+
+
+def _flat(output: dict) -> str:
+    return " ".join([str(output.get("baslik", "")), str(output.get("manset", "")), str(output.get("ozet", ""))] + [str(b.get("metin", "")) for b in (output.get("bolumler") or []) if isinstance(b, dict)])
+
+
+def edit_text(llm: LlmSettings, output: dict, edition: str, checks, log=print) -> tuple[dict, dict | None, str]:
+    """Editör turu: yazım, tekrar ve akış düzeltmesi. Editör sayıya dokunamaz: her alandaki sayılar önceki hâliyle
+    birebir aynı değilse ya da metin denetimden geçmezse editörün çıktısı atılır ve anlatıcının metni yayımlanır.
+    `checks(output) -> sorun listesi` anlatıcıya uygulanan denetimin aynısıdır. Döndürür: (metin, kullanım, not)."""
+    if "editor" not in llm.roles:
+        return output, None, "editör rolü tanımlı değil"
+    ids = [b["id"] for b in output["bolumler"]]
+    try:
+        text, used, model = ask(llm, "editor", role_prompt("editor"), "Metin (JSON):\n" + json.dumps(output, ensure_ascii=False) + "\n\nAynı yapıda, aynı bölüm kimlikleriyle düzeltilmiş JSON'u döndür.", sunum_schema(ids))
+    except Exception as error:  # noqa: BLE001 — editör isteğe bağlı; düşerse anlatıcının metni kalır
+        return output, None, f"editör çağrısı başarısız: {str(error)[:120]}"
+    usage = {**used.as_dict(), "model": model}
+    try:
+        edited = _normalize_anchor_output(parse_json(text), edition)
+    except ValueError as error:
+        return output, usage, f"editör çıktısı atıldı: {str(error)[:160]}"
+    if [b["id"] for b in edited["bolumler"]] != ids:
+        return output, usage, "editör çıktısı atıldı: bölümler değişmiş"
+    pairs = [(output["manset"], edited["manset"]), (output["ozet"], edited["ozet"])] + [(a["metin"], b["metin"]) for a, b in zip(output["bolumler"], edited["bolumler"])]
+    if any(_numbers(a) != _numbers(b) for a, b in pairs):
+        return output, usage, "editör çıktısı atıldı: sayılar değişmiş"
+    # Editör yalnız kendi getirdiği sorundan sorumludur: anlatıcının metninde zaten olan (ve yayına engel olmayan) bir
+    # eksik, örneğin kısa bölüm, editörün düzeltmesini çöpe attırmaz.
+    # Sorun metni kelime sayısı taşır; sayılar silinerek karşılaştırılır, yoksa aynı kısa bölüm "yeni sorun" görünür.
+    kind = lambda problem: re.sub(r"\d+", "#", problem)  # noqa: E731
+    before = {kind(p) for p in checks(output)}
+    problems = [p for p in checks(edited) if kind(p) not in before]
+    if problems:
+        return output, usage, f"editör çıktısı atıldı: {'; '.join(problems)[:160]}"
+    for a, b in zip(output["bolumler"], edited["bolumler"]):
+        b["baslik"] = a["baslik"]
+    edited["baslik"] = output["baslik"]
+    log(f"editor ok {model}")
+    return edited, usage, "düzeltildi" if _flat(edited) != _flat(output) else "değişiklik yok"
+
+
+def write_anchor_text(llm: LlmSettings, package: dict, brief: dict, headlines: list, usage: dict, log=print, commentators: list | None = None,
+                      edition: str = BULTEN, previous: list[dict] | None = None, week_close: bool = False) -> dict:
+    """Son alıcı metni, bülten türüne göre. Sayı/jargon/yapı denetiminden ve tekrar kapısından geçmezse tek düzeltme turu;
+    düzeltmeden sonra sayı/jargon/yapı hâlâ bozuksa hata (eski sürüm yayında kalır), tekrar yalnız ölçülür. Sonra editör turu.
+    `previous`: saklanan sürümler, en yeni önce; hafıza ve tekrar ölçüsü bunlardan gelir."""
     configured_names = [p["ad"] for p in commentator_service.load_commentators()]
     attribution = lambda metin: commentator_service.attribution_problems(metin, commentators or [], configured_names)  # noqa: E731
     # Yorumcu cümlesindeki sayı anlatıcıya gitmez ve denetim havuzuna girmez; aksi hâlde baş analistin
     # yorumcudan aktardığı hedef "girdideki sayı" sayılır ve metne sızardı.
     brief = {**brief, "piyasa_sesleri": commentator_service.strip_numbers(str(brief.get("piyasa_sesleri") or ""))}
-    wants_sesler = bool(brief["piyasa_sesleri"].strip())
-    sections_note = ("sekiz bölüm: yedi standart bölüm artı 'sesler' / Piyasa ne diyor, buyuk_resim ile takvim arasında, 30–45 kelime" if wants_sesler
-                     else "yedi bölüm; yorumcu kaydı yok, 'sesler' bölümü yazma")
-    audit_package = {"brif": brief, "betik": {k: package.get(k) for k in ("canli", "canli_zaman_utc", "saat_turkiye", "resmi_fiks", "seviyeler_canli", "momentum", "hizalanma", "trend", "vadeli", "faiz_beklentisi", "enflasyon", "takvim", "pozisyon")}, "haberler": _short_headlines(headlines, 4)}
+    wants_sesler = edition == BULTEN and bool(brief["piyasa_sesleri"].strip())
+    if not wants_sesler:
+        brief["piyasa_sesleri"] = ""
+    mood = day_mood(package)
+    titles = section_titles(edition, mood, week_close)
+    label = edition_label(edition, week_close)
+    ids = [i for i in edition_order(edition) if i != OPSIYONEL_BOLUM or wants_sesler]
+    schema = sunum_schema(ids)
+    table = "\n".join(f"- {i}: \"{titles[i]}\", {lo}–{hi} kelime" for i, lo, hi in EDITION_SECTIONS[edition] if i in ids)
+    view, change = _memory_block(previous, package, headlines)
+    recent = (previous or [])[:settings.repeat_window]
+    audit_package = {"brif": brief, "fark": change, "betik": {k: package.get(k) for k in ("canli", "canli_zaman_utc", "saat_turkiye", "resmi_fiks", "seviyeler_canli", "momentum", "hizalanma", "trend", "vadeli", "faiz_beklentisi", "enflasyon", "takvim", "pozisyon")}, "haberler": _short_headlines(headlines, 6)}
     brief_note = ""
     if brief.get("yazildi_utc") and package.get("simdi_utc"):
         try:
@@ -341,51 +469,77 @@ def write_anchor_text(llm: LlmSettings, package: dict, brief: dict, headlines: l
                 brief_note = f" Brif {age_min} dakika önce yazıldı; içindeki fiyatlar eski olabilir, şu anki fiyat yalnız betik bloğundaki canli.fiyat."
         except ValueError:
             pass
-    user = "Brif (masanın tezi):" + brief_note + "\n" + json.dumps(audit_package["brif"], ensure_ascii=False) + "\n\nBetik çıktıları:\n" + json.dumps(audit_package["betik"], ensure_ascii=False) + "\n\nHaber başlıkları:\n" + json.dumps(audit_package["haberler"], ensure_ascii=False) + "\n\nSon alıcı metnini JSON olarak yaz: baslik, manset, ozet, bolumler (" + sections_note + "; sayılar rakamla, manşet ve özet dahil)."
+    user = (f"Bülten türü: {label} ({edition}). Bölümler, bu sırayla ve bu kimliklerle:\n{table}\n"
+            f"Günün durumu (betik): {json.dumps({'hareket': mood, 'hafta_kapanisi': week_close}, ensure_ascii=False)}\n\n"
+            "Son yazımdan bu yana ölçülen fark (betik):\n" + (json.dumps(change, ensure_ascii=False) if change else "önceki yazım yok") +
+            "\n\nMasanın önceki metni (sayıları silinmiş; yalnız tekrar etmemek için, buradan bilgi alma):\n" + (json.dumps(view, ensure_ascii=False) if view else "yok") +
+            "\n\nBrif (masanın tezi):" + brief_note + "\n" + json.dumps(audit_package["brif"], ensure_ascii=False) + "\n\nBetik çıktıları:\n" + json.dumps(audit_package["betik"], ensure_ascii=False) +
+            "\n\nHaber başlıkları:\n" + json.dumps(audit_package["haberler"], ensure_ascii=False) + "\n\nMetni JSON olarak yaz: baslik, manset, ozet, bolumler (yukarıdaki kimlikler; sayılar rakamla, manşet ve özet dahil).")
     live_price = (package.get("canli") or {}).get("fiyat")
-    text, used, model = ask(llm, "anchor", role_prompt("anchor"), user, SUNUM_SCHEMA)
-    _save("anchor-raw.txt", text)
-    def drop_stray_sesler(out: dict) -> dict:
+
+    def tidy(out: dict) -> dict:
         # Brif yorumcu kaydı vermediyse anlatıcının yine de yazdığı 'sesler' bölümü dayanaksızdır: turu düşürmek yerine
         # bölüm atılır (şema zorlamayan sağlayıcı ve sahte sağlayıcı her bölümü üretir).
         if not wants_sesler and any(b["id"] == OPSIYONEL_BOLUM for b in out["bolumler"]):
             log("anchor: brif yorumcu kaydı vermedi, 'sesler' bölümü atıldı")
             out["bolumler"] = [b for b in out["bolumler"] if b["id"] != OPSIYONEL_BOLUM]
+        for b in out["bolumler"]:
+            b["baslik"] = titles.get(b["id"], b["baslik"])   # başlığı kod seçer; model "Neden düştü / yükseldi" gibi şablonu kopyalıyordu
         return out
 
+    def hard_checks(out: dict) -> list[str]:
+        flat = _flat(out)
+        return audit_text(flat, audit_package, live_price=live_price) + attribution(flat) + section_problems(out["bolumler"], wants_sesler)
+
+    def as_item(out: dict) -> dict:
+        return {"headline": out.get("manset", ""), "summary": out.get("ozet", ""), "sections": [{"id": b["id"], "text": b["metin"]} for b in out.get("bolumler") or [] if isinstance(b, dict)]}
+
+    text, used, model = ask(llm, "anchor", role_prompt("anchor"), user, schema)
+    _save("anchor-raw.txt", text)
     try:
-        output = drop_stray_sesler(_normalize_anchor_output(parse_json(text)))
-        structure_problems = []
+        output = tidy(_normalize_anchor_output(parse_json(text), edition))
+        problems = hard_checks(output) + budget_problems(output["bolumler"], edition) + repetition.repetition_problems(repetition.measure(as_item(output), recent), settings.repeat_max_ratio)
     except ValueError as error:
-        output = parse_json(text); structure_problems = [str(error) + " — her bölüm için 'id', 'baslik', 'metin' anahtarlarını kullan"]
-    flat = " ".join([str(output.get("baslik", "")), str(output.get("manset", "")), str(output.get("ozet", ""))] + [str(b.get("metin", "")) for b in (output.get("bolumler") or []) if isinstance(b, dict)])
-    problems = structure_problems + audit_text(flat, audit_package, live_price=live_price) + attribution(flat) + (budget_problems(output.get("bolumler") or []) + section_problems(output.get("bolumler") or [], wants_sesler) if not structure_problems else [])
-    total = used
+        output = parse_json(text)
+        problems = [str(error) + " — her bölüm için 'id', 'baslik', 'metin' anahtarlarını kullan"] + audit_text(_flat(output), audit_package, live_price=live_price)
+    total, corrected = used, False
     if problems:
         log(f"anchor denetim: {problems}; düzeltme isteniyor")
-        text2, used2, _ = ask(llm, "anchor", role_prompt("anchor"), user + "\n\nÖNCEKİ DENEMENDE ŞU KURAL İHLALLERİ VARDI, DÜZELTEREK YENİDEN YAZ:\n- " + "\n- ".join(problems) + "\n\nÖnceki metin:\n" + json.dumps(output, ensure_ascii=False), SUNUM_SCHEMA)
+        text2, used2, _ = ask(llm, "anchor", role_prompt("anchor"), user + "\n\nÖNCEKİ DENEMENDE ŞU SORUNLAR VARDI, DÜZELTEREK YENİDEN YAZ:\n- " + "\n- ".join(problems) + "\n\nÖnceki metin:\n" + json.dumps(output, ensure_ascii=False), schema)
         _save("anchor-raw-2.txt", text2)
-        output = drop_stray_sesler(_normalize_anchor_output(parse_json(text2)))
-        total = used + used2
-        flat = " ".join([output["baslik"], output["manset"], output["ozet"]] + [b["metin"] for b in output["bolumler"]])
-        problems = audit_text(flat, audit_package, live_price=live_price) + attribution(flat) + section_problems(output["bolumler"], wants_sesler)
+        output = tidy(_normalize_anchor_output(parse_json(text2), edition))
+        total, corrected = used + used2, True
+        problems = hard_checks(output)
         if problems:
             raise RuntimeError(f"anchor metni denetimi geçemedi: {problems}")
     usage["anchor"] = {**total.as_dict(), "model": model}; log(f"anchor ok {model}")
+
+    output, editor_usage, editor_note = edit_text(llm, output, edition, lambda out: hard_checks(out) + budget_problems(out["bolumler"], edition), log)
+    if editor_usage:
+        usage["editor"] = editor_usage
+    log(f"editör: {editor_note}")
+
+    metrics = repetition.measure(as_item(output), recent)
+    quality = {"words": sum(len(b["metin"].split()) for b in output["bolumler"]), "repeat_ratio": metrics["repeat_ratio"], "same_openers": metrics["same_openers"],
+               "compared_versions": len(recent), "corrected": corrected, "editor": editor_note}
     local_time = ""
     if package.get("canli_zaman_utc"):
         local_time = dt.datetime.fromisoformat(package["canli_zaman_utc"]).astimezone(dt.timezone(dt.timedelta(hours=3))).strftime("%H:%M")
-    result = {"as_of": package["as_of"], "local_time": local_time, "title": output["baslik"], "headline": output["manset"], "summary": output["ozet"],
-              "sections": [{"id": b["id"], "title": b["baslik"], "text": b["metin"]} for b in output["bolumler"]], "usage": usage}
+    levels = package.get("seviyeler_canli") or {}
+    watch = {"direnc": [x.get("spot_esdeger") for x in levels.get("direnc") or []], "destek": [x.get("spot_esdeger") for x in levels.get("destek") or []],
+             "atr_pct": (package.get("vadeli") or {}).get("atr14_pct")}
+    result = {"as_of": package["as_of"], "local_time": local_time, "edition": edition, "edition_label": label, "title": output["baslik"], "headline": output["manset"], "summary": output["ozet"],
+              "sections": [{"id": b["id"], "title": b["baslik"], "text": b["metin"]} for b in output["bolumler"]], "usage": usage, "quality": quality, "watch": watch}
     _save("commentary.json", json.dumps(result, ensure_ascii=False, indent=2))
     _save("commentary.md", f"# {result['title']}\n\n**{result['headline']}**\n\n{result['summary']}\n\n" + "".join(f"## {s['title']}\n\n{s['text']}\n\n" for s in result["sections"]))
     return result
 
 
-def run_fast_pipeline(llm: LlmSettings, log=print, prepared: dict | None = None) -> dict:
+def run_fast_pipeline(llm: LlmSettings, log=print, prepared: dict | None = None, edition: str = BULTEN, previous: list[dict] | None = None, week_close: bool = False) -> dict:
+    """Sığ tur: yalnız anlatıcı ve editör, son derin turun brifiyle."""
     prepared = prepared or prepare_inputs()
     package, headlines = prepared["package"], prepared["headlines"]
     brief = _j("brif.json") or {"tez": "Masanın son derin analizi yok; yalnız betik çıktılarıyla anlat, yön verme.", "yon": "belirsiz", "guven": "dusuk"}
-    result = write_anchor_text(llm, package, brief, headlines, {}, log, commentators=prepared.get("commentators") or [])
+    result = write_anchor_text(llm, package, brief, headlines, {}, log, commentators=prepared.get("commentators") or [], edition=edition, previous=previous, week_close=week_close)
     result["run_mode"] = "fast"
     return result

@@ -7,7 +7,7 @@ from app.services import budget as b
 from app.services import commentary_job_service as job_mod
 from app.services import commentary_store as store_mod
 from app.services import narration_service as ns
-from app.services.regeneration_policy import should_regenerate
+from app.services.edition_policy import decide
 
 NOW = dt.datetime(2026, 9, 15, 12, 0, tzinfo=dt.UTC)
 
@@ -26,11 +26,11 @@ def test_text_cap_blocks_but_force_passes():
     assert b.text_allowed(12, 12)[0] is False and "12/12" in b.text_allowed(12, 12)[1]
     assert b.text_allowed(99, 12, force=True) == (True, "force")
     assert b.text_allowed(99, 0) == (True, "")
-    state = {"last_generation": "2026-09-15T08:00:00+00:00", "last_generation_price": 4000.0}
-    ok, why = should_regenerate(state, NOW, 4100.0, 0.5, 60, 240, runs_today=12, max_runs_per_day=12)
+    state = {"last_generation": "2026-09-15T08:00:00+00:00", "last_generation_price": 4000.0, "last_bulletin": "2026-09-15T08:00:00+00:00"}
+    ok, _, why = decide(state, NOW, 4100.0, is_open=True, runs_today=12, max_runs_per_day=12)
     assert ok is False and "günlük metin sınırı" in why
-    assert should_regenerate(state, NOW, 4100.0, 0.5, 60, 240, runs_today=5, max_runs_per_day=12)[0] is True
-    assert should_regenerate({**state, "force": True}, NOW, None, 0.5, 60, 240, runs_today=12, max_runs_per_day=12) == (True, "force")
+    assert decide(state, NOW, 4100.0, is_open=True, runs_today=5, max_runs_per_day=12)[0] is True
+    assert decide({**state, "force": True}, NOW, None, is_open=False, runs_today=12, max_runs_per_day=12) == (True, "bulten", "force")
 
 
 def test_narration_allowed_rules():

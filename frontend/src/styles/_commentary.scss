@@ -98,3 +98,15 @@
 .ai-page header p.is-speaking, .ai-page .standalone-body > section.is-speaking { background:var(--gold-bg); border-color:var(--gold-line-strong); border-radius:var(--radius-control); }
 .ai-page .ai-disclaimer { margin:var(--space-6) 0 0; }
 .ai-page-link { margin:var(--space-3-5) 0 0; font-size:var(--fs-sm); }
+
+
+/* ---- Bülten türü ve temel bülten (2026-12-25) ----
+   Kısa güncellemenin altında son tam metin durur: ayrı bir çizgiyle, bir kademe sönük. */
+.ai-edition { margin:0 0 var(--space-1); color:var(--gold); font-family:var(--font-label); font-size:var(--label-size); font-weight:var(--label-weight); letter-spacing:var(--label-tracking); text-transform:uppercase; }
+.ai-base { margin:var(--space-5) 0 0; padding:var(--space-4) 0 0; border-top:1px solid var(--line-strong); }
+.ai-base .ai-base-title { margin:0 0 var(--space-2); color:var(--muted); font-size:var(--title-sub); }
+.ai-base .ai-base-headline { margin:0 0 var(--space-2); color:var(--text-strong); font-weight:var(--fw-semibold); }
+.ai-base p { margin:0 0 var(--space-3); font-size:var(--fs-md); line-height:var(--leading-note); color:var(--text); }
+.ai-base section { margin:0 0 var(--space-3); }
+.ai-base section h3, .ai-base section h4 { margin:0 0 var(--space-1); color:var(--gold); font-size:var(--title-sub); }
+.ai-page .standalone-body > .ai-base { padding:var(--space-4) 0 0; border-width:1px 0 0; border-radius:0; background:none; }

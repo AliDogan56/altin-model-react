@@ -1305,6 +1305,70 @@ Ayrıntı: `backend/commentary-service/README.md`.
   geçmeli.** Metin sağlayıcıları anahtarı zaten `Authorization` başlığında gönderiyordu. Sunucudaki eski defter satırları
   temizlenmedi; anahtarın yenilenmesi kullanıcıda. Testler `test_redact.py` (4)
 
+## Yorum servisi: bülten türleri, hafıza ve tekrar kapısı (2026-12-25, commit edilmedi, dağıtılmadı)
+
+Bu bölüm yukarıdaki yorum servisi bölümünde geçen "fiyat %0,5 oynadıysa ve 60 dk geçtiyse üret; 240 dk geçtiyse tazele",
+"beş LLM rolü" ve "tur planlayıcı" anlatımlarını geçersiz kılar. Kullanıcı şikâyeti: metinler kendini tekrar ediyor; gerekirse
+günlük üretim azalsın, kalite artsın.
+
+- **Ölçüm (25 Aralık, canlı):** piyasa tatilde kapalıyken "azami yaş doldu" kuralı 21,6 bin giriş token'lık tam tur attırdı;
+  metin %0,02'lik hareket için satış baskısı hikâyesi yazdı, 314 kelimeydi (hedef 380+), "makroelonomik" yazım hatası,
+  "takvim boş, olasılık hesaplanamamıştır" cümlesi okuyucuya sızmış, istemdeki örnek cümleler aynen kopyalanmıştı. Ardışık
+  sürümlerde 4 kelimelik dizi örtüşmesi %5–16
+- **Üç bülten türü** (`edition_policy.py`, saf; `decide` → karar, tür, sebep): `bulten` sabah 09:00 TR sonrası günde bir
+  (7 bölüm + `sesler`); `guncelleme` yalnız olay olunca (takvim olayı açıklandı +15 dk / izlenen ilk direnç-destek geçildi /
+  hareket ≥ günlük olağan dalgalanma × 0,5; dalgalanma bilinmiyorsa sabit %0,5), 3 kısa bölüm, günde en çok 4; `kapanis`
+  22:00 TR sonrası (5 bölüm; cuma "hafta sonu özeti"). **Piyasa kapalıyken üretim yok** (`market_open`: New York pazar
+  18:00 → cuma 17:00, 17–18 ara, `calendar.toml` `[[tatil]]`). `regeneration_policy.py` ve `MAX_AGE_MINUTES`,
+  `FULL_RUN_MAX_AGE_MINUTES` kaldırıldı
+- **Derin / sığ tur:** bülten ve özet her zaman derin (gözcü → makro → baş analist → anlatıcı → editör); güncelleme, ölçülen
+  veriler (faiz, enflasyon, pozisyon, makro seri) değişmediyse sığ (anlatıcı → editör). **Teknik analist rolü kaldırıldı**;
+  gösterge sözlüğü baş analiste gider. Editör `OPTIONAL_ROLES`'ta: `llm.toml`'da yoksa atlanır
+- **Hafıza** (`edition_memory.py`): önceki sürümün sayıları silinmiş görünümü + betikle ölçülen fark (süre, fiyat, geçilen
+  seviyeler, yeni başlıklar) anlatıcıya ve baş analiste gider. İzlenen seviyeler ve olağan dalgalanma her sürümde `watch`
+  alanına yazılır; sonraki güncellemenin tetiği oradan okunur
+- **Tekrar kapısı** (`repetition.py`): sayılar maskeli 4 kelimelik dizi örtüşmesi (son 3 sürüm, eşik 0,12) + aynı açılış
+  cümlesi (4 kelimeden kısa selam atlanır); yalnız tek düzeltme turu ister, yayını durdurmaz. Önerdiğim 0,30 eşiği gerçek
+  veride hiç tetiklenmezdi; 0,12 yedi sürümle kalibre edildi (az örnek)
+- **Editör sayıya dokunamaz:** alan bazında sayı eşleşmeleri birebir aynı olmalı, bölüm kimlikleri ve başlıklar korunur;
+  yalnız **kendi getirdiği** denetim sorunu çıktısını attırır (anlatıcıdan kalan kısa bölüm editörü düşürmez)
+- **Başlıkları kod seçer** (`section_titles`, `day_mood`): "Bugün neden sakin" / "Neden düştü" / "Neden yükseldi"
+- **Depo ve API:** `commentary_store.recent()`; sürümde `edition`, `edition_label`, `watch`, `quality`, güncellemede `base`
+  (son tam metin); `ledger/quality_runs.csv`. `/yorum` SSI gövdesi ve React (`CommentaryBaseBlock`) güncellemenin altında
+  temel bülteni aynı işaretlemeyle basar; `watch` ve `quality` sayfaya gömülmez. Şeffaflık metni iki tarafta aynı
+  (`DISCLOSURE` ↔ `content/commentary.disclosure`); gizlilik/hakkımızda metinleri taranmadı
+- **Ses yalnız bülten ve özet için** (`NARRATED_EDITIONS`); `MAX_NARRATIONS_PER_DAY` 4. Güncellemede arayüz cihaz sesine düşer
+- **Hata sonrası geri çekilme:** başarısız tur deftere yazılmadığı için günlük sınır onu saymıyordu, kalıcı bir denetim
+  hatası beş dakikada bir tam tur harcardı. Artık 15 dk bekler, her ardışık hatada ikiye katlanır (en çok 120); `/job` →
+  `failures`, `retry_after`, `market_open`, `last_edition`
+- **Takvim 2027:** 6 faiz toplantısı (Ocak–Eylül), 12 enflasyon ve 12 istihdam günü, 3 tatil. **Ekim–Aralık 2027 faiz
+  toplantıları yazılmadı** (kaynaklar çelişti); kısa seanslı tatiller yok
+- **Doğrulama:** pytest 88 (yeni `test_editions.py` 11); sahte modelle gerçek iş döngüsü yedi adımda koşuldu: ilk üretim
+  bülten (derin) → tatilde "piyasa kapalı" → fiyat aynı / %0,4: üretim yok → %1,0: güncelleme (sığ, temel bülten var) →
+  direnç geçildi: güncelleme → akşam: özet (derin). Arayüz 375 px'te sahte uçla ölçüldü (`/yorum` ve pencere): tür etiketi
+  ve temel bülten yerinde, taşma 0; ekran görüntüleri soluk çıktı, gözle renk kontrolü yapılmadı
+- **Gerçek modelle bir tur atıldı (25 Aralık, yerel, kullanıcı onayıyla; piyasa kapalıyken elle zorlandı):** bülten 291 kelime,
+  355 sn (model 305 sn), ~23 bin giriş token (anlatıcı 11,4 bin, düzeltme turu dahil); güncelleme 99 kelime, 206 sn, sığ tur,
+  tekrar oranı 0,087, editör "düzeltildi". Düzelenler: yazım hatası yok, "veri yok" cümlesi sızmadı, istem örnekleri
+  kopyalanmadı; güncelleme fiyat oynamamışken "anlamlı bir kırılma yaşanmadı" dedi. **Kalanlar:** model düzeltme turundan
+  sonra da kısa yazıyor ("neden" 65 kelime, alt sınır 90; hedef 380'e karşı 291); açılışta "hareketli bir günün ardından" ile
+  "yatay seyir" yan yana; süre uzun (kota beklemeleri, makro analist ve editör yedek modele düştü). Bu turda bulunan iki
+  kusur düzeltildi: `day_mood` yönü aynı serinin kapanışına göre yüzdeden alır (dalgalanma katı vekil serinin farkını
+  taşıyordu: yüzde +0,02 iken kat −0,35, başlık "Neden düştü"), editör karşılaştırması sorun metnindeki sayıları silerek
+  yapılır (kısa bölüm bir kelime daha kısalınca "yeni sorun" sayılıyordu). Düzeltmelerden sonra gerçek tur yinelenmedi
+- **Kelime aralıkları gerçeğe indirildi (aynı gün, kullanıcı kararı):** sekiz gerçek sürümde bölüm ortancaları giris 35,
+  neden 72, masa 47, seviyeler 43, buyuk_resim 39, takvim 27, kapanis 21. Bülten aralıkları artık 30–50 / 60–90 / 40–60 /
+  35–55 / 35–55 / sesler 25–40 / takvim 25–40 / kapanis 18–30; güncelleme 35–55 / 25–45 / 20–35; özet 30–50 / 45–75 / 30–50 /
+  25–40 / 18–30 (`EDITION_SECTIONS`, tek kaynak: istemdeki tablo da buradan basılır). Düzeltme yine alt sınırın %70'inin
+  altında istenir. Eski sınırlarla model aynı uzunlukta yeniden yazıyor, tur başına ~5,7 bin giriş token'ı boşa gidiyordu.
+  Bülten ~300 kelime kalır; yukarıdaki "hedef 380+" ifadeleri geçersiz. Yeni sınırlarla gerçek tur atılmadı
+- **Ölçülmedi:** teknik rolün kaldırılmasının etkisi (eski düzenle yan yana karşılaştırma yok), açık piyasada gerçek tetikler.
+  Beklenen yük: günde 2 derin + en çok 4 sığ tur (önce ~12 tam tur)
+- **Açık:** `output_audit` boşlukları (uydurma küçük yüzde, gerçek seviyeye yakın uydurma seviye, destek↔direnç rol karışması,
+  başlıktaki hedef sayı) duruyor; `forecast_ledger.add_forecast` hiçbir yerde çağrılmıyor; haber RSS'i gövde vermediği için
+  anlatıcıya yalnız başlık gidiyor. `COMMENTARY_STALE_MS` 4 → 16 saat. Dağıtım sırası: önce commentary-service, sonra web
+  (eski arayüz yeni alanları yok sayar; ters sıra da kırmaz ama temel bülten görünmez)
+
 ## Dağıtım
 
 - `docker-compose.yml`: api-gateway, market-service, model-service, commentary-service, web. Yalnız `web`
@@ -1362,8 +1426,8 @@ Ayrıntı: `backend/commentary-service/README.md`.
 ## Test
 
 ```
-frontend: 35 dosya, 257 test (25 Aralık) (vitest: domain + lib + app/routes + services + content + features)
-backend : model-service 106 · market-service 58 · api-gateway 5 · commentary-service 77 (pytest)
+frontend: 35 dosya, 258 test (25 Aralık) (vitest: domain + lib + app/routes + services + content + features)
+backend : model-service 106 · market-service 58 · api-gateway 5 · commentary-service 88 (pytest)
 tsc --noEmit temiz; build: giriş 301 KB ham / 96 KB gzip, panel parçası 179 / 56, CSS 138 / 24 (14 Eylül)
 ```
 

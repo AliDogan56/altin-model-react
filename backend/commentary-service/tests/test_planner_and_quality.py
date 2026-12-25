@@ -81,23 +81,26 @@ def test_job_chooses_fast_when_inputs_unchanged(tmp_path, monkeypatch):
     monkeypatch.setattr(job_mod, "prepare_inputs", lambda: {"package": PKG, "headlines": HS})
     monkeypatch.setattr(job_mod, "load_llm_settings", lambda: None)
     calls = []
-    monkeypatch.setattr(job_mod, "run_full_pipeline", lambda llm, prepared=None: (calls.append("full") or {"headline": "h", "sections": [], "usage": {}, "run_mode": "full"}))
-    monkeypatch.setattr(job_mod, "run_fast_pipeline", lambda llm, prepared=None: (calls.append("fast") or {"headline": "h", "sections": [], "usage": {}, "run_mode": "fast"}))
+    monkeypatch.setattr(job_mod, "run_full_pipeline", lambda llm, **kw: (calls.append("full") or {"headline": "h", "sections": [], "usage": {}, "run_mode": "full"}))
+    monkeypatch.setattr(job_mod, "run_fast_pipeline", lambda llm, **kw: (calls.append("fast") or {"headline": "h", "sections": [], "usage": {}, "run_mode": "fast"}))
     saved = []
     class Store:
         def save(self, out, snap, reason, durations): saved.append(out); return {"version": "v", "usage": {}, "headline": "h", "trigger": {}, "durations_seconds": durations}
         def version_dir(self, v): return tmp_path
+        def recent(self, limit=None): return []
+        def latest(self): return None
     monkeypatch.setattr(job_mod, "commentary_store", Store())
     monkeypatch.setattr(job_mod, "settings", __import__("dataclasses").replace(job_mod.settings, auto_narrate=False))
     svc = job_mod.CommentaryJobService()
     assert svc._generate("first_generation")["run_mode"] == "full" and calls == ["full"]
-    assert svc._generate("fiyat oynadı")["run_mode"] == "fast" and calls == ["full", "fast"]
+    assert svc._generate("fiyat oynadı", "guncelleme")["run_mode"] == "fast" and calls == ["full", "fast"]    # veriler aynı: yalnız anlatıcı
+    assert svc._generate("sabah bülteni", "bulten")["run_mode"] == "full"                                    # bülten her zaman derin
     assert svc._generate("force")["run_mode"] == "full"
     log_data = json.loads((latest / "run_log.json").read_text())
     assert log_data["mode"] == "full" and log_data["fingerprint"]["pozisyon"] == {"net_uzun": 134972}
     # yeniden başlatma: parmak izi diskten okunur, sonraki tur hızlı olur
     svc2 = job_mod.CommentaryJobService()
-    assert svc2.last_fingerprint is not None and svc2._generate("fiyat")["run_mode"] == "fast"
+    assert svc2.last_fingerprint is not None and svc2._generate("fiyat", "guncelleme")["run_mode"] == "fast"
 
 
 def test_budget_problems_only_for_severe_shortfall():
@@ -106,4 +109,4 @@ def test_budget_problems_only_for_severe_shortfall():
     assert budget_problems(ok) == []
     kisa = [{"id": "neden", "metin": "çok kısa"}, {"id": "giris", "metin": " ".join(["k"] * 40)}]
     out = budget_problems(kisa)
-    assert len(out) == 1 and "neden 2 kelime (en az 90)" in out[0] and "giris" not in out[0]
+    assert len(out) == 1 and "neden 2 kelime (en az 60)" in out[0] and "giris" not in out[0]

@@ -38,12 +38,26 @@ class NarrationOut(BaseModel):
     estimated: bool = True
 
 
+class CommentaryBase(BaseModel):
+    """Kısa güncellemenin altında gösterilen son tam metin (sabah bülteni ya da gün sonu özeti)."""
+    version: str
+    generated_at: str
+    edition: str = "bulten"
+    edition_label: str = ""
+    headline: str
+    summary: str
+    sections: list[CommentarySection]
+
+
 class CommentaryOut(BaseModel):
     version: str
     as_of: str
     generated_at: str
     age_seconds: int | None = None
     run_mode: str
+    edition: str = "bulten"          # bulten | guncelleme | kapanis
+    edition_label: str = ""
+    base: CommentaryBase | None = None
     trigger: dict
     live: LivePrice | None = None
     official_fix: OfficialFix | None = None

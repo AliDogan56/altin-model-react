@@ -46,14 +46,8 @@ api_key_env = "ANTHROPIC_API_KEY"
 [llm.providers.mock]
 kind = "mock"
 
-# Roller: teknik ve takvim Groq'ta (hızlı), makro / baş analist / metin yazarı Gemini'de (Türkçe kalitesi);
-# her rolde sıralı yedek zinciri.
-[llm.roles.technical_analyst]
-provider = "groq"
-model = "openai/gpt-oss-120b"
-max_tokens = 1500
-fallbacks = [ { provider = "gemini", model = "gemini-3.6-flash" }, { provider = "gemini", model = "gemini-3.5-flash-lite" } ]
-
+# Roller: takvim Groq'ta (hızlı), makro / baş analist / metin yazarı / editör Gemini'de (Türkçe kalitesi);
+# her rolde sıralı yedek zinciri. Teknik analist rolü 2026-12-25'te kaldırıldı (baş analist paketi doğrudan okur).
 [llm.roles.calendar_news_scout]
 provider = "groq"
 model = "openai/gpt-oss-120b"
@@ -85,3 +79,11 @@ provider = "gemini"
 model = "gemini-3.6-flash"
 max_tokens = 2500
 fallbacks = [ { provider = "gemini", model = "gemini-3.5-flash-lite" }, { provider = "gemini", model = "gemini-3.1-flash-lite" }, { provider = "groq", model = "openai/gpt-oss-120b" } ]
+
+# Editör: anlatıcının metnini yayından önce okur (yazım, tekrar, akış). Sayıya dokunamaz; dokunursa çıktısı atılır.
+# İsteğe bağlı rol: bu blok silinirse editör turu atlanır.
+[llm.roles.editor]
+provider = "gemini"
+model = "gemini-3.6-flash"
+max_tokens = 2500
+fallbacks = [ { provider = "gemini", model = "gemini-3.5-flash-lite" }, { provider = "groq", model = "openai/gpt-oss-120b" } ]

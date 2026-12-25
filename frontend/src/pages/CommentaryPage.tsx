@@ -8,6 +8,7 @@ import DataTimestamp from '../components/ui/DataTimestamp';
 import { COMMENTARY_STALE_MS, COMMENTARY_TEXT as T, liveSourceLabel } from '../content/commentary';
 import { openLegal } from '../content/site';
 import { COMMENTARY_PAGE_PATH, COMMENTARY_PAGE_TITLE, commentaryFromPage, commentaryHeading, pageDescription, turkishDateTime } from '../features/commentary/page';
+import CommentaryBaseBlock from '../features/commentary/CommentaryBaseBlock';
 import { speechChunks } from '../features/commentary/speech';
 import { SEEN_AFTER_MS } from '../features/commentary/unread';
 import { useCommentary } from '../features/commentary/useCommentary';
@@ -53,7 +54,7 @@ function CommentaryPage() {
     {status === 'pending' && <header id="icerik"><span className="eyebrow">{T.pageEyebrow}</span><h1>{T.pendingTitle}</h1><p>{T.pending}</p></header>}
     {status === 'error' && !data && <header id="icerik"><span className="eyebrow">{T.pageEyebrow}</span><h1>{COMMENTARY_PAGE_TITLE}</h1><p>{T.error}</p></header>}
     {data && <>
-      <header id="icerik"><span className="eyebrow">{T.pageEyebrow} · {stamp}</span><h1>{commentaryHeading(data.generatedAt)}</h1><h2 className="ai-headline">{data.headline}</h2>
+      <header id="icerik"><span className="eyebrow">{T.pageEyebrow} · {data.editionLabel ? `${data.editionLabel} · ` : ''}{stamp}</span><h1>{commentaryHeading(data.generatedAt)}</h1><h2 className="ai-headline">{data.headline}</h2>
         <p className={speech.current === 'summary' ? 'is-speaking' : undefined}>{data.summary}</p></header>
       <div className="standalone-body ai-page-body">
         {speech.supported && <div className="ai-page-tools">
@@ -74,6 +75,7 @@ function CommentaryPage() {
         {data.sections.map(section => <section key={section.id} className={speech.current === section.id ? 'is-speaking' : undefined} aria-current={speech.current === section.id ? 'true' : undefined}>
           <h2>{section.title}</h2><p>{section.text}</p>
         </section>)}
+        {data.base && <CommentaryBaseBlock base={data.base} level="h2"/>}
         <p className="ai-disclaimer">{data.disclaimer} <Button variant="link" onClick={openLegal}>{T.legal}</Button></p>
         <aside className="article-cta">
           <span className="article-cta-eyebrow">{T.guideEyebrow}</span>

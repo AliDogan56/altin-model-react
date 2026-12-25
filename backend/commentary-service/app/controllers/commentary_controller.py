@@ -27,6 +27,9 @@ def latest() -> dict:
 def latest_text() -> str:
     item = _latest()
     body = "\n\n".join(f"{s['title']}\n{s['text']}" for s in item["sections"])
+    base = item.get("base")
+    if base:
+        body += f"\n\n--- {base.get('edition_label') or 'Önceki yorum'} ---\n\n{base.get('headline')}\n\n{base.get('summary')}\n\n" + "\n\n".join(f"{s['title']}\n{s['text']}" for s in base.get("sections") or [])
     return f"{item['title']}\n\n{item['headline']}\n\n{item['summary']}\n\n{body}\n\n{item['disclaimer']}"
 
 

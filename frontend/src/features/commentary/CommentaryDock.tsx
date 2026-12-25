@@ -1,3 +1,4 @@
+import CommentaryBaseBlock from './CommentaryBaseBlock';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import DataState from '../../components/ui/DataState';
 import { useSearchParams } from 'react-router-dom';
@@ -54,7 +55,7 @@ export default function CommentaryDock() {
   const bodyRef = useRef<HTMLDivElement>(null);
   const [openedAt, setOpenedAt] = useState<number | null>(null);
   const [scrolled, setScrolled] = useState(0);
-  const isFast = data?.runMode === 'fast';
+  const isFast = data?.edition === 'guncelleme';
   const age = ageLabel(ageMinutes(data?.generatedAt));
   const { harem } = useDashboard();
   const livePrice = harem.satis ?? null;
@@ -150,6 +151,7 @@ export default function CommentaryDock() {
           {(status === 'loading' || status === 'pending' || status === 'error') &&
             <DataState variant={data ? 'row' : 'block'} loading={status === 'loading'} label={T.loading}>{status === 'pending' ? T.pending : T.error}</DataState>}
           {data && <article className="ai-article">
+            {data.editionLabel && <p className="ai-edition" style={{ '--i': 0 } as React.CSSProperties}>{data.editionLabel}</p>}
             <p className={`ai-headline${speech.current === 'headline' ? ' is-speaking' : ''}`} style={{ '--i': 0 } as React.CSSProperties}>{data.headline}</p>
             <dl className="ai-facts" style={{ '--i': 1 } as React.CSSProperties}>
               <div><dt>{T.live}</dt><dd>{livePrice ? money2(livePrice) : '—'}</dd><small><DataTimestamp time={harem.time} live={harem.live}/></small></div>
@@ -162,6 +164,7 @@ export default function CommentaryDock() {
             {data.sections.map((section, index) => <section key={section.id} className={`ai-section${speech.current === section.id ? ' is-speaking' : ''}`} aria-current={speech.current === section.id ? 'true' : undefined} style={{ '--i': index + 3 } as React.CSSProperties}>
               <h3>{section.title}</h3><p>{section.text}</p>
             </section>)}
+            {data.base && <CommentaryBaseBlock base={data.base} level="h3" style={{ '--i': data.sections.length + 3 } as React.CSSProperties}/>}
             <p className="ai-disclaimer" style={{ '--i': data.sections.length + 3 } as React.CSSProperties}>{data.disclaimer} <Button variant="link" onClick={openLegal}>{T.legal}</Button></p>
             {/* Aynı metnin dizine açık sayfası; rota değişince pencere kendiliğinden kapanır. */}
             <p className="ai-page-link" style={{ '--i': data.sections.length + 4 } as React.CSSProperties}><TextLink to="/yorum">{T.fullPage} <span aria-hidden="true">→</span></TextLink></p>

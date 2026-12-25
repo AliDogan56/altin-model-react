@@ -23,4 +23,4 @@ def test_section_problems_follow_the_brief():
     assert cp.section_problems(eight, wants_sesler=True) == []
     assert "eksik" in cp.section_problems(SEVEN, wants_sesler=True)[0]
     assert "kaldır" in cp.section_problems(eight, wants_sesler=False)[0]
-    assert cp.BOLUM_MIN["sesler"] == 30 and cp.budget_problems([{"id": "sesler", "metin": "çok kısa"}])
+    assert cp.BOLUM_MIN["sesler"] == 25 and cp.budget_problems([{"id": "sesler", "metin": "çok kısa"}])
